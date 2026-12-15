@@ -1,9 +1,6 @@
 # rake-lang.org
 
-The website for [Rake](https://github.com/rakelang/rake). Its pages are
-generated: the front page from `src/index.md`, and the documentation from the
-compiler repository's Markdown, listed with each page's address, title and
-description in `src/pages.tsv`.
+The [Rake](https://github.com/rakelang/rake) web site. Pages are generated from src/index.md (the home page) and the markdown from the compiler's repository (documented in src/pages.tsv where each page has a title, description, and address).
 
 | Path | Holds |
 | --- | --- |
@@ -19,36 +16,18 @@ description in `src/pages.tsv`.
 
 ## Building
 
-The site flake pins its Rust, Node, Tree-sitter and Emscripten tools. The
-build enters that shell automatically, reads the compiler checkout in
-`../rake` and the grammar in `../tree-sitter-rake`, and writes `public/`:
+The site flake pins the Rust, Node, Tree-sitter and Emscripten tools needed to build the Rake site. The build shell is automatically entered, it uses the compiler checkout from ../rake and the grammar from ../tree-sitter-rake and generates public/:
 
 ```sh
 tools/build.sh
 tools/build.sh check
 ```
 
-`RAKE_DIR`, `RAKE_BRANCH` and `TREE_SITTER_RAKE_DIR` choose another compiler
-checkout, the branch that GitHub links point at, and another grammar
-checkout. Code is highlighted at build time by the Tree-sitter grammars, Rake's
-with the grammar's own `queries/highlights.scm`, and the build fails if any
-Rake block doesn't parse. Asset links carry a hash of the asset, so a changed
-stylesheet or image gets a new URL.
+`RAKE_DIR`, `RAKE_BRANCH` and `TREE_SITTER_RAKE_DIR` allow switching the compiler checkout, the branch that GitHub links point to and the grammar checkout. The Tree-sitter grammars highlight code during the build, Rake's with the grammar's own `queries/highlights.scm` file, and the build will fail if any Rake block is not parsed. Asset links include a hash of the asset, so a changed stylesheet or image will get a new URL.
 
-For generator development, run `nix develop` and `cargo run --manifest-path
-tools/site/Cargo.toml -- build` from the site root. `RAKE_SITE_DIR` selects the
-root when invoking the generator from elsewhere. The build script sets it
-explicitly, so a cached generator always operates on the requested checkout.
-Use `--profile profiling` for profiling and
-`--release` for the published build. Cargo output uses the host's target root
-under `rake-lang-site`, or an explicitly announced cache-directory fallback.
+When developing the generator, enter the `nix develop` shell and run `cargo run --manifest-path tools/site/Cargo.toml -- build` from the site root. `RAKE_SITE_DIR` is set when calling the generator from another directory. This is done explicitly in the build script, to ensure that the requested checkout is always used with a cached generator. Use `--profile profiling` for profiling and `--release` for the published build. Cargo output is printed to the target root `rake-lang-site` on the host (or to a fallback cache-directory that is explicitly announced).
 
-`check` rebuilds into a temporary directory and requires `public/` to match
-it. It then checks every page's title, description, canonical link, Open Graph
-and Twitter tags, H1, JSON-LD and internal links and anchors, the sitemap and
-`robots.txt`, that every page shows the release, and that every Rake block is
-highlighted. The compiler's `tools/check_documentation_examples.sh` compiles
-the Rake blocks in `src/`, and its `tools/check_website.sh` runs this check.
+`check` regenerates the site into a temporary directory and requires `public/` to be equal. Then it verifies the title, description, canonical link, Open Graph and Twitter tags, H1, JSON-LD, internal links and anchors, the sitemap, `robots.txt` of every page, that every page lists the release, and that every Rake block is highlighted. This is done by compiling the Rake blocks from `src/` using the compiler's `tools/check_documentation_examples.sh` script, and calling that check with `tools/check_website.sh`.
 
 ## Deploying
 
