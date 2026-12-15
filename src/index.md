@@ -2,9 +2,9 @@
 <img class="home-intro-image" src="/images/wallpaper.webp" alt="The Rake mark, a rake's head drawn as a grid of tines, above furrows of raked sand" width="1024" height="1536">
 <div>
 <h1>Rake</h1>
-<p>What Rust does for safety with <code>unsafe {}</code>, Rake does for speed with <code>slow {}</code>.</p>
-<p>Rust's type system and borrow checker enforce memory safety in safe code, and inside an <code>unsafe</code> block the programmer is responsible for it. Rake's compiler checks that vector calculations become vector instructions, reviewing the generated assembly for you, and compilation fails if it can't keep a calculation vectorised. A <code>slow { ... }</code> block makes an explicit place for scalar work, and vector code resumes after the closing brace.</p>
-<p>Rake is a SIMD, or vector, programming language for calculations that apply the same operation to many numbers at once. Its current profiles target CPUs and WebAssembly. The planned GPU profiles will preserve parallel work across warp lanes, put matrix products on the tensor cores in their declared formats, and compile each fused region to one kernel, or fail to compile.</p>
+<p>Rust handles safety with <code>unsafe {}</code>, and Rake handles speed with <code>slow {}</code>.</p>
+<p>In Rust the type system and the borrow checker ensure memory safety in safe code, and within an <code>unsafe</code> block it's your responsibility. In Rake the compiler enforces that vector calculations become vector instructions (checking the generated assembly for you, and failing to compile if it can't keep your calculations vectorised). A <code>slow { ... }</code> block is a clear place to do scalar work, and you continue using vectors after the closing brace.</p>
+<p>Rake is a SIMD (vector) programming language for calculations where you do the same thing to lots of numbers at once. Currently there are profiles for CPUs and WebAssembly, and in the future there will be profiles for GPUs that keep parallel work across warp lanes, put matrix products on the tensor cores in their declared formats, and compile each fused region to a single kernel (or fail to compile).</p>
 <ul class="link-row">
 <li><a class="link-button" href="/docs/">Documentation</a></li>
 <li><a class="link-button" href="/docs/playground/">Tutorial</a></li>
@@ -15,8 +15,7 @@
 
 ## Checked vectorisation
 
-Suppose we want the square roots of a column of numbers, with zero for
-negative inputs. An ordinary C loop is easy to read:
+Suppose we need square roots of a column of numbers, with zero for the negative cases. Using the normal C looping constructs, this is very readable:
 
 ```c
 #include <math.h>
@@ -33,8 +32,7 @@ void safe_root_c(const float *values, float *roots, size_t count)
 }
 ```
 
-GCC 14.3 turns this into a vector loop for AVX2. A similar loop with a
-different maths function fares worse:
+The GCC 14.3 compiler optimises this into a vector loop for AVX2. However, a similar loop using another maths function doesn't fare so well:
 
 ```c
 void sin_array_scalar(const float *input, float *output, size_t count)
@@ -44,12 +42,9 @@ void sin_array_scalar(const float *input, float *output, size_t count)
 }
 ```
 
-C still compiles it, but in this build the loop calls the scalar `sinf`
-library function once per element. The build succeeds anyway, so only
-vectorisation diagnostics or the assembly would show that the work became
-scalar.
+The C compiler can still produce a binary from this, but in this case the loop ends up using the scalar sinf library function once for each element. The build succeeds nonetheless, so you'd need to check the vectorisation diagnostics or the assembly output to see the work had degenerated to scalar.
 
-Rake makes the vector requirement part of compilation:
+The Rake build system enforces the vector requirement in the compilation step:
 
 <!-- rake-check: reject "call to 'sin' is not supported by native scratch lowering" -->
 ```rake
@@ -63,14 +58,11 @@ $ rakec --verify-native --target x86-avx2 demo/soa-proof/rake/reject_sin.rk
 native lowering: call to 'sin' is not supported by native scratch lowering
 ```
 
-The profile has no vector lowering for this operation, so Rake stops at the
-line responsible, before the scalar loop reaches the application.
+In this case the profile doesn't have any vector lowering for the operation, so it stops at the offending line before the scalar loop makes it into the application.
 
 ### Explicit SIMD
 
-The usual next step is to write the vector operations explicitly. For the
-square-root loop, C's AVX2 intrinsics expose the register width, lane mask,
-loads and stores, and the final partial vector needs its own memory mask:
+The next logical step is to expand out the vector operations. For the square-root loop, the AVX2 intrinsics in C reveal the register width, lane mask, loads, stores and the need for a separate memory mask for the partial vector:
 
 ```c
 #include <immintrin.h>
@@ -101,8 +93,7 @@ void safe_root_avx2(const float *values, float *roots, size_t count)
 }
 ```
 
-[ISPC](https://ispc.github.io/ispc.html) supplies a parallel loop and manages
-its lanes, while its C-family syntax keeps the array indices and statements:
+[ISPC](https://ispc.github.io/ispc.html) provides a parallel loop, taking care of the lanes for us and using a C-family syntax so the array indices and statements are similar:
 
 ```c
 export void safe_roots(uniform float values[],
@@ -116,8 +107,7 @@ export void safe_roots(uniform float values[],
 }
 ```
 
-In Rake, we describe the eligible lanes and their calculation. The profile
-chooses the width, and the compiler handles the loads, stores and tail:
+In Rake we specify which lanes are valid and how to compute them. The profile will figure out the width, and the compiler will take care of the loads, stores and tail:
 
 <!-- rake-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 -->
 ```rake
@@ -140,10 +130,7 @@ run roots(input: stack Samples, output: stack Samples) -> stack Samples:
 
 ### A polynomial sine
 
-Suppose our algorithm only needs the sine of angles between −0.5 and 0.5
-radians. A ninth-degree polynomial over that interval can replace the general
-library call, and because it needs only multiplies and adds, it passes Rake's
-vector checks:
+Suppose we can restrict our algorithm to the sine of angles in the range −0.5 to 0.5 radians. We can use a ninth-degree polynomial on that interval, in place of the general library call, and this has the advantage that it consists of only multiplies and adds, so it satisfies the Rake vector checks:
 
 <!-- rake-check: verify x86-avx2 -->
 ```rake
@@ -158,9 +145,7 @@ scratch bounded_sine(values: f32s) -> f32s:
 
 ### Measured execution
 
-These bars return to the square-root example, with all four versions
-processing the same million-element input. C's automatic vectoriser already
-handles this loop, so its two vector versions and Rake finish at similar times.
+These bars go back to the square root example. All four of these versions run on the same million-element input. The GCC automatic vectoriser can cope with this loop, so the two vectorised versions and Rake finish about the same time.
 
 <figure class="diagram diagram-benchmark">
 <div class="diagram-panels">
@@ -211,8 +196,7 @@ handles this loop, so its two vector versions and Rake finish at similar times.
 <figcaption>Ryzen 7 5800X3D, AVX2, GCC 14.3, 5 October 2026, while other work kept its 16 threads busy. Medians of 31 samples, each averaging four passes, with execution order rotated. The scalar row disables C's vectoriser.</figcaption>
 </figure>
 
-[The benchmark source, flags and raw samples](https://github.com/rakelang/rake/tree/main/demo/safe-root)
-include bitwise result comparisons, guard-page tail checks and disassemblies.
+[Source code, flags and raw samples of the benchmark](https://github.com/rakelang/rake/tree/main/demo/safe-root) contain bitwise result checks, guard-page tail checks and disassemblies.
 
 ## The programming model
 
@@ -351,31 +335,15 @@ positive_roots: [ 4,  ·, 3,  ·]
 negative_roots: [ ·, -2, ·, -1]
 ```
 
-The dots are undefined lanes, and the compiler checks every later use of
-`positive_roots` against the mask where it's defined. The binding doesn't need
-a temporary array, so the value can stay in a vector register.
+The dots mean "undefined lane" and the compiler verifies all subsequent uses of `positive_roots` with the mask in which it is defined. The binding does not require a temporary array; the value can live in a vector register.
 
 ### Sweeps
 
-A `sweep` chooses the values that leave the function, trying its arms in
-order. The first two take each lane's root from the through block that
-computed it. The last arm gives zero to the lanes in neither mask, found by
-`gaps`, an exact mask inversion, so a NaN that passed neither comparison still
-gets a value. The result is
-`[4, -2, 3, -1]`, with each value still in its original lane, and because
-`sweep:` is the rake's result form, it needs no `return` keyword.
+A sweep operation selects the values which escape the function, in order, trying all its arms. The first two arms get the root for each lane from the through block where it was computed. The last arm assigns zero to lanes which were in neither mask, determined by gaps; this is a perfect complement of the two masks, so that a NaN which failed both comparisons can still get a value. The result is `[4, -2, 3, -1]` with the same values in the same lanes. Since `sweep:` is the result form of the rake, it doesn't require the return keyword.
 
-Reading `positive_roots` in a negative lane would be a compile error. If a
-later calculation needs a whole intermediate rack, a through fallback such as
-`else <0.0>` defines every lane. A final `_` arm catches unmatched lanes, and
-it's optional when the masks provably cover every lane, as these tines and
-their `gaps` do. Lanes outside a mask can't fail or raise a floating-point
-exception, because physical CPU profiles give inactive lanes benign operands
-and WebAssembly SIMD has no floating-point exception flags.
+Trying to read `positive_roots` in a negative lane would be an error at compile time. If you want a full intermediate rack for some subsequent computation, a through fallback like `else <0.0>` will define all the lanes. An optional _ final arm collects the unmatched lanes, which is omitted when the masks are guaranteed to cover all the lanes (as is the case here for tines and their gaps). Undefined lanes cannot trap or raise an FPE; in hardware CPU profiles they get benign operands, and WebAssembly SIMD has no FPE flags.
 
-[Lesson 8](/docs/playground/#lesson-8) lets you try an undefined-lane read,
-then add a fallback and inspect the result. [Tines, through and sweeps](/docs/tines-and-through/)
-defines the scope and masking rules.
+[Lesson 8](/docs/playground/#lesson-8) will let you experiment with reading an undefined lane, and inserting a fallback to examine the results. [Tines, through and sweeps](/docs/tines-and-through/) define scope and masking.
 
 ## Characteristics
 
@@ -485,10 +453,7 @@ Which is faster depends on how many particles survive, so the source chooses.
 
 ### Slow code
 
-Programs need setup, records, state and calls to C as well as kernels. That
-code is marked `slow`, and it can't hold a rack. Inside a run, `slow { ... }`
-is a scoped escape for scalar work, and its scalar result becomes a rack only
-through an explicit broadcast:
+Programs have setup, bookkeeping, state and C/kernel calls. These things are tagged slow and they don't rack. In the course of a run `slow { ... }` is a lexical escape to do scalar stuff. The resulting scalar is promoted to a rack explicitly with broadcast:
 
 ```rake
 run shift(values: []i32, out: mut []i32, <steps: i32>):
@@ -502,15 +467,11 @@ run shift(values: []i32, out: mut []i32, <steps: i32>):
   out[<0>] <- rack + <offset>
 ```
 
-The loop computes a scalar offset, and after `}` one vector add applies it to
-every lane. [The slow tier](/docs/slow-tier/#slow-blocks) defines the boundary.
+The loop calculates a scalar offset and the first vector add operation after } applies it to all lanes. [The slow tier](/docs/slow-tier/#slow-blocks) is the cutoff.
 
 ### Verified output
 
-`rakec --verify-native` disassembles what it built and checks it against the
-profile's rules: no hidden calls or stack work, one physical register per rack
-on physical targets, and only the permitted WebAssembly virtual instructions
-on `wasm-simd128`.
+`rakec --verify-native` disassembles what it generated and checks it against the profile. No hidden calls, no stack operations, on physical targets a rack is one physical register, on `wasm-simd128` only the allowed WebAssembly virtual instructions.
 
 ## Notation
 
@@ -556,9 +517,7 @@ explains.
 
 ## GPU execution: the design
 
-On an NVIDIA GPU, the planned rack will span a warp of 32 threads, each
-holding one lane's value, and Rake will check that no hidden loop processes
-the rack serially inside one thread.
+On an NVIDIA GPU, the new rack is sized for a warp of 32 threads, each containing a value for one lane, and Rake will ensure no sneaky loop runs the rack sequentially within a thread.
 
 <figure class="diagram diagram-gpu-rack">
 <div class="diagram-scroll" tabindex="0" role="region" aria-label="GPU rack diagram, scroll horizontally on a narrow screen">
@@ -588,23 +547,11 @@ the rack serially inside one thread.
 <figcaption>GPU design: each thread performs one lane's arithmetic in parallel with the other threads of its warp.</figcaption>
 </figure>
 
-The first proposed profile, `nvidia-ptx-sm120a`, will emit inspectable PTX and
-build a cubin ahead of time with a pinned NVIDIA toolchain. Rake will verify
-that device artifact and load those exact bytes, with no unverified PTX JIT
-fallback.
+The first suggested profile, `nvidia-ptx-sm120a`, will generate inspectable PTX and pre-compile a cubin with a fixed NVIDIA toolchain. Rake will ensure the device object is loaded, exactly these bytes, not some other PTX JIT-compiled if you're feeling lucky.
 
-The vectorisation rule carries over to the GPU's tensor cores, which multiply
-whole tiles of two matrices at once and do nothing else. A matrix product
-compiles to tensor-core instructions or the build fails, and `slow { ... }`
-marks one kept on the ordinary CUDA cores. A declared number format, from
-4-bit NVFP4 to TF32, runs as itself: a format the profile has no instruction
-for is rejected rather than quietly widened. A fused region compiles to one
-kernel whose intermediate values stay on chip, so norms, activations and
-softmax don't pay for a round trip through device memory between each
-operation.
+The vectorization restriction applies to the GPU's tensor cores, which perform nothing but multiply entire tiles of two matrices. You get tensor-core code for a matrix product, or the compilation fails; `slow { ... }` means a fall-back to the regular CUDA cores. You get the declared number format (from 4-bit NVFP4 up to TF32), or no such instruction is present in the profile and the compilation fails (no silent widening). A fused sequence compiles to a single kernel, whose intermediates all stay on chip; there's no point paying the price of a device-memory round-trip for each norm/activation/softmax.
 
-Some properties can be checked in the artifact, while others only show up when
-it runs:
+Some of these can be verified in the artifact, and some only at runtime:
 
 | Checkable contract | Needs execution evidence |
 | --- | --- |
@@ -615,10 +562,7 @@ it runs:
 | explicit lane-to-address patterns | memory transactions, caches and transfer costs |
 | declared numerical and synchronisation rules | elapsed time and application throughput |
 
-[The GPU design](/docs/gpu/) defines the proposed contract, including later
-SPIR-V/Vulkan and direct physical backends, and
-[the comparison with ISPC and Bend 2](/docs/comparisons/#gpu-execution-rake-ispc-and-bend)
-separates lane-parallel kernels from parallel fork–join tasks.
+[The GPU design](/docs/gpu/) defines the suggested contract, extending to later SPIR-V/Vulkan and direct physical backends, and [the comparison with ISPC and Bend 2](/docs/comparisons/#gpu-execution-rake-ispc-and-bend) makes the distinction between lane-parallel kernels and parallel fork–join tasks.
 
 ## Projects using Rake
 

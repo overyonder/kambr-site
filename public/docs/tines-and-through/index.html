@@ -107,11 +107,7 @@ example uses <code>f32s</code>, and the development compiler also accepts <code>
 results with <a href="/docs/primitives-operations-and-targets/#integer-racks">the native integer operation subset</a>.
 A scratch, rake or run can call one.</p>
 <h2 id="tines">Tines</h2>
-<p><code>tine #valid(values: f32s) means values &gt;= &lt;0.0&gt;</code> defines a reusable
-predicate with an explicit input. Applying <code>#valid(values)</code> computes one
-Boolean per lane. A global tine captures no surrounding values and stores
-no runtime mask. Every parameter has a type, with angle brackets around a
-uniform parameter and its argument:</p>
+<p><code>tine #valid(values: f32s) means values &gt;= &lt;0.0&gt;</code> creates a named, reusable predicate with an explicit value. The operation of <code>#valid(values)</code> on an input results in a lane-wise Boolean computation. Global tines have no external values and no associated runtime mask. All arguments have types, including the uniform parameters enclosed in angle brackets and their arguments.</p>
 <pre class="code code-rake"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">at_least</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">limit</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">x</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">limit</span><span class="tok-operator">&gt;</span></span>
 <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-tag">#</span><span class="tok-tag">at_least</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">x</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 
@@ -122,40 +118,16 @@ uniform parameter and its argument:</p>
     <span class="tok-operator-flow">|</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator-flow">=&gt;</span> <span class="tok-variable">rooted</span>
     <span class="tok-operator-flow">|</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">gaps</span> <span class="tok-operator-flow">=&gt;</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 </code></pre>
-<p>Global tines can refer to other global tines, including later ones in the
-file, but not recursively. Their arguments use pure
-arithmetic and fields, with no ordinary function calls.</p>
-<p>A rake can also define a local tine such as
-<code>tine #valid means values &gt;= &lt;0.0&gt;</code>. It refers directly to that rake's
-inputs or setup bindings and is applied as <code>#valid</code>, without arguments.
-Local tines can refer only to earlier local tines. A predicate combines
-comparisons and tines with <code>not</code>, <code>and</code> and <code>or</code>.</p>
-<p><code>#valid(values) gaps</code> selects the complement: every lane outside the tine.
-Parentheses invert a composed mask, as in <code>(#positive or #negative) gaps</code>.
-You might read the gaps of <code>x &gt;= &lt;0.0&gt;</code> as <code>x &lt; &lt;0.0&gt;</code>, but <code>gaps</code> inverts
-the Boolean mask instead of the comparison, so a NaN, which fails both
-comparisons, belongs to the gaps.</p>
+<p>Global tines can reference other global tines (including later ones in the same file), but not recursively. Argument expressions may only contain pure field and arithmetic expressions, and not ordinary function calls.</p>
+<p>A rake may also contain local tines, e.g. <code>tine #valid means values &gt;= &lt;0.0&gt;</code> which refer directly to the inputs or setup bindings of that rake, and is invoked without arguments as <code>#valid</code>. Local tines may only reference earlier local tines. A predicate is a combination of comparisons and tines joined by not, and, and or.</p>
+<p><code>#valid(values) gaps</code> computes the complement of the tine, all the lanes without the tine. Parenthesis reverses the order of the mask, e.g. <code>(#positive or #negative) gaps</code>. This may seem counterintuitive as you could interpret the gaps of <code>x &gt;= &lt;0.0&gt;</code> to mean <code>x &lt; &lt;0.0&gt;</code>. However, the gaps function reverses the Boolean mask, not the comparison, so a NaN that does not satisfy either comparison will still be a member of the gaps.</p>
 <h2 id="through-blocks">Through blocks</h2>
-<p><code>through #valid(values) into rooted:</code> computes roots in the selected lanes
-and binds them to <code>rooted</code>. Without <code>else</code>, the other lanes have no defined
-value. The compiler permits a later read only under a mask that implies
-the original mask. Reading <code>rooted</code> under <code>#valid(values) gaps</code>, or moving
-its undefined lanes into a selected lane with a shuffle, is a compile error.</p>
-<p>The header accepts a local tine, a global application, or a composed
-predicate in parentheses, such as <code>through (#valid and #large gaps)</code>.
-A fallback such as <code>else &lt;0.0&gt;</code> supplies a value for every inactive lane, so
-a later calculation can read the binding as a complete rack under any mask.</p>
-<p>The body is any <code>let</code> and fused bindings, then a final expression giving
-the result. It can't assign, loop, call a function other than a built-in
-operation, reduce across lanes, scan, or use <code>%</code>.</p>
-<p>Bindings inside the body are local to it, while the identifier after <code>into</code>
-belongs to the enclosing rake.</p>
-<p>An inactive lane's computation doesn't happen. It can't fail on an invalid
-operand, raise a floating-point exception, touch memory or have any other
-effect from its through body, and <code>rakec --interpret</code> skips it.</p>
-<p>A vector backend computes every lane, so it replaces the operands of
-inactive lanes with benign values before each operation that could raise an
-exception, then selects the results:</p>
+<p><code>through #valid(values) into rooted:</code> evaluates the roots in the selected lanes and stores them in rooted. Otherwise, the lanes are not defined. The compiler allows reading them later if and only if the mask implies the original mask. Reading rooted through <code>#valid(values) gaps</code> (moving the undefined lanes into the selected lane with a shuffle) is a compile error.</p>
+<p>The header can be a local tine, a global application or a parenthesized compound predicate: <code>through (#valid and #large gaps)</code>. If you provide a fallback such as <code>else &lt;0.0&gt;</code>, then you define the inactive lanes for any subsequent use, where the binding will be treated as a full rack for any mask.</p>
+<p>The body is any combination of lets and fused bindings, followed by an expression for the result. It may not use assignments, loops, non-intrinsic function calls, lane reduction, scan or %.</p>
+<p>The bindings declared in the body are local to it. The identifier after into is part of the enclosing rake.</p>
+<p>Inactive lanes do not execute. They can neither produce a fault due to an invalid operand nor raise an fp exception nor have any other effect through their through body. They are simply skipped by <code>rakec --interpret</code>.</p>
+<p>For vector backends, all the lanes are evaluated; thus, the operands of inactive lanes are replaced by benign values just before each operation that could possibly raise an exception, and then the results are selected:</p>
 <div class="table-scroll"><table><thead><tr><th>Operation</th><th>Benign operands in inactive lanes</th></tr></thead><tbody>
 <tr><td><code>sqrt</code></td><td><code>1.0</code></td></tr>
 <tr><td><code>+</code>, <code>-</code>, <code>min</code>, <code>max</code>, comparisons</td><td><code>0.0</code></td></tr>
@@ -164,11 +136,7 @@ exception, then selects the results:</p>
 <tr><td><code>fma</code></td><td><code>0.0</code></td></tr>
 </tbody></table>
 </div>
-<p>The native IR records each replacement, and the IR verifier rejects an
-exception-capable operation under a mask whose operands weren't replaced.
-WebAssembly has no floating-point exception state, so on <code>wasm-simd128</code> the
-compiler replaces no operands and the final selection discards each inactive
-lane's value. Memory accesses stay masked on every target.</p>
+<p>Each replacement is recorded in the native IR, and the IR verifier forbids use of an exception-capable operation under a mask where not all operands have been replaced. WebAssembly has no fp exception state, so on <code>wasm-simd128</code> the compiler never replaces any operand and the final selection simply discards the value of inactive lanes. Memory accesses are masked on all targets.</p>
 <h2 id="sweeps">Sweeps</h2>
 <pre class="code code-rake"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">high</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">scores</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">scores</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">90.0</span><span class="tok-operator">&gt;</span></span>
 <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">pass</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">scores</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">scores</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">50.0</span><span class="tok-operator">&gt;</span></span>
@@ -193,23 +161,11 @@ lane's value. Memory accesses stay masked on every target.</p>
   <span class="tok-function">grades</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">scores</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">result</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">result</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-number">1000.0</span> <span class="tok-operator">+</span> <span class="tok-variable">result</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-number">100.0</span> <span class="tok-operator">+</span> <span class="tok-variable">result</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">2</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-number">10.0</span> <span class="tok-operator">+</span> <span class="tok-variable">result</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>A sweep lists arms in priority order, and for each lane the first arm whose
-tine holds gives the result, so a score of 95, which is in both tines, gets 3.
-A final <code>_</code> arm is optional when the preceding masks provably cover every
-lane. Otherwise the sweep needs <code>_</code> or an explicit complementary mask using
-<code>gaps</code>. Unreachable arms are rejected.</p>
-<p>The coverage proof follows the Boolean relationships between tines, so it
-can prove <code>#a or #a gaps</code>, but it doesn't relate separate numeric
-comparisons: <code>x &gt;= &lt;0.0&gt;</code> and <code>x &lt; &lt;0.0&gt;</code> leave NaNs uncovered. A later read
-is checked under its arm's effective mask, after earlier arms have taken
-priority.</p>
-<p>Backends implement the sweep with vector selections. Checked source can't
-read their temporary values in inactive lanes or use them as a fallback.</p>
+<p>The sweep lists arms in priority order and returns the first one with a tine match for each lane, thus 95 (match in both tines) gives score 3. A trailing <code>_</code> arm is optional if all lanes are covered by the preceding ones (can be proven); otherwise it requires <code>_</code> or a complementary mask of <code>gaps</code>. Unreachable arms are rejected.</p>
+<p>The coverage check derives from the logic of tine matches and can thus handle <code>#a or #a gaps</code>, but doesn't consider disjoint numeric inequalities (<code>x &gt;= &lt;0.0&gt;</code> and <code>x &lt; &lt;0.0&gt;</code> results in NaNs being unhandled); it also checks the following read under the effective mask of its arm after the priority arms.</p>
+<p>Backends realize the sweep by using vector selection. The temporary results are inaccessible from the checked source and cannot be used as fallback on inactive lanes.</p>
 <h2 id="intermediate-and-final-fallbacks">Intermediate and final fallbacks</h2>
-<p>A through block's optional <code>else</code> fills the inactive lanes of its
-intermediate rack. A sweep's optional <code>_</code> supplies a final result for every
-lane left unselected by earlier arms, so they have different scopes even when both are
-zero.</p>
+<p>The optional <code>else</code> part of a through block fills inactive lanes in its intermediate rack. The <code>_</code> part of the sweep is optional and provides a final result for each lane not selected by the earlier arms, so they have different scopes even if both are zero.</p>
 <pre class="code code-rake"><code><span class="tok-keyword">rake</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span> <span class="tok-keyword">else</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span> <span class="tok-keyword">into</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-delimiter">:</span>
@@ -234,15 +190,8 @@ zero.</p>
 <tr><td>Result</td><td class="align-right">4</td><td class="align-right">−1</td><td class="align-right">3</td><td class="align-right">1</td></tr>
 </tbody></table>
 </div>
-<p>Here the sweep reads <code>rooted</code> only where <code>#valid</code> holds, so the intermediate
-zero in lane 1 is unused and a fallback of <code>&lt;999.0&gt;</code> would give the same
-result. The optimiser collapses the nested selections on that same mask into
-one selection. If the sweep's <code>_</code> arm read <code>rooted</code> instead, its fallback
-lanes would become part of the final result.</p>
-<p>Tines, through blocks and sweeps are pure computations, evaluated where they
-appear, and the compiler optimises their data flow together. A sweep selects
-a value for each lane in place, with no scattering, compaction or
-rearrangement of lanes.</p>
+<p>In this case the sweep reads <code>rooted</code> only where <code>#valid</code> is true, so the intermediate zero in lane 1 is ignored and the result would be the same with a fallback of <code>&lt;999.0&gt;</code> in the same place. The compiler combines the multiple selections on the same mask into one selection. If the sweep's <code>_</code> arm read <code>rooted</code> instead, the fallback lanes would contribute to the final result.</p>
+<p>Tines, through blocks and sweeps are pure computations that are evaluated in place and the compiler combines their data flow for optimisations. The sweep is a local selection of a value for each lane and does not scatter, compact or reorder lanes.</p>
 
     </main>
 <nav class="page-contents" aria-label="On this page">

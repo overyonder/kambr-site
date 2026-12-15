@@ -111,22 +111,14 @@ C <code>bool</code>:</p>
   <span class="tok-keyword">return</span> <span class="tok-number">0</span>
 </code></pre>
 <h2 id="process-arguments">Process arguments</h2>
-<p><code>slow main</code> takes either no parameters or an argument count and a pointer to
-byte strings:</p>
+<p><code>slow main</code> accepts either no arguments or an argument count and a pointer to byte strings:</p>
 <pre class="code code-rake"><code><span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">argc</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">argv</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">ptr</span> <span class="tok-keyword">ptr</span> <span class="tok-type-builtin">u8</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">if</span> <span class="tok-function">is_null</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">argv</span><span class="tok-punctuation-bracket">[</span><span class="tok-keyword">unchecked</span> <span class="tok-variable">argc</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-keyword">return</span> <span class="tok-variable">argc</span>
   <span class="tok-keyword">return</span> <span class="tok-number">255</span>
 </code></pre>
-<p><code>argc</code> includes the program at <code>argv[0]</code>, each string ends with a zero byte,
-and <code>argv[argc]</code> is a null pointer. A UTF-8 character may occupy several
-bytes. Pointer indexing is <code>unchecked</code>, so the program needs to stay within
-the argument count and each string's bounds.</p>
-<p>The emitted entry is C's <code>int main(int argc, char **argv)</code>, which needs the
-platform C runtime, or WASI libc on WebAssembly. It passes <code>main</code> a copy of
-the pointer array, freed when <code>main</code> returns, so don't retain the array's
-address beyond the call. In <code>rakec --interpret</code>, <code>argv[0]</code> is the input file
-path, and the browser interpreter supplies <code>program</code> and no other arguments.</p>
+<p><code>argv[argc]</code> is a null pointer. The strings are zero-terminated byte strings. The strings may have multi-byte characters, encoded as UTF-8. The program must not exceed the array bounds or the string bounds. argc includes the program name at <code>argv[0]</code>.</p>
+<p>This produces C's <code>int main(int argc, char **argv)</code>, which requires the C runtime library on the platform (or WASI libc on WebAssembly). It passes <code>argc</code> and <code>argv</code> as a copied array to <code>main</code>, and frees this when <code>main</code> exits, so don't use the pointer to this array beyond the <code>main</code> call. For <code>rakec --interpret</code> <code>argv[0]</code> is the name of the input file, and for the browser interpreter, it passes only the program and no other arguments.</p>
 <h2 id="an-example">An example</h2>
 <pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Samples</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">value</span><span class="tok-punctuation-delimiter">;</span>
@@ -155,10 +147,7 @@ path, and the browser interpreter supplies <code>program</code> and no other arg
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">sums</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">7</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-number">4.0</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">+</span> <span class="tok-variable">calls</span>
 </code></pre>
 <h2 id="slow-blocks">Slow blocks</h2>
-<p><code>slow {</code> enters scalar code and <code>}</code> returns to the enclosing mode. A block
-can contain scalar loops, calls, records, arrays and access to module state.
-Its last expression produces its scalar value, while a final semicolon or no
-final expression produces nothing.</p>
+<p><code>slow {</code> enters scalar code and <code>}</code> returns to the surrounding mode. The block may contain scalar loops, calls, records and arrays, and access to module state. The last expression in the block determines the scalar result, or there is no result if the block ends in a semicolon or no expression.</p>
 <pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">shift</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">steps</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">rack</span> <span class="tok-operator">=</span> <span class="tok-variable">values</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span>
   <span class="tok-keyword">let</span> <span class="tok-operator">&lt;</span><span class="tok-variable">offset</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span> <span class="tok-operator">=</span> <span class="tok-keyword">slow</span> <span class="tok-punctuation-bracket">{</span>
@@ -175,23 +164,10 @@ final expression produces nothing.</p>
   <span class="tok-function">shift</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">shifted</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">3</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-variable">shifted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">shifted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">shifted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">2</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">shifted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span>
 </code></pre>
-<p>Inside the block, <code>steps</code> is a bare scalar name, and outside it <code>&lt;offset&gt;</code>
-explicitly broadcasts the result.</p>
-<p>Blocks have lexical scope and may nest. Their locals end at <code>}</code> and can't
-shadow an enclosing binding, although sibling blocks may reuse a name. A block
-inside a slow function shares that function's mutable locations. A block in a
-run can read the run's uniforms and scalar-element views and write a mutable
-view, but it can't refer to a rack, mask, rack array or stack column. Block
-results are scalar or void, so no local array, record or borrowed view
-escapes.</p>
-<p>Semicolons separate statements on one line, as in
-<code>slow { let x = 2; x + 1 }</code>, which produces 3, and multiline bodies are
-indented like other Rake bodies. <code>slow {}</code> is empty. A <code>return</code> inside a slow
-function's block returns from that function. Runs have no early <code>return</code>, and
-in a run, <code>break</code> and <code>continue</code> inside a block refer only to scalar loops
-inside that block.</p>
-<p>Scratches, rakes and fused regions reject slow blocks. Blocks and whole
-programs with memory runs compile for WebAssembly only.</p>
+<p>Inside the block, steps is simply a scalar name. Outside the block, <code>&lt;offset&gt;</code> explicitly broadcasts the result.</p>
+<p>A block has lexical scope and can be nested. Its locals are terminated by } and cannot shadow any binding from a surrounding block; sibling blocks can re-use a name. A block within a slow function can use the same mutable locations. A block within a run can use the run's uniforms and scalar-element views, and can write to a mutable view. It cannot access a rack, mask, rack array or stack column. Because a block's result is always scalar or void, it cannot escape any local array, record or borrowed view.</p>
+<p>Statements within the same line are separated by semicolons, as in <code>slow { let x = 2; x + 1 }</code> which gives 3. For multiline bodies, indentation is the same as other Rake bodies. <code>slow {}</code> is an empty block. Inside a slow function's block, a return statement returns from the slow function. There is no early return from a run. Inside a run, break and continue statements within a block only apply to scalar loops within that block.</p>
+<p>Slow blocks are not allowed within scratches, rakes, or fused regions. Blocks and entire programs containing memory runs will only compile to WebAssembly.</p>
 <h2 id="definitions">Definitions</h2>
 <div class="table-scroll"><table><thead><tr><th>Definition</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>slow name(parameters) -&gt; T:</code></td><td>a scalar function, with or without <code>-&gt; T</code></td></tr>
@@ -294,10 +270,7 @@ count, columns, moves and copies. Slow functions can't take or return stacks.</p
 <tr><td><code>e</code></td><td>a call evaluated for its effect</td></tr>
 </tbody></table>
 </div>
-<p>A name is bound once in its scope and can't shadow an enclosing binding or a
-module definition. A counted loop's index is <code>i32</code> unless declared otherwise.
-Its step needs to be positive, and the loop stops at the bound without
-stepping past it, so the index can't overflow.</p>
+<p>A name is only bound once in scope and cannot shadow a module definition or a binding in an enclosing scope. The index of a counted loop is <code>i32</code> by default (it can be explicitly changed). It must be a positive step and the loop terminates at the upper bound, not including it. Therefore it cannot overflow.</p>
 <h2 id="expressions">Expressions</h2>
 <p>Operands of an arithmetic or comparison operator have one type, because there
 are no implicit conversions. A literal takes the type of the operand beside it
@@ -423,25 +396,15 @@ rack in the callee. Slow code can call a scratch or rake only when all its
 parameters are uniform and its result is a scalar.</p>
 <h2 id="the-explicitness-rules">The explicitness rules</h2>
 <ul>
-<li>Slow code can't name, hold, pass or return a rack, mask or rack array.</li>
-<li>Slow code reaches vector work only by calling a run, or a scratch or rake
-with uniform parameters, and every scalar that becomes a rack is marked
-<code>&lt;...&gt;</code> at the call. A <code>&lt;...&gt;</code> mark anywhere else in slow code is an error.</li>
-<li>Outside a slow block, vector code can't call slow code or an extern, and
-can't read module state.</li>
-<li>Inside vector code, uniform scalars are marked at their declaration and
-use, broadcasts are explicit, and a computation that can't stay in the
-target's racks is rejected.</li>
-<li>A run may keep a rack alive across a slow block, but the block can't
-capture it or turn it into scalar lanes.</li>
-<li>Slow code can't appear in a fused binding.</li>
-<li>Slow code's <code>if</code> is scalar control flow around vector calls and never
-selects lanes, which remains the job of tines, <code>through</code>, sweeps and mask
-<code>if</code>s.</li>
+<li>Slow code can not name, hold, pass or return a rack, mask or rack array.</li>
+<li>Slow code can only get at vector work by calling a run, or a scratch or rake with uniform parameters, and all scalar that gets converted to a rack is tagged <code>&lt;...&gt;</code> at the call. A <code>&lt;...&gt;</code> tag anywhere else in slow code is an error.</li>
+<li>Outside a slow block, vector code cannot call slow code or an extern, or access module state.</li>
+<li>Inside vector code, uniform scalars are tagged at declaration and use, broadcasts are explicit, and a computation that cannot fit in the target's racks is rejected.</li>
+<li>A run can hold a rack alive across a slow block, but it cannot be captured or converted to scalar lanes in the block.</li>
+<li>Slow code cannot appear in a fused binding.</li>
+<li>Slow code's if is scalar control flow around vector calls, and never lane selection, which is still the province of tines, through, sweeps and mask ifs.</li>
 </ul>
-<p>Scratches, rakes and runs in a whole program get the same selection, C
-emission, checks and object verification as in any other program, and slow
-code is plain C beside them.</p>
+<p>Scratches, rakes and runs in an entire program are subject to the same selection, C emission, checking and object verification as they would be in any other program, and slow code is just plain C around them.</p>
 <h2 id="executable-semantics">Executable semantics</h2>
 <p><code>rakec --interpret</code> defines what a whole program means, independently of its
 C. It runs slow code over values, copying records and arrays and aliasing
@@ -451,32 +414,10 @@ stack's limit is missing. The interpreter evaluates a run's rack
 expressions in the same reference semantics as scratches. An extern has no
 implementation there, so programs that call C are tested through C.</p>
 <h2 id="the-c-unit">The C unit</h2>
-<p>Ordinary slow functions have external C linkage, including on WebAssembly, so
-independently compiled C can call them. A parameterless entry is
-<code>int main(void)</code>. Records, arrays and views are structs, state and embedded
-data are statics, and each run is an external, never-inlined <code>void</code> function.
-Checked operations call <code>__builtin_trap</code>.</p>
-<p>On the native path, slow functions use the platform C ABI. Scalar and pointer
-arguments pass by value, array and record arguments are borrowed pointers, and
-record results return by value. Header-backed records and unions keep their C
-layout, including native pointer widths and padding. Module state is
-process-wide and needs the caller's usual synchronization when several
-threads use it.</p>
-<p>A slow block in a run becomes a never-inlined scalar helper that takes
-captured uniforms as scalars and captured views as pointer/count pairs, so
-the run needs no C stack frame.</p>
-<p>A slow function's aggregate locals form one frame. Frames of at most 256
-bytes stay on the host stack, and larger ones use Rake's bounded arena, which
-lives in linear memory on WebAssembly and is thread-local on native targets.
-On WebAssembly this keeps large locals off the C stack, because wasm-ld places
-its default 64 KiB stack after static data, where an overflow would overwrite
-that data without a trap.
-<code>RAKE_FRAME_BYTES</code> sets its capacity, 4 MiB unless defined otherwise when
-compiling the C, and alignment padding counts against it. Each call releases
-its frame on normal return, after copying any returned value. Running out of
-capacity or failing to allocate a thread's arena traps. Nonlocal exits such as
-C <code>longjmp</code> bypass frame cleanup and are unsupported across active Rake
-frames.</p>
+<p>Slow functions are C functions (with C linkage, even on WebAssembly) and thus callable from any other C code you might have compiled. The entry point with no arguments is <code>int main(void)</code>. Arrays, views and records are structs. Static data holds state and embedded data. Each run is an external, never-inlined <code>void</code> function. Checked operations invoke <code>__builtin_trap</code>.</p>
+<p>On native targets, slow functions follow the C ABI for the target platform: Arguments of scalar type or pointer type are passed by value. Array arguments and record arguments are borrowed pointers. Record return values are returned by value. Records and unions with a backing header preserve their C representation, including native size of pointers and padding. Module state is process-wide and must be synchronized by the caller in the usual way if accessed by multiple threads.</p>
+<p>A slow block in a run becomes a never-inlined scalar helper function which takes scalar arguments for captured uniform values and pointer/count arguments for captured view values; thus the run does not require a C stack frame.</p>
+<p>All aggregate local variables of a slow function together constitute a single stack frame. Frames of up to 256 bytes are allocated on the host stack; larger ones are allocated in Rake's bounded arena, which on WebAssembly is linear memory; on native targets the arena is thread-local. On WebAssembly this avoids large locals on the C stack; wasm-ld places the stack (default size 64 KiB) after static data, so an overflow would write over that static data, without trapping. <code>RAKE_FRAME_BYTES</code> sets the size of the arena (4 MiB by default if not overridden when compiling the C), including alignment padding. Each frame is released on normal return from the call, copying back any returned value. Exceeding the capacity of the arena or not being able to allocate one for the current thread causes a trap. Non-local exits like C longjmp do not clean up frames; such exits are not supported between active Rake frames.</p>
 <h2 id="verification">Verification</h2>
 <p>For a native mixed program, <code>--emit-obj</code> and <code>--verify-native</code> both check each
 embedded register kernel and native stack run in the final object. The

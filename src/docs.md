@@ -1,6 +1,3 @@
 # Documentation
 
-These pages describe Rake 0.7.0. The language pages define each form, starting
-from [the syntax reference](/docs/syntax/). Every Rake program in them is
-compiled by the documentation checks, and most also run with their stated
-result. Proposed GPU profiles are designs, with no implementation yet.
+This documentation is for Rake 0.7.0. The language documentation covers each language construct, beginning with [the syntax reference](/docs/syntax/). All Rake programs shown in this documentation are processed by the documentation checks and most of them are also executed with their specified output. Suggested GPU profiles are drafts, they are not implemented.

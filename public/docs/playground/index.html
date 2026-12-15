@@ -107,12 +107,7 @@
     </section>
   </div>
 </section>
-<article id="playground-reference" class="playground-reference"><p>The playground teaches Rake to someone who has never written SIMD code, with
-small programs to edit and run in the browser. Each lesson introduces one
-idea and makes it visible in the result, the lane trace, the generated code or
-a compiler message. This page is the lessons' source: the documentation
-checker compiles every program here and verifies its stated result, so a
-language change that breaks a lesson fails the compiler's tests.</p>
+<article id="playground-reference" class="playground-reference"><p>A playground that teaches Rake to someone who has never seen SIMD code, consisting of tiny programs to edit and execute in the browser. The lessons are designed such that every lesson teaches exactly one thing that is visible in the result, the lane trace, the generated code or a compiler message. This page is the source of all lessons, and is run through a documentation checker which compiles all of the programs and checks whether they produce the intended result. This way, when the language changes in a way that breaks a lesson, the compiler's tests will fail.</p>
 <h2 id="tabs-and-targets">Tabs and targets</h2>
 <p>The editor has four output tabs:</p>
 <div class="table-scroll"><table><thead><tr><th>Tab</th><th>Shows</th></tr></thead><tbody>
@@ -150,9 +145,7 @@ binds a name to a value, and <code>~~</code> starts a comment.</p>
 <p>Result: <code>main returned 42</code>. Change <code>6 * 7</code> to <code>9 * 9</code> and run, and Result
 changes to <code>main returned 81</code>.</p>
 <h2 id="2-changing-values">2. Changing values</h2>
-<p>A <code>let</code> is bound once. A name that changes is a location, made with <code>:=</code> and
-changed with <code>&lt;-</code>. <code>for i from 0 up to 10:</code> counts from 0 to 9, and <code>%</code> is
-the remainder.</p>
+<p>One let binding is permanent. A changing name is a place, created by <code>:=</code> and altered by <code>&lt;-</code>. <code>for i from 0 up to 10:</code> loops over numbers 0..9, and % is modulo.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-rake"><code><span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">total</span> <span class="tok-operator">:=</span> <span class="tok-number">0</span>
@@ -161,16 +154,9 @@ the remainder.</p>
       <span class="tok-variable">total</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">total</span> <span class="tok-operator">+</span> <span class="tok-variable">i</span>
   <span class="tok-keyword">return</span> <span class="tok-variable">total</span>
 </code></pre>
-<p>Result: <code>main returned 20</code>, the sum of 0, 2, 4, 6 and 8. Change
-<code>total := 0</code> to <code>let total = 0</code> and run. Messages says
-<code>this location can't be assigned</code> at the <code>&lt;-</code>, because an immutable binding
-can't change.</p>
+<p>Result: <code>main returned 20</code>, the sum of 0, 2, 4, 6 and 8. If you change <code>total := 0</code> to <code>let total = 0</code> and execute, you will see Messages saying <code>this location can't be assigned</code> at <code>&lt;-</code> because an immutable binding can't be changed.</p>
 <h2 id="3-a-rack">3. A rack</h2>
-<p><code>f32s</code> is a rack: four <code>f32</code> values in one WebAssembly <code>v128</code>. A <code>run</code> is
-vector code that reads and writes memory. Its parameter <code>x: []f32</code> is a view
-of floats, and <code>out: mut []f32</code> is a writable one. <code>x[&lt;0&gt;]</code> loads the rack of
-four floats starting at element 0, <code>out[&lt;0&gt;] &lt;- ...</code> stores one, and <code>&lt;2.0&gt;</code>
-is the number 2 in every lane.</p>
+<p><code>f32s</code> is a rack: it is a vector of four <code>f32</code> values packed into a WebAssembly <code>v128</code>. A run is vector code: it accesses memory and writes to memory. Its inputs <code>x: []f32</code> is a view of floats; <code>out: mut []f32</code> is a view of floats you can write to. <code>x[&lt;0&gt;]</code> reads the rack of 4 floats from position 0 of the vector; <code>out[&lt;0&gt;] &lt;- ...</code> writes one; <code>&lt;2.0&gt;</code> is the number 2 in each lane of the rack.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">twice</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">x</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">2.0</span><span class="tok-operator">&gt;</span></span>
@@ -181,15 +167,9 @@ is the number 2 in every lane.</p>
   <span class="tok-function">twice</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">doubled</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">doubled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">doubled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">doubled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">2</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">doubled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 20</code>. Change <code>&lt;2.0&gt;</code> to <code>&lt;3.0&gt;</code> and run, and Result
-becomes <code>main returned 30</code>. In Lanes, the load fills a row of four cells,
-<code>1 2 3 4</code>, and the multiply turns the whole row into <code>3 6 9 12</code> in one step,
-and Code shows it as one <code>wasm_f32x4_mul</code>.</p>
+<p>Result: <code>main returned 20</code>. Now change it to <code>&lt;3.0&gt;</code> and run again; Result changes to <code>main returned 30</code>. In Lanes you see the load operation sets a whole row of 4 cells to <code>1 2 3 4</code> and then the multiply operation converts the entire row to <code>3 6 9 12</code> in one fell swoop; in Code you see it as one <code>wasm_f32x4_mul</code>.</p>
 <h2 id="4-marking-uniforms">4. Marking uniforms</h2>
-<p>A <code>scratch</code> is a function of racks. <code>&lt;factor: f32&gt;</code> declares a uniform, one
-scalar shared by every lane, and <code>&lt;factor&gt;</code> uses it. The brackets appear in
-both places so that every point where a scalar becomes a rack shows on the
-page.</p>
+<p>Scratch is a function of racks. <code>&lt;factor: f32&gt;</code> declares a uniform, shared by all the lanes; <code>&lt;factor&gt;</code> uses it. The brackets occur in both places to show where the transition from scalar to rack happens.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scale</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">values</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">factor</span><span class="tok-operator">&gt;</span></span>
@@ -204,14 +184,11 @@ page.</p>
   <span class="tok-function">scale_all</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">scaled</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">factor</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">scaled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 40</code>. Slow code writes <code>factor</code> bare, because there
-it's just a number, and marks it <code>&lt;factor&gt;</code> at the call, where it crosses into
-vector code. Delete the brackets around <code>factor</code> inside the scratch and run:</p>
+<p>Result: <code>main returned 40</code>. Slow code writes factor naked where it is just a number, <code>&lt;factor&gt;</code> at the call site where it enters vector code. Lose the brackets in factor in the scratch and run:</p>
 <pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scale</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">values</span> <span class="tok-operator">*</span> <span class="tok-variable">factor</span>
 </code></pre>
-<p>The message points at <code>factor</code> and says what to write. Broadcasting a scalar
-costs an instruction, and Rake never does it out of sight.</p>
+<p>The message tells you what to write, and tells you that you're doing it on factor. Broadcasting a scalar costs an instruction, which Rake never does in the dark.</p>
 <h2 id="5-loops-and-reductions">5. Loops and reductions</h2>
 <p>In a run, <code>for &lt;i: i32&gt; from &lt;0&gt; up to &lt;n&gt; by &lt;4&gt;:</code> counts in steps of four,
 with a uniform index. <code>sums := &lt;0.0&gt;</code> is a location holding a rack of four
@@ -280,7 +257,7 @@ Change the first value of <code>a</code> from <code>1.0</code> to <code>6.0</cod
 takes the other subtraction for that lane. Both subtractions still run on all
 four lanes, because there's only one instruction stream.</p>
 <h2 id="8-tines-and-sweeps">8. Tines and sweeps</h2>
-<p>The square root of a negative number is NaN:</p>
+<p>Taking the square root of a negative value is NaN.</p>
 <pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
@@ -293,12 +270,7 @@ four lanes, because there's only one instruction stream.</p>
   <span class="tok-function">all_roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">2</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: a trap at the last line, <code>-nan does not fit i32</code>, with <code>4 NaN 3 1</code> in
-Lanes. A rake guards the lanes instead. <code>tine #valid(values: f32s) means values &gt;= &lt;0.0&gt;</code> is a reusable predicate defined outside the rake, and
-<code>#valid(values)</code> computes the mask of lanes that may take a root.
-<code>through #valid(values) into rooted:</code> binds roots in those lanes and leaves
-the others undefined, so the sweep reads <code>rooted</code> only where the tine holds,
-and the <code>gaps</code> arm supplies zero for every other lane.</p>
+<p>Result: trap on the last line because <code>-nan</code> is out of range of <code>i32</code>, so the NaN has made Lanes: <code>4 NaN 3 1</code>. There's a rake protecting the lanes. The predicate <code>tine #valid(values: f32s) means values &gt;= &lt;0.0&gt;</code> is defined separately from the rake, and <code>#valid(values)</code> generates a mask of lanes that have valid values to take the root of. <code>through #valid(values) into rooted:</code> assigns values to the lanes for which the predicate holds, and undefined values elsewhere, so that when the sweep is run it will only be run over the lanes for which the tine is valid, and the gaps arm will fill in a zero for any others.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-rake"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 
@@ -319,24 +291,11 @@ and the <code>gaps</code> arm supplies zero for every other lane.</p>
   <span class="tok-function">all_roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">2</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 8</code>, and the NaN has left Lanes: <code>4 0 3 1</code>.</p>
-<p>Change the <code>gaps</code> arm's value to <code>&lt;-1.0&gt;</code> and run. The result becomes
-<code>main returned 7</code>, with output lanes <code>4 -1 3 1</code>. There's no intermediate zero
-to change, because <code>rooted</code> has a value only where <code>#valid(values)</code> holds.</p>
-<p>Delete the <code>gaps</code> arm and run, and the compiler reports
-<code>Sweep does not provably cover every lane</code>. Restore it, then change its value
-to <code>rooted</code>. That's refused too, because it would read the root in the
-negative lane, where none was computed. To define that lane, add
-<code>else &lt;999.0&gt;</code> before <code>into rooted</code> in the through header, and run with
-<code>rooted</code> still in both sweep arms: the result is now 1007. Reset the lesson to
-restore its original behaviour.</p>
+<p>Result: <code>main returned 8</code>, and the NaN has now left Lanes: <code>4 0 3 1</code>.</p>
+<p>Set the value of the gaps arm to <code>&lt;-1.0&gt;</code> and run. Result is now <code>main returned 7</code>, output lanes <code>4 -1 3 1</code>. Note there is no intermediate zero to modify because rooted has a value only when the predicate <code>#valid(values)</code> holds.</p>
+<p>Remove the gaps arm and run. Compiler error: <code>Sweep does not provably cover every lane</code>. Re-instate the arm and change its value to rooted. That also fails: the compiler won't allow reading the negative value lane for which no root was calculated. To fix it, insert <code>else &lt;999.0&gt;</code> before <code>into rooted</code> in the through header, then run with rooted still in both sweep arms: now we get 1007. Reset the lesson to return to the original state.</p>
 <h2 id="9-columns">9. Columns</h2>
-<p>A <code>pack</code> describes one particle, and a <code>stack</code> stores many particles as a
-column for each field, with a count of records. In a run,
-<code>particles.position</code> is the entire position column, and the compiler visits
-it a rack at a time, including a final partial rack. The byte column <code>age</code>
-stays one byte per record. <code>widen</code> extends it to unsigned 32-bit lanes,
-and <code>to_f32</code> converts those to floats for the calculation.</p>
+<p>One particle is represented in a pack, and many are in a stack, where all particles of one field are in one column, and the number of records in the column is also counted. In a run the whole position column is represented as <code>particles.position</code>, which the compiler iterates rack-wise, plus a final partial rack. The age column of bytes is one byte per record, which is then widened to unsigned 32-bit lanes, which is then converted to floats to do the computation with <code>to_f32</code>.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particles</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">position</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-property">velocity</span><span class="tok-punctuation-delimiter">;</span>
@@ -359,18 +318,9 @@ and <code>to_f32</code> converts those to floats for the calculation.</p>
     <span class="tok-variable">total</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">total</span> <span class="tok-operator">+</span> <span class="tok-variable">particles</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">position</span><span class="tok-punctuation-bracket">[</span><span class="tok-variable">i</span><span class="tok-punctuation-bracket">]</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">total</span> <span class="tok-operator">*</span> <span class="tok-number">10.0</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 1570</code>. Calling <code>advance</code> moves the stack in and returns
-it with <code>position</code> replaced, so the program assigns the result back to
-<code>particles</code>. Change <code>let n = 6</code> to <code>let n = 5</code> and run. The second rack in
-Lanes now has one live lane and three empty ones, because the tail loads and
-stores only the record that exists.</p>
-<p>Now keep only the young particles. Add <code>tine #young means age &lt; &lt;2.0&gt;</code> after
-the <code>let</code> in <code>advance</code>, and change its last line to <code>compact particles with { position: ... } where #young</code>, keeping the same position expression. With
-<code>n = 6</code> the result is <code>main returned 860</code>: four particles remain, moved to the
-front of each column, and <code>count(particles)</code> is 4.</p>
-<p>The lesson starts on WebAssembly, with four records per rack, as on SSE2 and
-NEON. Select AVX2, with eight, or AVX-512, with sixteen, and both counts above
-fit in one partial rack.</p>
+<p>Result: <code>main returned 1570</code>. Calling advance moves the stack in and returns it with the position replaced, so the program has to put it back into particles. Change <code>let n = 6</code> to <code>let n = 5</code> and run. Now the second rack in Lanes has only one live lane and three empty ones, because only the existing record is loaded and stored at the tail.</p>
+<p>Now only keep the young particles. Add <code>tine #young means age &lt; &lt;2.0&gt;</code> after the <code>let</code> in <code>advance</code> and change its last line to <code>compact particles with { position: ... } where #young</code>, keeping the same expression for position. Now with <code>n = 6</code> we get <code>main returned 860</code>. Only four particles have survived, which are now in front of all columns, and <code>count(particles)</code> is 4.</p>
+<p>The lesson was started on WebAssembly, where 4 records fit into one rack as on SSE2 and NEON. Choose AVX2 with 8, or AVX-512 with 16, and both counts fit into one partial rack.</p>
 <h2 id="10-a-whole-program">10. A whole program</h2>
 <p>Slow code holds a program's records, state and control flow. A <code>record</code>
 groups fields, <code>state games: i32 := 0</code> keeps a value for the life of the
@@ -426,20 +376,12 @@ explicit boundary from a rack to a scalar.</p>
   <span class="tok-keyword">return</span> <span class="tok-number">0</span>
 </code></pre>
 <h2 id="11-proved-or-refused">11. Proved or refused</h2>
-<p>The target menu chooses a profile, and each profile has its own rules for
-compiled programs. Physical profiles keep every rack in one register
-without calls or spills, while WebAssembly keeps every rack as one <code>v128</code> and
-uses only the profile's listed virtual instructions. Rake has no vector sine
-yet:</p>
+<p>The target menu selects a profile, and each profile has different rules for compiled programs. Physical profiles keep each rack in one register without calls or spills, and WebAssembly keeps each rack as a single <code>v128</code> and only executes the virtual instructions listed by the profile. Note that Rake doesn't yet have a vector sine:</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">wave</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">sin</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Run the program and read the unsupported-operation message, then replace
-<code>sin(values)</code> with <code>abs(values)</code> and run again. The supported operation
-compiles, and Code shows its vector instruction. A C compiler given a sine of
-every lane may call the scalar <code>sinf</code> once per lane and carry on, slower,
-whereas Rake stops and says which operation it can't compile.</p>
+<p>Run this and see the message about unsupported operations, then edit and replace <code>sin(values)</code> with <code>abs(values)</code> and run. Now it compiles and Code shows the vector instruction. A C compiler with a sine of every lane might just call scalar sinf once for each lane and continue, more slowly, but Rake stops and tells you what it can't compile.</p>
 <h2 id="12-bits">12. Bits</h2>
 <p>Racks hold integers too. A <code>u8s</code> rack holds sixteen bytes, and here each byte
 is one row of an 8 by 8 board, with its bits as the row's cells.
@@ -511,18 +453,8 @@ literal, and <code>[0.0; 4]</code> is four copies of <code>0.0</code>, as in Rus
 uniform index loads a rack of consecutive elements, and <code>x[i]</code> in slow code
 reads one.</p>
 <h2 id="ligatures">Ligatures</h2>
-<p>A programming font with ligatures, such as this site's JetBrains Mono,
-Fira Code or Cascadia Code, draws operators such as <code>-&gt;</code>, <code>&lt;-</code>, <code>=&gt;</code>,
-<code>&lt;|</code> and <code>~~</code> as single symbols, while the file still holds the plain
-characters.</p>
-<p>A negative uniform literal starts with the same two characters as assignment,
-so all three fonts draw <code>&lt;-1.0&gt;</code> as an
-arrow followed by <code>1.0&gt;</code>. The playground highlights <code>&lt;-1.0&gt;</code> as a uniform and
-turns ligatures off inside uniforms, so the literal keeps its characters while
-<code>total &lt;- total</code> still gets its arrow. In an editor without that rule,
-<code>&lt; -1.0&gt;</code> with a space means the same and draws plainly. The Ligatures switch
-beside the target menu shows the plain characters, for copying code into an
-editor that draws them differently.</p>
+<p>If you're using a programming font with ligatures, like the one on this site (JetBrains Mono), Fira Code or Cascadia Code, these operators <code>-&gt;</code>, <code>&lt;-</code>, <code>=&gt;</code>, <code>&lt;|</code> and <code>~~</code> will be drawn as such, but the raw characters are still stored in the file.</p>
+<p>The negative uniform literal begins with the same two characters as assignment, so all of these fonts will draw <code>&lt;-1.0&gt;</code> as an arrow followed by <code>1.0&gt;</code>. The playground knows that <code>&lt;-1.0&gt;</code> is a uniform and turns off the ligatures inside of them, so the literal is left raw, but <code>total &lt;- total</code> will get the arrow. If you're in an editor that doesn't have that rule, <code>&lt; -1.0&gt;</code> (with a space) is equivalent and will be drawn normally. If you flip the Ligatures switch next to the target menu you can see the raw characters, for pasting code into an editor that handles it differently.</p>
 </article>
     </main>
 

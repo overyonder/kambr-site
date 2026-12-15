@@ -75,9 +75,7 @@
 </nav>
     <main class="content">
 <h1 id="rake-and-other-languages">Rake and other languages</h1>
-<p>Rake's closest established relative is Intel's ISPC, because both let a
-programmer express parallel lanes directly, whereas Bend 2 expresses parallel
-tasks.</p>
+<p>Rake's closest relative in existing languages is Intel's ISPC, since both allow the programmer to directly describe parallel lanes, while Bend 2 allows the programmer to describe parallel tasks.</p>
 <h2 id="ways-to-write-simd-code">Ways to write SIMD code</h2>
 <div class="table-scroll"><table><thead><tr><th>Approach</th><th>Left to the programmer</th></tr></thead><tbody>
 <tr><td>A C or Rust scalar loop</td><td>confirming that autovectorisation happened at the intended width, without helper calls, and still happens after the next change to the source or compiler</td></tr>
@@ -86,21 +84,10 @@ tasks.</p>
 <tr><td>A Rake profile</td><td>choosing the profile. The compiler proves the profile's rules or rejects the program</td></tr>
 </tbody></table>
 </div>
-<p>The compiler repository's <code>demo/soa-proof</code> harness writes
-<code>output_x[i] = position_x[i] + velocity_x[i] * dt</code> over 400 particles in
-Rake, strict C and Rust, and then takes the sine of every lane. None of the
-builds has a vector sine, so under the harness's strict flags the C and Rust
-builds call the scalar <code>sinf</code> once per value, while the Rake build stops
-with
-<code>call to 'sin' is not supported by native scratch lowering</code>.</p>
+<p>The <code>demo/soa-proof</code> harness in the compiler repo does <code>output_x[i] = position_x[i] + velocity_x[i] * dt</code> for 400 particles, in Rake, strict C and Rust. Then it does <code>sin()</code> of all lanes. No build has a vector sin so with the strict flags of the harness the C and Rust builds call scalar <code>sinf()</code> for each value, while the Rake build stops because <code>call to 'sin' is not supported by native scratch lowering</code>.</p>
 <h2 id="rake-and-ispc">Rake and ISPC</h2>
-<p>ISPC is a C-like language for writing one program across a group of CPU
-vector lanes. Like Rake, its source describes a group of lanes instead of
-leaving an optimiser to find SIMD in a scalar loop, and the target chooses the
-lane count. Both languages separate values shared by the group from values
-owned by lanes, run divergent paths under an execution mask, give columnar
-layouts their own syntax and types, and aim at CPUs and GPUs.</p>
-<p>The same update of every particle in a structure of arrays, in ISPC:</p>
+<p>ISPC is a C-like programming language for expressing a single program for multiple CPU vector lanes. It takes a similar approach to Rake, where the source code describes multiple lanes rather than relying on an optimiser to discover SIMD within a scalar loop, and the target controls the number of lanes. Both languages have a distinction between values shared between the lanes and values local to lanes, the ability to execute different code depending on an execution mask, special syntax and types for columnar data layouts, and the ability to target both CPU and GPU architectures.</p>
+<p>The same update-all-particles operation on a structure of arrays in ISPC:</p>
 <pre class="code code-c"><code><span class="tok-type">export</span> <span class="tok-variable">void</span> <span class="tok-function">advance_x</span>(
     <span class="tok-type">uniform</span> <span class="tok-variable">float</span> <span class="tok-variable">position_x</span>[],
     <span class="tok-type">uniform</span> <span class="tok-variable">float</span> <span class="tok-variable">velocity_x</span>[],
@@ -120,11 +107,7 @@ layouts their own syntax and types, and aim at CPUs and GPUs.</p>
 <span class="tok-keyword">run</span> <span class="tok-function">advance_x</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">particles</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">stack</span> <span class="tok-type">Particles</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">dt</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-keyword">stack</span> <span class="tok-type">Particles</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">particles</span> <span class="tok-keyword">with</span> <span class="tok-punctuation-bracket">{</span> <span class="tok-property">position_x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-variable">particles</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">position_x</span> <span class="tok-operator">+</span> <span class="tok-variable">particles</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">velocity_x</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">dt</span><span class="tok-operator">&gt;</span></span> <span class="tok-punctuation-bracket">}</span>
 </code></pre>
-<p>ISPC keeps the familiar imperative loop, index, assignment and pointers, and
-values in the gang vary by lane unless marked <code>uniform</code>. Rake's version is a
-pure expression with no loop or index. A run applies it to whole columns of a
-<code>stack</code>, the compiler splits them into racks, and the shared values are the
-ones marked, with angle brackets.</p>
+<p>ISPC maintains familiar imperative loop constructs, indices, assignments and pointers. Values held in the gang vary by lane unless marked uniform. Rake uses a pure expression without any explicit loop or index. The program is then executed over entire columns of a stack. These are decomposed into racks by the compiler. Shared values are marked, with angle brackets.</p>
 <div class="table-scroll"><table><thead><tr><th></th><th>ISPC</th><th>Rake</th></tr></thead><tbody>
 <tr><td>Parallel unit</td><td>a gang of program instances, which may be wider than one CPU vector</td><td>a rack: one physical CPU vector register or one WebAssembly <code>v128</code></td></tr>
 <tr><td>Columns</td><td><code>soa&lt;n&gt;</code> makes an <code>n</code>-wide structure of arrays</td><td>a <code>pack</code> describes a record, and a <code>stack</code> holds its columns</td></tr>
@@ -134,20 +117,9 @@ ones marked, with angle brackets.</p>
 <tr><td>Maturity</td><td>an established production compiler, used in renderers such as <a href="https://www.ospray.org/index.html">OSPRay</a> and <a href="https://github.com/RenderKit/embree">Embree</a></td><td>native stack runs compile on four CPU profiles and WebAssembly, while native general runs and GPU targets are in progress</td></tr>
 </tbody></table>
 </div>
-<p>ISPC's <a href="https://ispc.github.io/perfguide.html">performance guide</a> and its
-<a href="https://ispc.github.io/ispc_for_xe.html">Xe guide</a> explain the cost of
-irregular accesses that become gathers, scatters or serialised loads, and of
-register pressure that causes spills. A Rake profile turns those costs into
-rules, and rejects a program that breaks one with a diagnostic that identifies
-the operation. The <a href="https://ispc.github.io/ispc.html">ISPC guide</a> describes
-the language.</p>
+<p>The ISPC <a href="https://ispc.github.io/perfguide.html">performance guide</a> and its <a href="https://ispc.github.io/ispc_for_xe.html">Xe guide</a> explain the penalties for irregular accesses which must become gathers, scatters or serialised loads. Or for register pressure which leads to spills. Rake takes these penalties as hard rules, which it will reject your program for violating. It also includes diagnostics identifying the offending operation. The <a href="https://ispc.github.io/ispc.html">ISPC guide</a> describes the language.</p>
 <h2 id="gpu-execution-rake-ispc-and-bend">GPU execution: Rake, ISPC and Bend</h2>
-<p>On an NVIDIA GPU, a warp groups 32 threads that each hold one lane's values
-and execute each operation together, although divergent paths can leave some
-lanes inactive. The hardware schedules warps, while the program decides the
-work on their lanes, as NVIDIA's
-<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html#simt-execution-model">SIMT description</a>
-explains.</p>
+<p>On an NVIDIA GPU, a warp is a set of 32 threads which all share the same values for each lane and all perform the same operation on those values, except in cases of divergence where some lanes may not be used. The program controls which work to do on which lanes, and the hardware controls which warps are scheduled at any given time. (NVIDIA's <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html#simt-execution-model">SIMT description</a>)</p>
 <div class="table-scroll"><table><thead><tr><th></th><th>Rake GPU design</th><th>ISPC</th><th>Bend 2</th></tr></thead><tbody>
 <tr><td>Parallel work</td><td>rack lanes mapped onto a specified warp or subgroup</td><td>SPMD program instances in a gang</td><td>independent parallel calls, arranged as binary fork–join tasks</td></tr>
 <tr><td>Lowering</td><td>Rake checks the lane mapping, and NVIDIA allocates and schedules</td><td>LLVM and the Intel GPU compiler lower gangs for Xe</td><td>the runtime distributes tasks across CPU or GPU workers</td></tr>
@@ -156,13 +128,7 @@ explains.</p>
 <tr><td>Availability</td><td><a href="/docs/gpu/">design only</a></td><td>CPU and Intel Xe GPU targets</td><td>CPU and GPU parallel-call paths</td></tr>
 </tbody></table>
 </div>
-<p>Bend 2 asks the programmer for independent calls that take roughly the same
-time. A binary fork–join scheduler distributes that work once, and a <code>!</code>
-after a call sends it and its nested calls to the GPU. This comparison uses
-the <a href="https://github.com/bendlang/bend/blob/75cc36027d1ead249c6f8a2e6d22dfe75b261c17/guide/GUIDE.md#parallelism">Bend 2 guide at revision
-75cc360</a>,
-and the ISPC guides at <a href="https://github.com/ispc/ispc.github.com/tree/c22f07f9f626e32393741ccb5f3c7e145db40bbd">documentation revision
-c22f07f</a>.</p>
+<p>Bend 2's API requires the programmer to provide independent work that all takes approximately the same amount of time. There is a fork/join scheduler that splits this work up once, and a ! operator which allows a call and any nested calls to be submitted to the GPU. This comparison uses the <a href="https://github.com/bendlang/bend/blob/75cc36027d1ead249c6f8a2e6d22dfe75b261c17/guide/GUIDE.md#parallelism">Bend 2 guide as of revision 75cc360</a>, and the ISPC guides as of <a href="https://github.com/ispc/ispc.github.com/tree/c22f07f9f626e32393741ccb5f3c7e145db40bbd">documentation revision c22f07f</a>.</p>
 <h2 id="other-languages-for-parallel-kernels">Other languages for parallel kernels</h2>
 <div class="table-scroll"><table><thead><tr><th>Language</th><th>Provides</th><th>Difference from Rake</th></tr></thead><tbody>
 <tr><td><a href="https://halide-lang.org/docs/">Halide</a></td><td>image and stencil pipelines in C++, with the algorithm separate from its schedule</td><td>a programmer or autoscheduler chooses widths, tiling and placement, and nothing checks them as register rules</td></tr>

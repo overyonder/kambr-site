@@ -75,10 +75,7 @@
 </nav>
     <main class="content">
 <h1 id="reductions-and-scans">Reductions and scans</h1>
-<p>A reduction combines every lane of a rack into one scalar. A scan returns a
-rack whose lane <code>i</code> holds the reduction of lanes 0 to <code>i</code>. Both are spelled
-as identifiers rather than operators, so they're easy to find in code and to
-read aloud.</p>
+<p>A reduction reduces all lanes of a rack to a scalar, and a scan produces a rack with the reduction of lanes 0 through i in lane i. The names are identifiers, not operators, so they're easy to locate in code and say out loud.</p>
 <div class="table-scroll"><table><thead><tr><th>Form</th><th>Operand</th><th>Result</th><th>Each step</th></tr></thead><tbody>
 <tr><td><code>sum(x)</code></td><td><code>f32s</code></td><td><code>f32</code></td><td>binary32 addition</td></tr>
 <tr><td><code>product(x)</code></td><td><code>f32s</code></td><td><code>f32</code></td><td>binary32 multiplication</td></tr>
@@ -99,11 +96,8 @@ read aloud.</p>
 <tr><td><code>scan_minimum(x)</code> / <code>scan_maximum(x)</code></td><td><code>i32s</code> / <code>u32s</code></td><td>same rack type</td><td>signed / unsigned extrema</td></tr>
 </tbody></table>
 </div>
-<p>Nothing converts an operand to fit. <code>extract(x, lane)</code>, defined in <a href="/docs/primitives-operations-and-targets/">primitives, operations, and targets</a>,
-also turns a rack into a scalar.</p>
-<p>A scratch can return a reduction's scalar, and in a run <code>let &lt;x: T&gt; = ...</code>
-binds one as a uniform. This WebAssembly run computes the spread once, then
-broadcasts it into the output rack:</p>
+<p>Nothing converts an operand to fit. <code>extract(x, lane)</code> in <a href="/docs/primitives-operations-and-targets/">primitives, operations, and targets</a> also turns a rack into a scalar.</p>
+<p>A scratch can produce the scalar from a reduction, and a run can bind that as a uniform with <code>let &lt;x: T&gt; = ...</code>. This WebAssembly run computes the spread once, and then broadcasts it to all lanes of the output rack:</p>
 <pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">top</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">maximum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
@@ -122,8 +116,7 @@ broadcasts it into the output rack:</p>
   <span class="tok-function">spread</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">width</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">sums</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-number">10.0</span> <span class="tok-operator">+</span> <span class="tok-variable">width</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Register kernels also accept arithmetic on uniform results, so subtracting a
-rack's minimum from its maximum produces one <code>f32</code> value:</p>
+<p>Register kernels can also perform arithmetic on uniform results, so you can produce a single <code>f32</code> value by subtracting the minimum value in a rack from its maximum:</p>
 <pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">spread</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">maximum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-</span> <span class="tok-function">minimum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
@@ -134,35 +127,15 @@ rack's minimum from its maximum produces one <code>f32</code> value:</p>
 <span class="tok-keyword">scratch</span> <span class="tok-function">negative_total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-operator">-</span><span class="tok-function">sum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p><code>f32</code> uniforms support addition, subtraction, multiplication and division,
-with a binary32 rounding at each step, while <code>i32</code> and <code>u32</code> support wrapping
-addition, subtraction and multiplication. When the scalar meets a rack, mark
-it as a uniform, as <code>&lt;offset&gt;</code> is above. Unary minus also accepts <code>f32</code> and
-<code>i32</code> uniforms. Float negation flips the sign bit, preserving zero signs and
-NaN payloads, and signed negation wraps, so negating −2147483648 gives
-−2147483648. Arithmetic under a partial lane mask, including inside a masked
-stack run, remains WIP* (<em>work in progress</em>).</p>
+<p>Arithmetic is defined on <code>f32</code> uniforms as addition, subtraction, multiplication and division, with rounding each step using binary32, and on <code>i32</code> and <code>u32</code> as wrapping addition, subtraction and multiplication. When a scalar meets a rack, it's tagged as a uniform, as with <code>&lt;offset&gt;</code> above. You can also use unary minus on <code>f32</code> and <code>i32</code> uniforms. Float negation inverts the sign bit and preserves zero signs and NaN payloads, and signed negation wraps (so negating −2147483648 yields −2147483648). Arithmetic is WIP (work in progress) under a partial lane mask (including within a masked stack run).</p>
 <h2 id="lane-order">Lane order</h2>
-<p>For a float rack <code>x</code> of <code>N</code> lanes:</p>
+<p>For float rack x of N lanes:</p>
 <pre class="code code-text"><code>p[0] = x[0]
 p[i] = step(p[i - 1], x[i])    for i from 1 to N - 1
 </code></pre>
-<p>A reduction returns <code>p[N - 1]</code>, and a scan returns <code>p[0]</code> to <code>p[N - 1]</code>, so
-every scan is inclusive. The fold always runs from lane 0 upwards. No
-implementation may use a tree, reassociate, contract, or keep a wider
-intermediate, so each addition and multiplication rounds to binary32 in turn.
-A rack always has lanes, so there's no empty case and no identity value.</p>
-<p>Mask reductions use associative bitwise operations, so their implementation
-may combine lane groups in a tree. <code>all</code> and <code>any</code> give the same truth value
-in any order, and <code>bitmask</code> preserves each lane's bit position.</p>
-<p>Integer addition and multiplication wrap modulo 2³², including on signed
-inputs, and integer extrema keep the input's signed or unsigned ordering.
-These operations are associative, so an implementation can combine lane
-groups in a tree without changing the result. A reduction includes every
-lane, including values across the subdivisions of an AVX register. For a rack
-holding <code>[2, 3, 1, 4]</code>, <code>scan_sum</code> gives <code>[2, 5, 6, 10]</code>. Each call starts a
-new prefix at lane 0, and carrying a running prefix from one rack to the next
-is separate work, in a general run's loop.</p>
+<p>A reduction produces <code>p[N - 1]</code> and a scan produces <code>p[0]</code> to <code>p[N - 1]</code> (each scan is inclusive). The fold is always from lane 0 to higher. No implementation is allowed to use a tree or reassociate, contract, or store a larger intermediate value (each addition and multiplication are rounded to binary32, in that order). Racks always have lanes (no empty case, no identity value).</p>
+<p>For mask reductions, the associative bitwise operations allow a tree combination of lane groups in an implementation. <code>all</code> and <code>any</code> give the same truth value regardless of order, and <code>bitmask</code> preserves the bit position of each lane.</p>
+<p>For integer add and mult, wrapping is modulo 2³² (even for signed values), and extrema preserve the ordering of the input (signed or unsigned). These operations are also associative, allowing tree combination of lane groups in an implementation without changing the result. A reduction will include all lanes (values from divisions in an AVX register). For <code>[2, 3, 1, 4]</code>, <code>scan_sum</code> will give <code>[2, 5, 6, 10]</code>. Each invocation begins a new prefix from lane 0; carrying forward the running prefix is separate work (in a general run's loop).</p>
 <pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">total_counts</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">counts</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">sum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">counts</span><span class="tok-punctuation-bracket">)</span>
 
@@ -176,25 +149,16 @@ is separate work, in a general run's loop.</p>
   <span class="tok-function">scan_maximum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">scores</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <h2 id="floating-point-minimum-and-maximum">Floating-point minimum and maximum</h2>
-<p>For floats, each step of <code>minimum</code>, <code>maximum</code>, <code>scan_minimum</code> and <code>scan_maximum</code>:</p>
+<p>For floats, the minimum, maximum, <code>scan_minimum</code> and <code>scan_maximum</code> steps each</p>
 <ol>
-<li>returns the quiet NaN <code>0x7fc00000</code> when either operand is NaN,</li>
-<li>for two zeros, returns −0 from <code>minimum</code> when either is −0, and from
-<code>maximum</code> only when both are,</li>
-<li>otherwise returns the smaller or larger operand, and the left one when
-they are equal.</li>
+<li>return the quiet NaN <code>0x7fc00000</code> if either argument is NaN,</li>
+<li>when both arguments are zero return -0 for minimum if either is -0, and for maximum only if both are,</li>
+<li>otherwise return the smaller or larger argument, and the left one if they are equal.</li>
 </ol>
-<p>Once a NaN enters, every later prefix and the reduction are that NaN. A
-backend can't use a machine minimum or maximum directly where its NaN or
-signed-zero rule differs.</p>
+<p>Once you've got a NaN in, all the following prefixes and the reduction are that NaN. The backend can't just use a machine minimum or maximum directly where the NaN or signed-zero rules differ.</p>
 <h2 id="restrictions-and-profiles">Restrictions and profiles</h2>
-<p>Each lane of a reduction or scan depends on the others, so neither can run
-under a mask. They're rejected in a <code>through</code> block and in a stack run, where
-the tail's mask would apply. They're also outside fused bindings, because a
-reduction leaves the rack and a scan orders its lanes.</p>
-<p>Every profile supports the reductions, scans and mask reductions on <code>f32s</code>,
-<code>i32s</code>, <code>u32s</code> and float masks. Scans and reductions at other integer widths
-remain WIP*.</p>
+<p>All lanes of a scan or reduction are dependent and therefore can't be executed under a mask. This means they fail a through block and a stack run, since the mask of the tail would apply to them, and they fall outside fused bindings, since a reduction exits the rack and a scan determines its lanes.</p>
+<p>All profiles implement scans, reductions and mask reductions on <code>f32s</code>, <code>i32s</code>, <code>u32s</code> and float masks. Other integer widths for scans and reductions are WIP.</p>
 <pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">running_total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">scan_sum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
@@ -206,26 +170,9 @@ remain WIP*.</p>
 <tr><td><code>wasm-simd128</code></td><td>3 steps, each moving a lane into place with <code>i8x16.shuffle</code></td><td><code>all</code> and <code>any</code> as <code>all_true</code> and <code>v128.any_true</code></td></tr>
 </tbody></table>
 </div>
-<p>The x86 steps use shuffles, permutations, blends and packed arithmetic. Where
-a machine minimum or maximum handles NaN differently, a comparison afterwards
-selects <code>0x7fc00000</code>. NEON uses a quiet comparison after <code>fmin</code> or <code>fmax</code>,
-while <code>wasm-simd128</code> follows <code>f32x4.min</code> or <code>f32x4.max</code> with an <code>f32x4.ne</code>
-self-comparison of each operand, a <code>v128.or</code> and a <code>v128.bitselect</code>, because
-WebAssembly leaves a NaN result's payload unspecified.</p>
-<p>Mask reductions combine with AND for <code>all</code> and OR for <code>any</code>, then a vector
-mask converts the result to zero or one. <code>bitmask</code> first gives each true lane
-its bit weight, then combines the weights with OR. Integer reductions combine
-disjoint lane groups with full-width shuffles and packed arithmetic or
-extrema. Integer scans combine prefixes at distances 1, 2, 4 and 8 as the
-rack width requires, filling the initial lanes with the operation's neutral
-value and carrying prefixes across AVX register subdivisions.</p>
-<p>Integer reductions introduce no scalar lane arithmetic. A float result
-returns in <code>xmm0</code> on x86 and in the low lane of <code>v0</code> on NEON, following
-AAPCS64, while integer and mask results cross into the C integer return
-register only once complete. The allocator counts NEON's intermediate
-registers and the mask reductions' one temporary vector register, and the
-object verifier permits lane transfers only in selected cross-lane
-functions.</p>
+<p>x86 steps use shuffles, permutations, blends and packed arithmetic. Where the machine minimum or maximum differs in its treatment of NaN, a comparison is used afterwards to select <code>0x7fc00000</code>. NEON uses a quiet compare after fmin or fmax, and <code>wasm-simd128</code> has <code>f32x4.min</code> or <code>f32x4.max</code>, followed by <code>f32x4.ne</code> self-comparisons of each operand, a <code>v128.or</code> and a <code>v128.bitselect</code>, since WebAssembly doesn't define the payload of a NaN result.</p>
+<p>Mask reductions are ANDed for all and ORed for any, and a vector mask converts this to one or zero. bitmask first gives each true lane a bit weight, and ORs these. Integer reductions shuffle the disjoint groups of lanes with full-width shuffles and packed arithmetic or extrema. Integer scans combine prefixes at distances 1, 2, 4 and 8 as the rack width demands, with the initial lanes being filled in with the neutral element of the operation and with prefix carries being propagated across subdivisions of AVX registers.</p>
+<p>Integer reductions have no scalar lane arithmetic. The result of a float reduction is returned in <code>xmm0</code> on x86 and the low lane of <code>v0</code> on NEON, in line with AAPCS64, whereas the integer and mask results pass back into the C integer return register only when complete. The allocator takes into account the intermediate registers on NEON, and the one extra temporary vector register for the mask reductions, and the object verifier only allows lane transfers in the specified cross-lane functions.</p>
 
     </main>
 <nav class="page-contents" aria-label="On this page">

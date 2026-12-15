@@ -135,19 +135,9 @@ what <code>--verify-native</code> checks.</p>
 <tr><td><code>-- args...</code></td><td>process arguments for <code>--interpret</code>, including strings that begin with <code>-</code></td></tr>
 </tbody></table>
 </div>
-<p><code>slow main(argc: i32, argv: ptr ptr u8) -&gt; i32</code> receives the
-<a href="/docs/slow-tier/#process-arguments">process arguments</a>. In the
-interpreter, <code>argv[0]</code> is the input path, and native and WASI executables
-receive their runtime's program string instead. A <code>main</code> without parameters
-ignores the process arguments.</p>
-<p><code>--interpret</code> evaluates the source in the reference semantics without running
-generated machine code. Without <code>--target</code> it uses WebAssembly's four <code>f32</code>
-lanes, and a target sets the rack width, so an AVX2 float reduction uses
-eight lanes and an AVX-512 one sixteen.</p>
-<p><a href="/docs/primitives-operations-and-targets/#profiles">Primitives, operations, and targets</a>
-explains how <code>native</code> chooses a profile and what <code>--width</code> checks, and
-<a href="/docs/packs-and-runs/#addressing">packs and runs</a> explains the addressing
-modes.</p>
+<p><code>slow main(argc: i32, argv: ptr ptr u8) -&gt; i32</code> is the entry point for <a href="/docs/slow-tier/#process-arguments">process arguments</a>. When the interpreter is started, <code>argv[0]</code> contains the path of the input file. For native or wasi executables, the string of the runtime's program is used instead. An empty main does not care about the process arguments.</p>
+<p><code>--interpret</code> executes the source according to the reference semantics and does not execute the generated machine code. Without <code>--target</code> it will use the four <code>f32</code> lanes of WebAssembly. The target selects the rack width: for example, AVX2 float reduction uses eight lanes, and AVX-512 one uses sixteen lanes.</p>
+<p>See <a href="/docs/primitives-operations-and-targets/#profiles">primitives, operations, and targets</a> for how native selects a profile. See <code>--width</code> and <a href="/docs/packs-and-runs/#addressing">packs and runs</a> for the checks it does.</p>
 <h2 id="tools-and-environment">Tools and environment</h2>
 <p>The front end, interpreter and textual output need only the OCaml package
 dependencies. Object emission also needs the selected target's toolchain.

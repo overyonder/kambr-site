@@ -116,52 +116,32 @@ outermost call.</li>
 <h2 id="070">0.7.0</h2>
 <h3 id="language">Language</h3>
 <ul>
-<li><code>crunch</code> is renamed <code>scratch</code> (breaking). <code>pack</code> defines one record, and
-<code>stack PackType { field: column }</code> builds its columnar collection.</li>
-<li>Global tines take typed rack and uniform parameters. <code>gaps</code> complements a
-tine or composed mask. A through block's <code>else</code> is optional, and reading an
-undefined lane is a compile error. A sweep may omit <code>_</code> when its masks
-provably cover every lane.</li>
+<li>The <code>crunch</code> keyword is changed to <code>scratch</code> (breaking). A <code>pack</code> defines a single record; <code>stack PackType { field: column }</code> defines a collection of columns.</li>
+<li>Global tines use typed rack and uniform parameters. The <code>gaps</code> expression complements a tine or a complex mask. An <code>else</code> branch on a through is optional; reading an undefined lane in a block causes a compile error. A sweep is allowed to omit <code>_</code> if the set of masks is provably complete for all lanes.</li>
 <li><code>&lt;true&gt;</code> and <code>&lt;false&gt;</code> are Boolean uniforms.</li>
-<li>Integer mask literals use their element's range, so <code>u32s</code> masks go up to
-4294967295. Typed calls check integer literals against the parameter's
-range.</li>
-<li>Integer bitwise built-ins and extrema accept a marked uniform in either
-operand.</li>
+<li>Literal masks for integer types use the range of their element type. For example, masks for <code>u32s</code> range up to 4294967295. Type-checked integer literal constants are checked against the range of the argument.</li>
+<li>Built-in bitwise operations on integer types and built-in minimum and maximum expressions allow a marked uniform argument.</li>
 </ul>
 <h3 id="integer-racks">Integer racks</h3>
 <ul>
-<li>On SSE2, AVX2, AVX-512F and NEON, <code>i32s</code> and <code>u32s</code> support wrapping
-arithmetic, bitwise operations and <code>bit_andnot</code>, signed and unsigned
-comparisons, <code>min</code> and <code>max</code>, and on <code>i32s</code>, <code>abs</code> and negation.</li>
-<li>Shifts take a literal count from 0 to 31 or a runtime <code>u32</code> count taken
-modulo 32.</li>
-<li>Static shuffles and literal-index <code>extract</code> and <code>insert</code> compile on the four
-physical profiles, but not yet in native streams.</li>
-<li><code>sum</code>, <code>product</code>, <code>minimum</code>, <code>maximum</code> and their <code>scan_</code> forms accept <code>i32s</code>
-and <code>u32s</code> on every CPU profile.</li>
-<li><code>bitcast</code> between <code>f32s</code>, <code>i32s</code> and <code>u32s</code> keeps every lane's bits.</li>
+<li>Wrapping arithmetic, bitwise operations, <code>bit_andnot</code>, signed and unsigned comparison, <code>min</code> and <code>max</code>, and (on <code>i32s</code>) <code>abs</code> and negation are supported for <code>i32s</code> and <code>u32s</code> on SSE2, AVX2, AVX-512F and NEON.</li>
+<li>Shift operations are allowed with a literal count (0-31) or a runtime <code>u32</code> count (mod 32).</li>
+<li>Static shuffles and literal-index <code>extract</code> and <code>insert</code> are supported on the four physical profiles. Not yet with native streams.</li>
+<li><code>sum</code>, <code>product</code>, <code>minimum</code>, <code>maximum</code>, and their <code>scan_</code> forms are supported for <code>i32s</code> and <code>u32s</code> on all CPU profiles.</li>
+<li><code>bitcast</code> between <code>f32s</code>, <code>i32s</code> and <code>u32s</code> preserves all the bits for each lane.</li>
 </ul>
 <h3 id="float-racks">Float racks</h3>
 <ul>
-<li><code>abs</code>, <code>floor</code>, <code>ceil</code>, <code>trunc</code>, <code>nearest</code>, <code>min</code> and <code>max</code> compile on SSE2,
-AVX2, AVX-512F and NEON. <code>min</code> and <code>max</code> preserve NaNs and signed zero.</li>
-<li>Static shuffles and literal-index <code>extract</code> and <code>insert</code> compile on the four
-physical profiles.</li>
-<li>Comparison masks support <code>all</code>, <code>any</code> and <code>bitmask</code> on the four physical
-profiles.</li>
-<li>NEON compiles the float reductions and inclusive scans.</li>
-<li>Native code leaves floating-point control settings to the caller.</li>
+<li><code>abs</code>, <code>floor</code>, <code>ceil</code>, <code>trunc</code>, <code>nearest</code>, <code>min</code> and <code>max</code> are supported on SSE2, AVX2, AVX-512F and NEON. <code>min</code> and <code>max</code> preserve NaNs and signed zero.</li>
+<li>Static shuffles and literal-index <code>extract</code> and <code>insert</code> are supported on the four physical profiles.</li>
+<li>Comparison masks support <code>all</code>, <code>any</code> and <code>bitmask</code> on the four physical profiles.</li>
+<li>The float reductions and inclusive scans are compiled for NEON.</li>
+<li>Floating-point control state is unchanged in native code.</li>
 </ul>
 <h3 id="uniforms-and-conditions">Uniforms and conditions</h3>
 <ul>
-<li>Native register kernels take <code>f32</code>, <code>i32</code>, <code>u32</code> and C <code>bool</code> uniforms and
-compute with them. Float arithmetic rounds to binary32 at each step, and
-integer arithmetic wraps to 32 bits. Arithmetic under a partial lane mask
-remains work in progress.</li>
-<li>On the four physical profiles, a conditional expression can choose a whole
-rack by comparing uniforms or by a Boolean uniform, including the result of
-<code>all</code> or <code>any</code>. Conditions compose with <code>and</code>, <code>or</code> and <code>not</code>.</li>
+<li>Native register kernels accept and work with <code>f32</code>, <code>i32</code>, <code>u32</code> and C <code>bool</code> uniforms. Floating-point operations round to binary32 at each stage; integer operations wrap to 32 bits. Arithmetic under a partial lane mask remains work in progress.</li>
+<li>Conditional expressions with rack-wide selection on the four physical profiles are supported using comparisons on uniforms, or a Boolean uniform (including the result of <code>all</code> or <code>any</code>). Conditional expressions compose with <code>and</code>, <code>or</code> and <code>not</code>.</li>
 </ul>
 <h3 id="conversions">Conversions</h3>
 <ul>
@@ -210,24 +190,18 @@ strict object verifier accepts them.</li>
 </ul>
 <h3 id="tools">Tools</h3>
 <ul>
-<li><code>--emit-c</code> writes C for WebAssembly, native whole programs or native
-kernels, and <code>--emit-asm</code> writes physical-target kernel assembly.</li>
-<li>The interpreter takes a target profile for <code>f32</code> rack widths. It now clamps
-out-of-range float-to-integer conversions, keeps negative zero in <code>nearest</code>,
-and lets pointers observe later writes.</li>
-<li>The package's tests no longer need target assemblers or disassemblers.</li>
+<li><code>--emit-c</code> now targets C for WebAssembly, for native whole programs, or for native kernels, and <code>--emit-asm</code> now targets physical-target kernel assembly.</li>
+<li>The interpreter now uses a target profile for <code>f32</code> rack widths, and now clamps out-of-range float-to-integer conversions, preserves <code>-0.0</code> for <code>nearest</code> rounding, and allows pointers to see later writes.</li>
+<li>Tests in the package no longer require target assemblers or disassemblers.</li>
 </ul>
 <h2 id="060-beta">0.6.0-beta</h2>
 <ul>
-<li>SSE2 and AVX-512F compile float scratches and rakes alongside AVX2 and NEON.</li>
-<li>Native target detection selects AVX-512F, AVX2 with FMA, or SSE2 on x86.
-SSE2 rejects explicit <code>fma</code>.</li>
-<li>Scratches end with their result expression, without <code>return</code>, and tines use
-<code>means</code> instead of <code>when</code> (both breaking).</li>
-<li>The browser tutorial offers all five vector profiles for kernel inspection.</li>
-<li>Tree-sitter keeps a function body together across comment-only lines.</li>
-<li>The introduction explains the notation in sequence, and the reference page
-is titled Primitives, operations, and targets.</li>
+<li>SSE2 and AVX-512F compile float scratches and rakes, as well as AVX2 and NEON.</li>
+<li>The native target detector uses AVX-512F, AVX2 with FMA or SSE2 on x86. SSE2 will reject explicit <code>fma</code>.</li>
+<li>Scratch expressions end with the result expression, no return. Tines use means instead of when (both breaking).</li>
+<li>The browser tutorial shows all 5 vector profiles for kernel inspection.</li>
+<li>Tree-sitter respects function bodies across comment-only lines.</li>
+<li>The intro goes through the notation, and the reference page is called Primitives, operations, and targets.</li>
 </ul>
 <h2 id="050-beta">0.5.0-beta</h2>
 <ul>
@@ -240,43 +214,24 @@ cross it.</li>
 <h2 id="040-beta">0.4.0-beta</h2>
 <h3 id="language-and-compiler">Language and compiler</h3>
 <ul>
-<li>Named target profiles fix rack widths. <code>x86-avx2</code> and <code>aarch64-neon</code>
-compile <code>f32s</code> scratches and rakes to assembly, and <code>wasm-simd128</code> compiles
-scratches, rakes, runs and whole programs to C intrinsics.</li>
-<li><code>rakec --print-capabilities</code> reports each feature's status, and a profile
-rejects unsupported features with their source location.</li>
-<li>Rakes have defined inactive lanes on every profile. A sweep needs a final
-<code>_</code> arm, and its arms' order is its priority.</li>
-<li>Fused bindings are pure data flow, and AVX2 and NEON form fused
-multiply-adds from them. <code>fma</code> keeps its single rounding.</li>
-<li>A scratch's <code>repeat</code> compiles on AVX2 and NEON.</li>
-<li><code>wasm-simd128</code> adds integer racks, <code>dot</code>, <code>narrow</code>, <code>widen_low</code>,
-<code>widen_high</code>, <code>to_f32</code>, <code>to_i32</code>, float <code>min</code>, <code>max</code>, <code>abs</code> and rounding,
-shuffles, <code>bitmask</code>, <code>extract</code>, <code>insert</code>, <code>all</code>, <code>any</code>, and strict
-reductions and scans, which AVX2 also compiles.</li>
-<li><code>exp</code>, <code>log</code>, <code>log2</code> and <code>tanh</code> give the same binary32 results in the
-interpreter, slow code and racks.</li>
-<li>Conditional expressions choose by a mask on every profile, and by a uniform
-on <code>wasm-simd128</code>.</li>
-<li>A uniform needs angle brackets when used with a rack: <code>values * &lt;factor&gt;</code>.</li>
-<li><code>wrap</code> and <code>bitcast</code> remain usable as identifiers. A scratch, rake or run
-can't be named after a C keyword.</li>
-<li><code>!=</code> on floats is false when either operand is NaN.</li>
-<li><code>n-1</code> subtracts, because number literals are unsigned and a minus makes one
-negative.</li>
-<li>Runs on <code>wasm-simd128</code> traverse packs with counted loops, <code>repeat</code>, uniform
-<code>if</code>, rack locations, loads, stores and gathers. Their tails never touch an
-element past the count, and they have a published wasm32 C boundary.</li>
-<li>A run's uniform arithmetic may use reductions, extractions, bitmasks and
-scratch calls.</li>
-<li>Slow code on <code>wasm-simd128</code> has records, arrays, views, pointers, module
-state, embedded files, control flow and calls to C, and compiles with the
-runs into one C file with <code>int main(void)</code>. Aggregates over 256 bytes live
-in a frame stack in linear memory.</li>
-<li><code>rakec --interpret</code> runs a program's <code>main</code> in Rake's executable semantics.</li>
-<li>The compiler runs in the browser through <code>js_of_ocaml</code>.</li>
-<li><code>wasm-simd128-relaxed</code> is an opt-in profile with relaxed multiply-add,
-<code>min</code> and <code>max</code>.</li>
+<li>Named target profiles set rack widths. <code>x86-avx2</code> and <code>aarch64-neon</code> compile <code>f32s</code> scratches and rakes to assembly, and <code>wasm-simd128</code> compiles scratches, rakes, runs and whole programs to C intrinsics.</li>
+<li><code>rakec --print-capabilities</code> shows each feature enabled or not, and a profile rejects features that are not enabled with source location.</li>
+<li>Rakes have defined inactive lanes in every profile. A sweep requires a final _ arm, and the order of arms sets priority.</li>
+<li>Fused bindings are pure data flow, and AVX2 and NEON create fused multiply-adds from them. <code>fma</code> is single rounding.</li>
+<li>A scratch's repeat is compilable on AVX2 and NEON.</li>
+<li><code>wasm-simd128</code> adds integer racks, dot, narrow, <code>widen_low</code>, <code>widen_high</code>, <code>to_f32</code>, <code>to_i32</code>, float min, max, abs and rounding, shuffles, bitmask, extract, insert, all, any, and strict reductions and scans (also compilable on AVX2).</li>
+<li>exp, log, <code>log2</code> and tanh produce the same binary32 result in the interpreter and in slow code and racks.</li>
+<li>Conditional expressions select based on mask in every profile, and on a uniform in <code>wasm-simd128</code>.</li>
+<li>A uniform requires angle brackets if used with a rack: <code>values * &lt;factor&gt;</code>.</li>
+<li><code>wrap</code> and <code>bitcast</code> are still valid as identifiers. A scratch, a rake, or a run cannot be named after a C keyword.</li>
+<li><code>!=</code> on floats returns false if either operand is NaN.</li>
+<li><code>n-1</code> subtracts, because number literals are unsigned and a minus makes one negative.</li>
+<li>Runs on <code>wasm-simd128</code> traverse packs with counted loops, <code>repeat</code>, uniform <code>if</code>, rack locations, loads, stores and gathers, never touching an element after the count, and they have a published wasm32 C boundary.</li>
+<li>A run's uniform arithmetic can use reductions, extractions, bitmasks and scratch calls.</li>
+<li>Slow code on <code>wasm-simd128</code> has records, arrays, views, pointers, module state, embedded files, control flow, and calls into C, and compiles with the runs to one C file with <code>int main(void)</code>. Aggregates over 256 bytes are in a frame stack in linear memory.</li>
+<li><code>rakec --interpret</code> interprets a program's <code>main</code> in Rake's executable semantics.</li>
+<li>The compiler runs in the browser via <code>js_of_ocaml</code>.</li>
+<li><code>wasm-simd128-relaxed</code> is an opt-in profile with relaxed multiply-add, <code>min</code> and <code>max</code>.</li>
 </ul>
 <h3 id="verification">Verification</h3>
 <ul>

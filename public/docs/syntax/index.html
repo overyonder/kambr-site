@@ -110,28 +110,13 @@ where while with
 <p><code>wrap</code> and <code>bitcast</code> are conversions when a parenthesis follows them, as in
 <code>wrap(u8, x)</code>, and ordinary identifiers otherwise.</p>
 <h2 id="literals">Literals</h2>
-<p>Integers are written in decimal or in hexadecimal with <code>0x</code>. A decimal
-literal up to 2^64 - 1 is accepted, and one above 2^63 - 1 is read as the bit
-pattern of a <code>u64</code>. Floats need a decimal point or an exponent: <code>1.0</code>, <code>2.</code>
-and <code>1e-3</code>. <code>true</code> and <code>false</code> are the Boolean literals. A string literal in
-double quotes gives a file after <code>from</code>, or passes text to a C function, and
-its escapes are kept as written for C to read.</p>
-<p>A minus sign before a literal makes it negative, and a minus sign between two
-operands subtracts, so <code>n-1</code> and <code>n - 1</code> mean the same. A literal's type comes
-from the value beside it or the type expected where it stands: in <code>x * 2</code>
-with <code>x</code> an <code>f32s</code>, the <code>2</code> is a float rack constant.</p>
-<p>Three marks carry machine meaning:</p>
+<p>Integers are either decimal or prefixed <code>0x</code> hexadecimal. Decimals up to 2^64 - 1 are accepted, and one above 2^63 - 1 is interpreted as the bit pattern of a <code>u64</code>. Floats require a decimal point or exponent: <code>1.0</code>, <code>2.</code> and <code>1e-3</code>. <code>true</code> and <code>false</code> are the Boolean literals. A double-quoted string literal is a file name in a <code>from</code>, or a C string argument. Its escapes are preserved for the benefit of C.</p>
+<p>A preceding minus makes the following literal negative. A minus between two operands means subtraction. <code>n-1</code> is identical to <code>n - 1</code>. The type of a literal is determined by the context in which it appears, or by the value next to it: <code>x * 2</code> where <code>x</code> is an <code>f32s</code> means the float rack constant 2.</p>
+<p>These three constructs have machine significance:</p>
 <ul>
-<li><code>&lt;value&gt;</code> is uniform, one scalar shared by every lane. The brackets appear
-where a uniform is declared, as in <code>&lt;scale: f32&gt;</code>, and where it is used, as
-in <code>&lt;scale&gt;</code>. They also mark literals and elements used as uniforms:
-<code>&lt;0.5&gt;</code>, <code>&lt;-1&gt;</code>, <code>&lt;config.limit&gt;</code> and <code>&lt;weights[i]&gt;</code>, so a broadcast from a
-scalar into a rack is always visible in the source.</li>
-<li><code>#active</code> is a tine, a named lane mask, with the <code>#</code> directly against the
-name.</li>
-<li><code>| result &lt;| expression</code> binds one stage of a fused computation. Read it
-from right to left: the expression flows into <code>result</code>, and the leading
-bar lines up consecutive stages.</li>
+<li><code>&lt;value&gt;</code> is uniform: a single scalar value broadcast to all lanes. The angle brackets appear when a uniform is declared, such as <code>&lt;scale: f32&gt;</code>, and used, such as <code>&lt;scale&gt;</code>. They also enclose literal and member values to be used as uniforms: <code>&lt;0.5&gt;</code>, <code>&lt;-1&gt;</code>, <code>&lt;config.limit&gt;</code> and <code>&lt;weights[i]&gt;</code>. The source code always makes explicit a broadcast from a scalar to a rack.</li>
+<li><code>#active</code> is a tine: a named lane mask. The # is adjacent to the name.</li>
+<li><code>| result &lt;| expression</code> binds a computation stage into a fused expression. Think right to left: the expression is an input to the result, and the leading bar aligns multiple stages.</li>
 </ul>
 <h2 id="definitions">Definitions</h2>
 <p>A file holds one or more definitions:</p>

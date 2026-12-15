@@ -112,10 +112,7 @@ on its racks, whose plural types such as <code>f32s</code> have the target's lan
     <span class="tok-property">posy</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-function">step</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">particles</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">posy</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">particles</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">vely</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">dt</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-punctuation-bracket">}</span> <span class="tok-keyword">where</span> <span class="tok-tag">#</span><span class="tok-tag">alive</span>
 </code></pre>
-<p>Inside a stack run, <code>particles.posx</code> is the whole <code>posx</code> column, and an
-expression over columns applies to every record. <code>step</code> takes racks, so the
-compiler calls it once per rack of records. The run's body has these forms,
-in source order:</p>
+<p>For a stack run, <code>particles.posx</code> is the whole <code>posx</code> column. Expressions on columns are done for each record, and <code>step</code> is a rack operation so it is called once for each rack of records. The run is composed of these forms in source order:</p>
 <div class="table-scroll"><table><thead><tr><th>Form</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>let x = e</code>, <code>| x &lt;| e</code></td><td>a value for every record, typed as in a scratch</td></tr>
 <tr><td><code>let &lt;x: T&gt; = e</code></td><td>a uniform: arithmetic of uniforms, <code>bool</code> only on native targets</td></tr>
@@ -127,30 +124,13 @@ in source order:</p>
 <tr><td><code>compact s with { ... } where p</code></td><td>replace the fields, then keep those records</td></tr>
 </tbody></table>
 </div>
-<p>The last statement specifies one stack parameter, <code>s</code>, whose pack is the
-declared result, and omitted fields keep their values. A replacement has the
-field's working rack type, so an <code>f32</code> field takes <code>f32s</code>. Replacing a byte or
-16-bit field is work in progress. <code>p</code> can be any predicate accepted by a
-rake's sweep, such as a local tine, <code>#alive(kill)</code> or
-<code>(#alive and #near) gaps</code>.</p>
+<p>The last form names a stack parameter, <code>s</code>, with pack the same as the declared result, and any omitted fields are unchanged. The replacement type is the working rack type for the field, so for an <code>f32</code> field the replacement would be <code>f32s</code>. Replacement for byte or 16-bit fields is still a work in progress. <code>p</code> may be any predicate on a rake sweep, including local tines, <code>#alive(kill)</code> or <code>(#alive and #near) gaps</code>.</p>
 <h3 id="masking-and-compaction">Masking and compaction</h3>
-<p><code>where</code> masks: the run computes the new fields for every record, and records
-outside the predicate keep their old values. The count doesn't change, so
-every later operation still visits the unselected records.</p>
-<p><code>compact</code> removes: the selected records move to the front of each column in
-their original order, and the count becomes the number selected. A compaction
-rewrites every column, including unreplaced ones.</p>
-<p>Compaction costs roughly the same per record, while masking carries
-unselected records through all the work that follows. The faster choice
-depends on how many records survive, and the compiler can't know that, so the
-source chooses. Every target compacts with vector instructions, such as
-<code>vcompressps</code> on AVX-512 and <code>i8x16.swizzle</code> by a table of selection bits on
-WebAssembly, and the <a href="#kernel-report">kernel report</a> shows each build's
-method. Compacting a run whose widest column has 8 bits is work in progress
-on WebAssembly.</p>
+<p><code>where</code> masks: All the records are updated to the new fields, and those not satisfying the predicate are left with the old values. Count is not changed, so all further operations still see the unselected records.</p>
+<p><code>compact</code> removes: The selected records are moved to the front of each column in order, and count is set to the number selected. Compaction affects all the columns, replaced or otherwise.</p>
+<p>Compaction is roughly the same cost per record, but masking drags along all the unselected records for the whole ride, so which is faster depends on the number that survive, which the compiler doesn't know so it is determined at source level. All targets use vector instructions for compaction, such as <code>vcompressps</code> on AVX-512 and <code>i8x16.swizzle</code> using a table of selection bits on WebAssembly, and the <a href="#kernel-report">kernel report</a> shows which is used for each build. Compacting a run with 8 bits in the widest column is still a work in progress on WebAssembly.</p>
 <h3 id="several-stacks">Several stacks</h3>
-<p>A run can read stacks other than its result, with the same count as the
-result's stack:</p>
+<p>A run can also read other stacks in addition to the result, in the same counts as the result stack:</p>
 <pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Samples</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">value</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
@@ -170,9 +150,7 @@ result's stack:</p>
 <span class="tok-keyword">run</span> <span class="tok-function">roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">input</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">stack</span> <span class="tok-type">Samples</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">output</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">stack</span> <span class="tok-type">Roots</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-keyword">stack</span> <span class="tok-type">Roots</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">output</span> <span class="tok-keyword">with</span> <span class="tok-punctuation-bracket">{</span> <span class="tok-property">root</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">input</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">value</span><span class="tok-punctuation-bracket">)</span> <span class="tok-punctuation-bracket">}</span>
 </code></pre>
-<p>The result's stack, <code>output</code>, moves into the run, and every other stack
-parameter is read only. A call traps before the run starts if the counts
-differ.</p>
+<p>The result stack, <code>output</code>, is pulled into the run, and all the other stack parameters are read only. If the counts are different then the call traps before entering the run.</p>
 <h2 id="moves-and-copies">Moves and copies</h2>
 <p>A stack is a value, and calling a run moves the result's stack into it. The
 call returns the updated stack, so the source reads as a function from stack to
@@ -253,20 +231,10 @@ bitcasts preserve their values:</p>
 ties to even and saturation: NaNs become zero, values beyond the range saturate
 to its endpoints, and for <code>to_u32</code> negative values become zero.</p>
 <h2 id="count-and-tail">Count and tail</h2>
-<p>A stack of zero records runs nothing. A count that isn't a multiple of the lane
-count ends with a tail rack whose mask is <code>lane &lt; count mod lanes</code>. Its memory
-transfers touch only existing records, using lane-sized loads and stores on
-WebAssembly and guarded or masked transfers on the native targets. In the tail
-a column's inactive lanes hold zero. Expressions run under the tail's mask,
-and inactive operands are made benign before exception-capable arithmetic.</p>
-<p>Each rack loads all its input columns before storing its results, so a
-replacement sees the record's values as they were.</p>
+<p>A stack of zero records does nothing. A count not a multiple of the lane count ends in a tail rack masked with <code>lane &lt; count mod lanes</code>, which does guarded/masked load/store operations on the native targets, lane-sized on WebAssembly, accessing only existing records. The tail sets all inactive lanes of a column to zero. Expressions are evaluated with the tail mask, with inactive operands being made benign prior to exception-raising arithmetic.</p>
+<p>Racks load all of their input columns before storing their output, so a replacement sees the values in the record as they were.</p>
 <h2 id="kernel-report">Kernel report</h2>
-<p>A successful build that emits code ends with a report on standard error. It
-lists each run with the compiler's decisions: the domain and lanes, the
-columns read and written, whether the result is updated in place, the
-selection (every record, masked or compacted) and its method, and the tail's
-memory transfers. For example, an AVX2 build of the first example reports:</p>
+<p>If the build succeeds and produces code, the final message will be written to standard error. It will show the summary of the runs and the compiler decisions for each one: domain, lanes, read and written columns, update in place, selection (all records, masked, compacted) and selection method, memory transfers in the tail. For example, for the first example with AVX2 build we have:</p>
 <pre class="code code-text"><code>rakec: kernel report for x86-avx2
   run advance: 32-bit domain, 8 lanes
     reads kill, posx, velx, posy, vely; replaces posx, posy in place
@@ -319,17 +287,8 @@ which can't capture racks or scalarise the rack work around it. Outside slow
 blocks, a run can't loop with <code>while</code>, <code>break</code> or <code>continue</code>, call slow code,
 call C, or read module state.</p>
 <h2 id="addressing">Addressing</h2>
-<p>In each counted loop, accesses whose index is affine in the loop index share
-one strength-reduced pointer for each view, stride and invariant base, and the
-index's constant term becomes the instruction's offset. A uniform used only in
-such accesses isn't recomputed each iteration. Bounds are checked once, before
-the loop, for the first and last iterations, which together cover every
-iteration of an affine index.</p>
-<p>Clang folds a constant offset into a WebAssembly load only when it can see
-that the address doesn't wrap, and loop strength reduction hides that. The
-default <code>--wasm-addressing barrier</code> keeps each pointer opaque with an empty
-<code>asm</code> statement at the top of every iteration, so the offsets fold.
-<code>--wasm-addressing plain</code> omits these barriers.</p>
+<p>All accesses with an affine index in any of the counted iterations share the same reduced strength pointers, one for each view, stride and invariant base, and the constant term of the index becomes an offset in the instruction. If a uniform is used only for such accesses, it is not recomputed on each iteration. A single check is made before the loop to cover all iterations of affine indices in the first and last iterations of the loop.</p>
+<p>In clang, constant offsets are only folded into webassembly loads if the address is known not to wrap, which is not the case when the loop has had strength reduction applied. The default <code>--wasm-addressing barrier</code> inserts an empty asm statement at the start of each iteration to keep all pointers opaque, allowing the offsets to fold. The <code>--wasm-addressing plain</code> option removes these barriers.</p>
 <h2 id="the-c-boundary">The C boundary</h2>
 <p>A run is an external C function named as in the source and returning <code>void</code>.
 Its C parameters follow the source order:</p>
@@ -385,11 +344,7 @@ SSE2, seven on AVX2 and NEON, and twenty on AVX-512. Views, reductions, scans,
 extraction, insertion and shuffles in native stack runs are work in progress
 and fail compilation.</p>
 <h2 id="verification">Verification</h2>
-<p>The final-object verifier compares each native run with its separately
-assembled selection, including branch offsets, memory operands and embedded
-literals, and rejects any difference or unresolved relocation. On
-WebAssembly, every SIMD instruction in a run needs to come from instruction
-selection for its source operations.</p>
+<p>The final-object verifier compares the separately assembled instructions (with branch offsets, memory operands and embedded literals) to each native run and fails on any difference or unresolved relocation. In the case of WebAssembly, every SIMD instruction in the run has to be selected from the source operations.</p>
 
     </main>
 <nav class="page-contents" aria-label="On this page">
