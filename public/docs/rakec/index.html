@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The rakec command | Rake","name":"The rakec command | Rake","description":"The rakec command line: its modes for checking, interpreting, emitting and verifying Rake programs, its options, its environment and its diagnostics.","url":"https://rake-lang.org/docs/rakec/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -107,8 +107,9 @@ compile slow code that calls register kernels, and <code>--emit-obj</code> produ
 platform C object with verified kernels. Slow-only native units have no
 vector function to verify, so they use <code>--emit-obj</code> instead of
 <code>--verify-native</code>. SSE2, AVX2, AVX-512 and NEON also compile
-<a href="/docs/packs-and-runs/#stack-runs">stack runs</a>, while general runs over
-views are still in progress there. A successful build of stack runs ends with
+<a href="/docs/packs-and-runs/#stack-runs">stack runs</a>. The x86 profiles also
+compile <a href="/docs/packs-and-runs/#x86-view-runs">integer view runs</a>.
+A successful build of a stack run or native view run ends with
 the <a href="/docs/packs-and-runs/#kernel-report">kernel report</a> on standard error,
 unless <code>--no-report</code> is given. A native kernel called from slow code takes
 uniform <code>f32</code>, <code>bool</code>, <code>i32</code> and <code>u32</code> parameters and returns one of those
@@ -130,6 +131,8 @@ what <code>--verify-native</code> checks.</p>
 <div class="table-scroll"><table><thead><tr><th>Option</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>--target p</code></td><td>the profile: <code>native</code> (the default), <code>x86-sse2</code>, <code>x86-avx2</code>, <code>x86-avx512</code>, <code>aarch64-neon</code>, <code>wasm-simd128</code>, <code>wasm-simd128-relaxed</code>, or the WIP scalar fallback</td></tr>
 <tr><td><code>--width n</code></td><td>asserts that the profile's <code>f32</code> rack has <code>n</code> lanes</td></tr>
+<tr><td><code>--schedule order</code></td><td>for x86 view runs, <code>balanced</code> interleaves independent scalar and rack instructions by default. <code>source</code> keeps the order after selection and allocation</td></tr>
+<tr><td><code>--x86-features list</code></td><td>comma-separated extensions for x86 view runs. <a href="/docs/primitives-operations-and-targets/#four-word-operations">Word operations</a> can require <code>sha</code>, <code>ssse3</code> or <code>pclmul</code>. <code>bmi1</code> permits scalar AND-NOT</td></tr>
 <tr><td><code>--wasm-addressing a</code></td><td><code>barrier</code>, the default, keeps a run's pointers opaque to clang's loop strength reduction so constant offsets fold into loads and stores, and <code>plain</code> emits intrinsics alone</td></tr>
 <tr><td><code>-o path</code>, <code>--output path</code></td><td>the output file</td></tr>
 <tr><td><code>-- args...</code></td><td>process arguments for <code>--interpret</code>, including strings that begin with <code>-</code></td></tr>
@@ -137,15 +140,14 @@ what <code>--verify-native</code> checks.</p>
 </div>
 <p><code>slow main(argc: i32, argv: ptr ptr u8) -&gt; i32</code> is the entry point for <a href="/docs/slow-tier/#process-arguments">process arguments</a>. When the interpreter is started, <code>argv[0]</code> contains the path of the input file. For native or wasi executables, the string of the runtime's program is used instead. An empty main does not care about the process arguments.</p>
 <p><code>--interpret</code> executes the source according to the reference semantics and does not execute the generated machine code. Without <code>--target</code> it will use the four <code>f32</code> lanes of WebAssembly. The target selects the rack width: for example, AVX2 float reduction uses eight lanes, and AVX-512 one uses sixteen lanes.</p>
-<p>See <a href="/docs/primitives-operations-and-targets/#profiles">primitives, operations, and targets</a> for how native selects a profile. See <code>--width</code> and <a href="/docs/packs-and-runs/#addressing">packs and runs</a> for the checks it does.</p>
+<p>See <a href="/docs/primitives-operations-and-targets/#profiles">primitives, operations, and targets</a> for how native selects a profile. For the width and addressing checks, see <code>--width</code> and <a href="/docs/packs-and-runs/#addressing">packs and runs</a>.</p>
 <h2 id="tools-and-environment">Tools and environment</h2>
 <p>The front end, interpreter and textual output need only the OCaml package
 dependencies. Object emission also needs the selected target's toolchain.
 Native profiles use GNU ELF assemblers and disassemblers on every host
 operating system, and a Mach-O or PE assembler can't stand in for them.</p>
 <p>For x86, Rake searches for <code>x86_64-linux-gnu-</code>, <code>x86_64-unknown-linux-gnu-</code>
-and <code>x86_64-elf-</code> tools before unprefixed <code>as</code> and <code>objdump</code>. For AArch64 it
-searches for <code>aarch64-linux-gnu-</code>, <code>aarch64-unknown-linux-gnu-</code>,
+and <code>x86_64-elf-</code> tools before unprefixed <code>as</code> and <code>objdump</code>. The AArch64 search uses <code>aarch64-linux-gnu-</code>, <code>aarch64-unknown-linux-gnu-</code>,
 <code>aarch64-none-linux-gnu-</code> and <code>aarch64-elf-</code> tools, so an AArch64 Linux host
 with unprefixed tools sets the overrides to <code>as</code> and <code>objdump</code>. An override is
 one executable path, with no flags or shell expansion. A failed tool or

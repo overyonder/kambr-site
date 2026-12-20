@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Playground and tutorial | Rake</title>
-  <meta name="description" content="An interactive Rake tutorial in twelve lessons, with each concept demonstrated in the result, lane trace, compiler output or diagnostic message.">
+  <meta name="description" content="Run Rake programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.">
   <link rel="canonical" href="https://rake-lang.org/docs/playground/">
   <meta property="og:title" content="Playground and tutorial | Rake">
-  <meta property="og:description" content="An interactive Rake tutorial in twelve lessons, with each concept demonstrated in the result, lane trace, compiler output or diagnostic message.">
+  <meta property="og:description" content="Run Rake programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.">
   <meta property="og:url" content="https://rake-lang.org/docs/playground/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Playground and tutorial | Rake","name":"Playground and tutorial | Rake","description":"An interactive Rake tutorial in twelve lessons, with each concept demonstrated in the result, lane trace, compiler output or diagnostic message.","url":"https://rake-lang.org/docs/playground/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
-<script type="module" src="/scripts/playground.js?v=d638a30d"></script>
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Playground and tutorial | Rake","name":"Playground and tutorial | Rake","description":"Run Rake programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.","url":"https://rake-lang.org/docs/playground/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+<script type="module" src="/scripts/playground.js?v=0c53eed8"></script>
 </head>
 <body class="layout-playground">
   <header class="site-header">
@@ -50,15 +50,16 @@
 <span id="lesson-10" hidden></span>
 <span id="lesson-11" hidden></span>
 <span id="lesson-12" hidden></span>
+<span id="lesson-13" hidden></span>
 <section class="playground-app" data-rake-playground
   data-worker="/scripts/playground-worker.js?v=185e0038"
-  data-compiler="/scripts/rake-compiler.js?v=76967759"
+  data-compiler="/scripts/rake-compiler.js?v=a068c91b"
   data-tree-sitter="/scripts/tree-sitter.wasm?v=114a5d56"
   data-rake-language="/scripts/tree-sitter-rake.wasm?v=5ef5e65e"
   data-rake-highlights="/scripts/rake-highlights.scm?v=a9e3f419">
   <header class="playground-heading">
     <div>
-      <p class="playground-progress" data-lesson-number>Lesson 1 of 12</p>
+      <p class="playground-progress" data-lesson-number>Lesson 1</p>
       <p class="playground-lesson-title" data-lesson-title>A program</p>
     </div>
     <nav class="playground-steps" aria-label="Tutorial lessons">
@@ -100,7 +101,16 @@
         </div>
         <div id="playground-panel-result" class="playground-panel" role="tabpanel" aria-labelledby="playground-tab-result" data-panel="result"></div>
         <div id="playground-panel-lanes" class="playground-panel" role="tabpanel" aria-labelledby="playground-tab-lanes" data-panel="lanes" hidden></div>
-        <pre id="playground-panel-code" class="playground-panel playground-code" role="tabpanel" aria-labelledby="playground-tab-code" data-panel="code" hidden></pre>
+        <div id="playground-panel-code" role="tabpanel" aria-labelledby="playground-tab-code" data-panel="code" hidden>
+          <label class="playground-schedule" data-schedule-label hidden>Code view
+            <select data-schedule>
+              <option value="balanced">Interleaved</option>
+              <option value="source">Source order</option>
+              <option value="unit">C and assembly</option>
+            </select>
+          </label>
+          <pre class="playground-panel playground-code" data-code tabindex="0"></pre>
+        </div>
         <div id="playground-panel-messages" class="playground-panel" role="tabpanel" aria-labelledby="playground-tab-messages" data-panel="messages" hidden></div>
       </div>
       <p class="playground-status" id="playground-status" role="status" data-status>Loading the compiler…</p>
@@ -117,13 +127,12 @@
 <tr><td>Messages</td><td>the compiler's errors, each also underlined in the editor at its line and column</td></tr>
 </tbody></table>
 </div>
-<p>The target menu offers WebAssembly, SSE2, AVX2, AVX-512 and NEON. Lessons
-with a whole program start on WebAssembly, which compiles stack runs and
-general runs over views. The native targets compile stack runs, while general
-runs over views and runtime inner loops give the compiler's work-in-progress
-diagnostic there. Results and lane traces come from Rake's interpreter at
-the selected profile's <code>f32</code> rack width, and Code displays the generated C or
-assembly without executing it.</p>
+<p>The target menu offers WebAssembly, SSE2, AVX2, AVX-512 and NEON.
+Whole programs start on WebAssembly, except for lesson 13, which
+uses SSE2 to show how Rake schedules a loop. Results and lane traces
+come from the interpreter at the selected width. Code shows the
+compiler's output. For a mixed x86 loop you can compare the two
+instruction orders and inspect the full C unit.</p>
 <h2 id="the-browser-compiler">The browser compiler</h2>
 <p><code>rakec</code> is written in OCaml, and <code>js_of_ocaml</code> compiles its front end,
 interpreter and emitters for the browser, so the playground runs the same code
@@ -156,7 +165,10 @@ changes to <code>main returned 81</code>.</p>
 </code></pre>
 <p>Result: <code>main returned 20</code>, the sum of 0, 2, 4, 6 and 8. If you change <code>total := 0</code> to <code>let total = 0</code> and execute, you will see Messages saying <code>this location can't be assigned</code> at <code>&lt;-</code> because an immutable binding can't be changed.</p>
 <h2 id="3-a-rack">3. A rack</h2>
-<p><code>f32s</code> is a rack: it is a vector of four <code>f32</code> values packed into a WebAssembly <code>v128</code>. A run is vector code: it accesses memory and writes to memory. Its inputs <code>x: []f32</code> is a view of floats; <code>out: mut []f32</code> is a view of floats you can write to. <code>x[&lt;0&gt;]</code> reads the rack of 4 floats from position 0 of the vector; <code>out[&lt;0&gt;] &lt;- ...</code> writes one; <code>&lt;2.0&gt;</code> is the number 2 in each lane of the rack.</p>
+<p>On WebAssembly an <code>f32s</code> rack holds four floats in one <code>v128</code>. The run
+reads from <code>x: []f32</code> and writes to <code>out: mut []f32</code>. The expression
+<code>x[&lt;0&gt;]</code> reads four floats starting at position 0. Multiplying by
+<code>&lt;2.0&gt;</code> doubles every lane. <code>out[&lt;0&gt;] &lt;- ...</code> writes all four results.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">twice</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">x</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">2.0</span><span class="tok-operator">&gt;</span></span>
@@ -270,7 +282,11 @@ four lanes, because there's only one instruction stream.</p>
   <span class="tok-function">all_roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">2</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: trap on the last line because <code>-nan</code> is out of range of <code>i32</code>, so the NaN has made Lanes: <code>4 NaN 3 1</code>. There's a rake protecting the lanes. The predicate <code>tine #valid(values: f32s) means values &gt;= &lt;0.0&gt;</code> is defined separately from the rake, and <code>#valid(values)</code> generates a mask of lanes that have valid values to take the root of. <code>through #valid(values) into rooted:</code> assigns values to the lanes for which the predicate holds, and undefined values elsewhere, so that when the sweep is run it will only be run over the lanes for which the tine is valid, and the gaps arm will fill in a zero for any others.</p>
+<p>The last line traps. The square root of −4 is NaN, so <strong>Lanes</strong>
+shows <code>4 NaN 3 1</code> and the sum won't fit in an <code>i32</code>.</p>
+<p>The editor starts with a fix. The tine <code>#valid(values)</code> selects the
+nonnegative inputs. The <code>through</code> block defines <code>rooted</code> only in those
+lanes. The sweep takes the roots there and fills the gaps with zero.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-rake"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 
@@ -293,7 +309,12 @@ four lanes, because there's only one instruction stream.</p>
 </code></pre>
 <p>Result: <code>main returned 8</code>, and the NaN has now left Lanes: <code>4 0 3 1</code>.</p>
 <p>Set the value of the gaps arm to <code>&lt;-1.0&gt;</code> and run. Result is now <code>main returned 7</code>, output lanes <code>4 -1 3 1</code>. Note there is no intermediate zero to modify because rooted has a value only when the predicate <code>#valid(values)</code> holds.</p>
-<p>Remove the gaps arm and run. Compiler error: <code>Sweep does not provably cover every lane</code>. Re-instate the arm and change its value to rooted. That also fails: the compiler won't allow reading the negative value lane for which no root was calculated. To fix it, insert <code>else &lt;999.0&gt;</code> before <code>into rooted</code> in the through header, then run with rooted still in both sweep arms: now we get 1007. Reset the lesson to return to the original state.</p>
+<p>Remove the gaps arm and run. The compiler reports
+<code>Sweep does not provably cover every lane</code>. Restore the arm and change
+its value to <code>rooted</code>. The compiler rejects that too, because the
+negative input has no defined root. Insert <code>else &lt;999.0&gt;</code> before
+<code>into rooted</code> in the through header. With <code>rooted</code> still in both arms,
+the sum is now 1007. Reset the lesson to restore the original program.</p>
 <h2 id="9-columns">9. Columns</h2>
 <p>One particle is represented in a pack, and many are in a stack, where all particles of one field are in one column, and the number of records in the column is also counted. In a run the whole position column is represented as <code>particles.position</code>, which the compiler iterates rack-wise, plus a final partial rack. The age column of bytes is one byte per record, which is then widened to unsigned 32-bit lanes, which is then converted to floats to do the computation with <code>to_f32</code>.</p>
 <span data-playground-starter hidden></span>
@@ -413,6 +434,38 @@ or west at once, and <code>repeat</code> runs its body a fixed number of times.<
 <code>open</code> from <code>239</code> to <code>255</code> and run, and Result becomes <code>main returned 255</code>
 because the fill reaches the whole row. Lanes shows sixteen decimal byte
 values, one per lane, and each shift updates all sixteen at once.</p>
+<h2 id="13-scalar-and-vector-instructions">13. Scalar and vector instructions</h2>
+<p>Each trip through this loop reads four words. The rack calculation
+updates four lanes together. Inside <code>slow</code>, a scalar calculation uses
+the second word to update a separate total. Neither calculation
+needs the other's result, so the CPU can work on both at once.</p>
+<span data-playground-target="x86-sse2" hidden></span>
+<span data-playground-starter hidden></span>
+<pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">mix</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">input</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">n</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
+  <span class="tok-variable">v</span> <span class="tok-operator">:=</span> <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span>
+  <span class="tok-keyword">for</span> <span class="tok-operator">&lt;</span><span class="tok-variable">i</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span> <span class="tok-keyword">from</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span> <span class="tok-keyword">up</span> <span class="tok-keyword">to</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">n</span><span class="tok-operator">&gt;</span></span> <span class="tok-keyword">by</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">4</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-delimiter">:</span>
+    <span class="tok-keyword">let</span> <span class="tok-variable">x</span> <span class="tok-operator">=</span> <span class="tok-variable">input</span><span class="tok-punctuation-bracket">[</span><span class="tok-keyword">unchecked</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">i</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span>
+    <span class="tok-variable">v</span> <span class="tok-operator">&lt;-</span> <span class="tok-function">bit_xor</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">v</span> <span class="tok-operator">+</span> <span class="tok-variable">x</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">x</span><span class="tok-punctuation-bracket">)</span>
+    <span class="tok-keyword">slow</span> <span class="tok-punctuation-bracket">{</span>
+      <span class="tok-keyword">let</span> <span class="tok-variable">a</span> <span class="tok-operator">=</span> <span class="tok-function">wrap_add</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-keyword">unchecked</span> <span class="tok-number">4</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">input</span><span class="tok-punctuation-bracket">[</span><span class="tok-keyword">unchecked</span> <span class="tok-variable">i</span> <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
+      <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-keyword">unchecked</span> <span class="tok-number">4</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">&lt;-</span> <span class="tok-function">rotate_bits_left</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">a</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">3</span><span class="tok-punctuation-bracket">)</span>
+    <span class="tok-punctuation-bracket">}</span>
+  <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">v</span>
+
+<span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
+  <span class="tok-variable">data</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-number">8</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">u32</span> <span class="tok-operator">:=</span> <span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">2</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">3</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">4</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">5</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">6</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">7</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">8</span><span class="tok-punctuation-bracket">]</span>
+  <span class="tok-variable">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-number">5</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">u32</span> <span class="tok-operator">:=</span> <span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">2</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">3</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">4</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span>
+  <span class="tok-function">mix</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">data</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">out</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">8</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
+  <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">4</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
+</code></pre>
+<p>With <code>x86-sse2</code> selected, open <strong>Code</strong>. Switch between <strong>Source
+order</strong> and <strong>Interleaved</strong>. The highlights show which instructions
+changed position. In source order, <code>paddd</code> and <code>pxor</code> finish the rack
+update before the scalar add. Interleaving puts the scalar rotate
+(<code>rol</code>) between them. Both orders return 186.</p>
+<p>Change the rotation from 3 to 2 and run again. The result falls to 66,
+but the rows under <strong>Lanes</strong> stay the same. A <code>slow</code> block can read
+the input directly. It can't read individual lanes from <code>v</code>.</p>
 <h2 id="reading-rake">Reading Rake</h2>
 <p>Rake takes much of its look from functional languages such as OCaml, Haskell,
 Elm and Erlang, and its layout from Python.</p>

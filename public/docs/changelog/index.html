@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Changelog | Rake","name":"Changelog | Rake","description":"What changed in each Rake release, starting with 0.4.0-beta: integer racks, runs and whole programs on WebAssembly, and checked documentation examples.","url":"https://rake-lang.org/docs/changelog/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -81,37 +81,71 @@ boundaries between versions. A design in the documentation gets a version
 only when the compiler implements it and the tests cover it.</p>
 <h2 id="unreleased">Unreleased</h2>
 <ul>
-<li>Runs apply calculations to whole stacks. <code>run name(...) -&gt; stack P</code> ends with
+<li>
+<p>Counted x86 view runs keep independent scalar and SIMD instructions
+in the same loop. <code>--schedule source</code> shows the order before merging.</p>
+</li>
+<li>
+<p>The 128-bit x86 profile can use SHA, SSSE3 and carryless multiplication
+for four-word operations. Enable these with <code>--x86-features</code>.</p>
+</li>
+<li>
+<p><a href="https://github.com/rakelang/rake/blob/main/demo/hashr/README.md">Hashr</a> compares both schedules on four checksums.
+<a href="https://github.com/rakelang/rake/blob/main/demo/levenshtein/README.md">Levenshtein</a> uses 16-bit racks on AVX2.</p>
+</li>
+<li>
+<p>Runs apply calculations to whole stacks. <code>run name(...) -&gt; stack P</code> ends with
 <code>s with { field: e }</code>, optionally masked by <code>where p</code>, or <code>compact s where p</code>.
 The <code>for chunk in s using D up to &lt;count&gt;</code> traversal, <code>yield</code>, <code>mut stack</code>
-and nested traversals are removed. General runs over views remain.</li>
-<li>A stack moves into the run that returns it, which updates its columns in
+and nested traversals are removed. General runs over views remain.</p>
+</li>
+<li>
+<p>A stack moves into the run that returns it, which updates its columns in
 place. Reading a moved stack is a compile error, and <code>copy(s)</code> makes an
-explicit copy. Slow code reads <code>count(s)</code> and <code>s.field</code>.</li>
-<li>A call traps when its stacks' counts differ, or when the result's columns
-overlap other memory except element for element.</li>
-<li>Compaction compiles on every target, for 8-, 16- and 32-bit columns:
+explicit copy. Slow code reads <code>count(s)</code> and <code>s.field</code>.</p>
+</li>
+<li>
+<p>A call traps when its stacks' counts differ, or when the result's columns
+overlap other memory except element for element.</p>
+</li>
+<li>
+<p>Compaction compiles on every target, for 8-, 16- and 32-bit columns:
 <code>vcompressps</code> on AVX-512, <code>vpermps</code> on AVX2, <code>pshufd</code> on SSE2, <code>tbl</code> on NEON
-and <code>i8x16.swizzle</code> on WebAssembly.</li>
-<li>One native kernel computes every output of a rack, so shared values are
-computed once.</li>
-<li>Building stack runs prints a kernel report on standard error, with each
+and <code>i8x16.swizzle</code> on WebAssembly.</p>
+</li>
+<li>
+<p>One native kernel computes every output of a rack, so shared values are
+computed once.</p>
+</li>
+<li>
+<p>Building stack runs prints a kernel report on standard error, with each
 run's domain, columns, selection method and tail transfers. <code>--no-report</code>
-omits it.</li>
-<li>Stack descriptors are <code>struct rake_stack_P_v2</code>: an <code>int64_t count</code> followed
+omits it.</p>
+</li>
+<li>
+<p>Stack descriptors are <code>struct rake_stack_P_v2</code>: an <code>int64_t count</code> followed
 by the column pointers. The result's descriptor is writable, and a
-compaction writes its count there.</li>
-<li><code>rakec --print-capabilities</code> reports each feature on every profile as
+compaction writes its count there.</p>
+</li>
+<li>
+<p><code>rakec --print-capabilities</code> reports each feature on every profile as
 compiled, compiled in part or unavailable, with the reason
 (<code>rake-capabilities-v3</code>). A profile rejects source using an unsupported
 feature, such as explicit <code>fma</code> on SSE2 and WebAssembly, in kernels, slow
-code and runs alike.</li>
-<li>Run expressions under <code>wasm-simd128-relaxed</code> lower with that profile, and
-whole programs with compaction or slow blocks pass its object verification.</li>
-<li>Native slow-frame arenas are allocated once per thread instead of on every
-outermost call.</li>
-<li>The interpreter evaluates integer literals beside a <code>u32</code> uniform, such as a
-<code>bitmask</code> result.</li>
+code and runs alike.</p>
+</li>
+<li>
+<p>Run expressions under <code>wasm-simd128-relaxed</code> lower with that profile, and
+whole programs with compaction or slow blocks pass its object verification.</p>
+</li>
+<li>
+<p>Native slow-frame arenas are allocated once per thread instead of on every
+outermost call.</p>
+</li>
+<li>
+<p>The interpreter evaluates integer literals beside a <code>u32</code> uniform, such as a
+<code>bitmask</code> result.</p>
+</li>
 </ul>
 <h2 id="070">0.7.0</h2>
 <h3 id="language">Language</h3>

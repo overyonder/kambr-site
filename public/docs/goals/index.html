@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Language goals | Rake","name":"Language goals | Rake","description":"Rake's language goals and compiler checks for vector racks, marked scalars, lane masks, pure fused regions, explicit layouts and GPU execution.","url":"https://rake-lang.org/docs/goals/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -135,12 +135,19 @@ lists what each profile compiles.</p>
 <h2 id="data-layout-is-explicit">Data layout is explicit</h2>
 <p>A pack is the description of one record. A stack is a collection of them in structure-of-arrays format and a stack run is the execution of computations over their entire columns as the compiler sees them rack by rack. Memory and format conversions are specified in the source or by documented calling conventions. The tail of a stack run does not read or write beyond the count.</p>
 <p>Stacks are moved to the run that returns them and thus updates are always in place and copying is done only where the source code calls for it. A run may select records by masking, with where, or compaction, with compact, and the kernel report indicates which was used on which targets.</p>
-<p>Today: stack runs compile on SSE2, AVX2, AVX-512, NEON and <code>wasm-simd128</code>, general runs over views on <code>wasm-simd128</code>. <a href="/docs/packs-and-runs/">Packs and runs</a> define their boundaries and have checked tails.</p>
+<p><a href="/docs/packs-and-runs/#stack-runs">Stack runs</a> compile on SSE2,
+AVX2, AVX-512, NEON and WebAssembly. WebAssembly also compiles general
+runs over views. The <a href="/docs/packs-and-runs/#x86-view-runs">x86 subset</a>
+covers counted loops over integer racks.</p>
 <h2 id="scalar-code-stays-scalar">Scalar code stays scalar</h2>
 <p>A program's scalar work, its records, state, control flow and calls to C, is
 slow code, marked <code>slow</code>. A run enters it explicitly with <code>slow { ... }</code> and
 resumes vector mode at <code>}</code>. Slow code can't hold a rack, and reaches vector
 work only through calls with marked uniform arguments.</p>
+<p>A block marks which instructions may be scalar. In an x86 view run,
+the compiler can schedule those instructions alongside independent
+vector work while preserving data dependencies, visible stores and
+the order of checks that can trap.</p>
 <p>Today: whole programs compile on <code>wasm-simd128</code>, as <a href="/docs/slow-tier/">the slow
 tier</a> describes. The development compiler also builds
 native objects in which slow code calls register kernels, passing and
@@ -162,7 +169,12 @@ allocates registers without spills and writes the assembly, and
 them, and <code>--verify-native</code> checks the result.</p>
 <h2 id="gpu-work-keeps-its-parallel-structure">GPU work keeps its parallel structure</h2>
 <p>For a GPU rack, the lanes will be mapped to a given warp, wave or subgroup, so per-invocation arithmetic is the parallel work, and you are not allowed to have a hidden loop over the rack per invocation. Uniformity of values, lane masks, collective participation, memory address patterns and synchronisation scopes will be explicit parts of the profile, and you will be able to check that the declared lane mapping and control flow allowed by the profile are respected at compile time.</p>
-<p>The same principle applies to tensor cores on NVIDIA: you will either run the matrix product with tensor core instructions, or your compilation will fail. <code>slow { ... }</code> marks a matrix product kept on the CUDA cores. The declared number format will be executed as such, so if you declare a number format that has no corresponding instruction in the profile you will be rejected (and never widened), and you will be warned if you declare a wider format than needed where a narrower one runs at the same speed. The fused region will compile as a single kernel, with all intermediate values kept in registers and shared memory.</p>
+<p>On NVIDIA GPUs, a matrix product will require tensor core instructions
+unless you explicitly choose CUDA cores with <code>slow { ... }</code>. If the
+profile lacks an instruction for the declared number format, compilation
+will fail. The compiler will warn if a narrower format runs at the same
+speed. A fused region will compile to one kernel, with intermediate values
+in registers and shared memory.</p>
 <p>The initial NVIDIA PTX route postpones final register allocation and instruction scheduling to NVIDIA, and then checks the exact cubin. You can check register count, memory address structure, absence of forbidden lowering, but you need to measure occupancy, cache behaviour, elapsed time, etc. Every resource policy has its own explicit profile, and your program will be rejected if it requires a different one.</p>
 <p>Today: GPU support is a design. <a href="/docs/gpu/">GPU profiles</a> introduces the first proposed NVIDIA profile, its artifact verifier and runtime boundary.</p>
 

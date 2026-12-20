@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rake and other languages | Rake</title>
-  <meta name="description" content="Rake, ISPC and Bend 2 compared: SIMD lanes, GPU warps and parallel tasks, their lowering contracts, and the performance that needs measurement.">
+  <meta name="description" content="Compare how Rake, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.">
   <link rel="canonical" href="https://rake-lang.org/docs/comparisons/">
   <meta property="og:title" content="Rake and other languages | Rake">
-  <meta property="og:description" content="Rake, ISPC and Bend 2 compared: SIMD lanes, GPU warps and parallel tasks, their lowering contracts, and the performance that needs measurement.">
+  <meta property="og:description" content="Compare how Rake, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.">
   <meta property="og:url" content="https://rake-lang.org/docs/comparisons/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Rake and other languages | Rake","name":"Rake and other languages | Rake","description":"Rake, ISPC and Bend 2 compared: SIMD lanes, GPU warps and parallel tasks, their lowering contracts, and the performance that needs measurement.","url":"https://rake-lang.org/docs/comparisons/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Rake and other languages | Rake","name":"Rake and other languages | Rake","description":"Compare how Rake, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.","url":"https://rake-lang.org/docs/comparisons/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
@@ -114,7 +114,7 @@
 <tr><td>Divergence</td><td><code>if</code>, loops and calls become uniform or varying from their operands</td><td>tines define masks, through blocks compute under them, and a sweep picks each lane's result</td></tr>
 <tr><td>Back end</td><td>LLVM selects instructions and allocates registers, for CPUs and Intel Xe GPUs</td><td>Rake's own selection and allocation for SSE2, AVX2, AVX-512F and NEON, and C intrinsics for WebAssembly</td></tr>
 <tr><td>Machine rules</td><td>gang semantics are preserved</td><td>the compiler also rejects split racks, scalar lane loops, spills and helper calls wherever the profile forbids them</td></tr>
-<tr><td>Maturity</td><td>an established production compiler, used in renderers such as <a href="https://www.ospray.org/index.html">OSPRay</a> and <a href="https://github.com/RenderKit/embree">Embree</a></td><td>native stack runs compile on four CPU profiles and WebAssembly, while native general runs and GPU targets are in progress</td></tr>
+<tr><td>Maturity</td><td>an established production compiler, used in renderers such as <a href="https://www.ospray.org/index.html">OSPRay</a> and <a href="https://github.com/RenderKit/embree">Embree</a></td><td>stack runs on four CPU profiles and WebAssembly, integer view runs on x86 and general view runs on WebAssembly</td></tr>
 </tbody></table>
 </div>
 <p>The ISPC <a href="https://ispc.github.io/perfguide.html">performance guide</a> and its <a href="https://ispc.github.io/ispc_for_xe.html">Xe guide</a> explain the penalties for irregular accesses which must become gathers, scatters or serialised loads. Or for register pressure which leads to spills. Rake takes these penalties as hard rules, which it will reject your program for violating. It also includes diagnostics identifying the offending operation. The <a href="https://ispc.github.io/ispc.html">ISPC guide</a> describes the language.</p>
@@ -138,7 +138,61 @@
 <tr><td><a href="https://mojolang.org/docs/manual/types/#simd-and-dtype">Mojo</a></td><td>a systems language with parameterised SIMD values and CPU and GPU facilities</td><td>the width is a <code>SIMD</code> type parameter, whereas a Rake profile fixes it and rejects a rack too wide for one register</td></tr>
 <tr><td>Research languages</td><td>Impala and AnyDSL, Lift and Shine, Accelerate and Dex</td><td>staged compilation, rewrite systems and functional data parallelism</td></tr>
 </tbody></table>
+</div><h2 id="four-checksums-in-one-pass">Four checksums in one pass</h2>
+<p>Hashr computes CRC-32, MD5, SHA-1 and SHA-256 for the same file. Each
+MD5 step depends on the last. The SHA instructions have their own
+chain of dependencies. While the CPU waits for the next MD5 input,
+it can work on SHA.</p>
+<p>In <a href="https://github.com/rakelang/rake/tree/main/demo/hashr">the Rake implementation</a>,
+MD5 runs inside a <code>slow</code> block. The <a href="/docs/backend/#scheduling-x86-view-runs">x86 scheduler</a>
+mixes that scalar work with independent SIMD instructions. Switching
+from source order to interleaving cut CPU time by <strong>22%</strong>. The two
+builds used the same instructions in a different order.</p>
+<div class="table-scroll"><table><thead><tr><th>Implementation</th><th class="align-right">CPU time for 64 MiB</th></tr></thead><tbody>
+<tr><td>Rake, interleaved</td><td class="align-right">76.0 ms</td></tr>
+<tr><td>Hand-scheduled assembly</td><td class="align-right">78.9 ms</td></tr>
+<tr><td>Hashr in Odin</td><td class="align-right">90.5 ms</td></tr>
+<tr><td>Rake, source order</td><td class="align-right">97.1 ms</td></tr>
+<tr><td>RustCrypto with assembly MD5</td><td class="align-right">161.3 ms</td></tr>
+<tr><td>RustCrypto</td><td class="align-right">166.2 ms</td></tr>
+</tbody></table>
 </div>
+<p>The Rake version used <strong>16% less CPU time</strong> than Hashr in Odin.
+For the assembly comparison we took the loop from the Odin build
+and reordered its instructions by hand. The Rust versions called
+crc32fast and the three RustCrypto hash functions once per chunk.</p>
+<p>These are medians of 21 runs per implementation on one logical CPU
+of a Ryzen 7 5800X3D under Linux. Each run read one buffer in 32 KiB
+chunks and wrote all four checksums, including padding and final byte
+order. We rotated the order of the implementations and compared all
+72 output bytes with the Odin standard library after every run.</p>
+<p><a href="/docs/playground/#lesson-13">Try the two schedules in the tutorial</a>.</p>
+<h2 id="levenshtein-distance">Levenshtein distance</h2>
+<p>The <a href="https://github.com/bddicken/languages/tree/main/levenshtein">edit distance benchmark</a>
+asks how many insertions, deletions and substitutions turn one word
+into another. Rake computes cells along an anti-diagonal of the table.
+Each cell on that line depends only on earlier lines. Two AVX2 racks
+of 16-bit scores let one loop iteration update 32 cells.</p>
+<div class="table-scroll"><table><thead><tr><th>Implementation</th><th class="align-right">2,556 pairs</th><th class="align-right">7,656 ordered pairs</th></tr></thead><tbody>
+<tr><td>Rake, AVX2</td><td class="align-right">4.685 ms</td><td class="align-right">38.607 ms</td></tr>
+<tr><td>Mk, SIMD</td><td class="align-right">11.717 ms</td><td class="align-right">101.585 ms</td></tr>
+<tr><td>Mk, scalar</td><td class="align-right">35.323 ms</td><td class="align-right">385.788 ms</td></tr>
+<tr><td>C</td><td class="align-right">57.083 ms</td><td class="align-right">601.725 ms</td></tr>
+<tr><td>Rust</td><td class="align-right">68.283 ms</td><td class="align-right">858.211 ms</td></tr>
+<tr><td>Odin</td><td class="align-right">68.959 ms</td><td class="align-right">754.728 ms</td></tr>
+<tr><td>Zig</td><td class="align-right">83.237 ms</td><td class="align-right">972.897 ms</td></tr>
+</tbody></table>
+</div>
+<p>The current list has 72 words, with each pair counted once. The
+older list has 88 words, with both orders counted. We compared
+every distance against the benchmark's C implementation. The sums
+are 554,324 and 2,908,328 respectively.</p>
+<p>These are median elapsed times over 21 runs on the same Ryzen,
+including allocation of the results and excluding file I/O and
+validation. We used <a href="https://pastebin.com/8mRh8GDp">Rezo Bolkvadze's Mk code</a>
+and the benchmark's C, Odin, Rust and Zig distance functions.
+<a href="https://github.com/rakelang/rake/tree/main/demo/levenshtein">Run the comparison</a>.</p>
+
     </main>
 <nav class="page-contents" aria-label="On this page">
 <p class="page-contents-title">On this page</p>
@@ -147,6 +201,8 @@
 <li><a href="#rake-and-ispc">Rake and ISPC</a></li>
 <li><a href="#gpu-execution-rake-ispc-and-bend">GPU execution: Rake, ISPC and Bend</a></li>
 <li><a href="#other-languages-for-parallel-kernels">Other languages for parallel kernels</a></li>
+<li><a href="#four-checksums-in-one-pass">Four checksums in one pass</a></li>
+<li><a href="#levenshtein-distance">Levenshtein distance</a></li>
 </ul>
 </nav>
   </div>

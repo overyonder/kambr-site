@@ -3,7 +3,7 @@
 <div>
 <h1>Rake</h1>
 <p>Rust handles safety with <code>unsafe {}</code>, and Rake handles speed with <code>slow {}</code>.</p>
-<p>In Rust the type system and the borrow checker ensure memory safety in safe code, and within an <code>unsafe</code> block it's your responsibility. In Rake the compiler enforces that vector calculations become vector instructions (checking the generated assembly for you, and failing to compile if it can't keep your calculations vectorised). A <code>slow { ... }</code> block is a clear place to do scalar work, and you continue using vectors after the closing brace.</p>
+<p>In Rust the type system and the borrow checker ensure memory safety in safe code, and within an <code>unsafe</code> block it's your responsibility. In Rake the compiler enforces that vector calculations become vector instructions (checking the generated assembly for you, and failing to compile if it can't keep your calculations vectorised). A <code>slow { ... }</code> block tells Rake exactly which work can use scalar instructions.</p>
 <p>Rake is a SIMD (vector) programming language for calculations where you do the same thing to lots of numbers at once. Currently there are profiles for CPUs and WebAssembly, and in the future there will be profiles for GPUs that keep parallel work across warp lanes, put matrix products on the tensor cores in their declared formats, and compile each fused region to a single kernel (or fail to compile).</p>
 <ul class="link-row">
 <li><a class="link-button" href="/docs/">Documentation</a></li>
@@ -12,6 +12,20 @@
 </ul>
 </div>
 </div>
+
+## Scalar and vector instructions in one loop
+
+Hashr calculates four checksums for each file. While MD5 waits for the
+result of one addition, the CPU can work on SHA-1 or SHA-256. Rake's x86
+scheduler interleaves the scalar instructions in a `slow` block with
+independent vector instructions.
+
+On a Ryzen 7 5800X3D, changing just the instruction order cut the CPU
+time for 64 MiB from **97.1 ms to 76.0 ms**. The hand-scheduled assembly
+took 78.9 ms and Hashr in Odin took 90.5 ms.
+
+[Compare the two instruction orders in lesson 13](/docs/playground/#lesson-13)
+or [see the benchmarks](/docs/comparisons/#four-checksums-in-one-pass).
 
 ## Checked vectorisation
 
@@ -130,7 +144,9 @@ run roots(input: stack Samples, output: stack Samples) -> stack Samples:
 
 ### A polynomial sine
 
-Suppose we can restrict our algorithm to the sine of angles in the range −0.5 to 0.5 radians. We can use a ninth-degree polynomial on that interval, in place of the general library call, and this has the advantage that it consists of only multiplies and adds, so it satisfies the Rake vector checks:
+If our angles stay between −0.5 and 0.5 radians, we can approximate sine
+with a ninth-degree polynomial. It uses only multiplies and adds, so
+Rake can check every vector operation.
 
 <!-- rake-check: verify x86-avx2 -->
 ```rake
@@ -335,7 +351,9 @@ positive_roots: [ 4,  ·, 3,  ·]
 negative_roots: [ ·, -2, ·, -1]
 ```
 
-The dots mean "undefined lane" and the compiler verifies all subsequent uses of `positive_roots` with the mask in which it is defined. The binding does not require a temporary array; the value can live in a vector register.
+The dots mark undefined lanes. At each use of `positive_roots`, Rake
+checks that the mask selects only defined lanes. The roots can stay
+in a vector register.
 
 ### Sweeps
 
@@ -453,7 +471,9 @@ Which is faster depends on how many particles survive, so the source chooses.
 
 ### Slow code
 
-Programs have setup, bookkeeping, state and C/kernel calls. These things are tagged slow and they don't rack. In the course of a run `slow { ... }` is a lexical escape to do scalar stuff. The resulting scalar is promoted to a rack explicitly with broadcast:
+Use `slow` for setup, bookkeeping, state and calls to C. A [slow block](/docs/slow-tier/#slow-blocks)
+inside a run can return a scalar. In this WebAssembly example the block
+sums the integers from zero up to `steps`, excluding `steps` itself.
 
 ```rake
 run shift(values: []i32, out: mut []i32, <steps: i32>):
@@ -467,11 +487,17 @@ run shift(values: []i32, out: mut []i32, <steps: i32>):
   out[<0>] <- rack + <offset>
 ```
 
-The loop calculates a scalar offset and the first vector add operation after } applies it to all lanes. [The slow tier](/docs/slow-tier/#slow-blocks) is the cutoff.
+The angle brackets in `rack + <offset>` broadcast the sum to every lane.
+That addition needs the result of the scalar loop. When two calculations
+are independent, Rake can [interleave their instructions on x86](/docs/playground/#lesson-13).
 
 ### Verified output
 
-`rakec --verify-native` disassembles what it generated and checks it against the profile. No hidden calls, no stack operations, on physical targets a rack is one physical register, on `wasm-simd128` only the allowed WebAssembly virtual instructions.
+`rakec --verify-native` disassembles the object and checks the vector
+code against the selected profile. In a native register kernel, each
+rack fits in one physical register. Calls and spills fail verification.
+For a native run, Rake also checks the loop, memory accesses and
+register saves. WebAssembly has its own [instruction checks](/docs/slow-tier/#verification).
 
 ## Notation
 
@@ -502,8 +528,13 @@ who come from C or Python.
 | `aarch64-neon` | one 128-bit register, 4 32-bit lanes | float racks and a 32-bit integer subset, as assembly |
 | `wasm-simd128` | one `v128`, 4 `f32` lanes | float and integer racks, runs and whole programs, as C |
 
-The native profiles also compile stack runs over `f32`, `i32` and `u32`
-columns, while general native runs are still work in progress.
+Native profiles also compile stack runs over `f32`, `i32` and `u32`
+columns. All three x86 profiles support [counted loops over 32-bit
+integer views](/docs/packs-and-runs/#x86-view-runs). SSE2 and AVX2 also
+support 16-bit integer views. On SSE2 you can enable [four-word
+operations](/docs/primitives-operations-and-targets/#four-word-operations)
+for CPUs with the corresponding extensions.
+
 [Primitives, operations, and targets](/docs/primitives-operations-and-targets/) lists what each profile
 compiles, [the backend](/docs/backend/#whole-programs) explains which parts
 of a program come from Rake and which use a platform C compiler, and

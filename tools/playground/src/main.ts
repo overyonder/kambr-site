@@ -4,6 +4,7 @@ import type { CompileResult, LaneTrace, WorkerReply, WorkerRequest } from "./pro
 type Lesson = {
   heading: HTMLElement;
   source: string;
+  target?: string;
   instructions: Node[];
 };
 
@@ -21,15 +22,15 @@ async function start(root: HTMLElement): Promise<void> {
   const ligatures = required<HTMLInputElement>(root, "[data-ligatures]");
   const resultPanel = required<HTMLElement>(root, "[data-panel=result]");
   const lanesPanel = required<HTMLElement>(root, "[data-panel=lanes]");
-  const codePanel = required<HTMLElement>(root, "[data-panel=code]");
+  const codePanel = required<HTMLElement>(root, "[data-code]");
+  const scheduleLabel = required<HTMLElement>(root, "[data-schedule-label]");
+  const schedule = required<HTMLSelectElement>(root, "[data-schedule]");
   const messagesPanel = required<HTMLElement>(root, "[data-panel=messages]");
   const status = required<HTMLElement>(root, "[data-status]");
   const compiler = new CompilerWorker(root.dataset.worker!, root.dataset.compiler!);
 
   const lessons = collectLessons();
-  if (lessons.length !== 12) {
-    throw new Error(`The playground needs 12 lessons; found ${lessons.length}`);
-  }
+  if (!lessons.length) throw new Error("No lessons found");
 
   let lessonIndex = lessonFromHash(lessons);
   let starter = "";
@@ -38,9 +39,44 @@ async function start(root: HTMLElement): Promise<void> {
   let parser: Parser | null = null;
   let query: Query | null = null;
   let ready = false;
+  let output: CompileResult | null = null;
   run.disabled = true;
   target.disabled = true;
   status.textContent = "Loading the compiler and syntax grammar…";
+
+  const showCode = (): void => {
+    if (!output?.ok) {
+      codePanel.textContent = "No code was emitted.";
+      return;
+    }
+    const pair = output.schedules;
+    if (!pair || schedule.value === "unit") {
+      codePanel.textContent = output.code;
+      codePanel.scrollTop = 0;
+      return;
+    }
+    const balanced = pair.balanced.split("\n");
+    const source = pair.source.split("\n");
+    const lines = schedule.value === "source" ? source : balanced;
+    const marked = document.createDocumentFragment();
+    let first = -1;
+    for (const [i, line] of lines.entries()) {
+      if (source[i] === balanced[i]) {
+        marked.append(line);
+      } else {
+        if (first < 0) first = i;
+        const change = document.createElement("mark");
+        change.textContent = line;
+        marked.append(change);
+      }
+      marked.append("\n");
+    }
+    codePanel.replaceChildren(marked);
+    const style = getComputedStyle(codePanel);
+    const height = parseFloat(style.lineHeight);
+    codePanel.scrollTop = Math.max(0, (first - 2) * height + parseFloat(style.paddingTop));
+  };
+  schedule.addEventListener("change", showCode);
 
   const showTab = (name: string): void => {
     for (const button of root.querySelectorAll<HTMLButtonElement>("[data-tab]")) {
@@ -51,6 +87,7 @@ async function start(root: HTMLElement): Promise<void> {
     for (const panel of root.querySelectorAll<HTMLElement>("[data-panel]")) {
       panel.hidden = panel.dataset.panel !== name;
     }
+    if (name === "code") showCode();
   };
 
   const highlight = (): void => {
@@ -71,9 +108,11 @@ async function start(root: HTMLElement): Promise<void> {
     const attempt = ++renderSerial;
     errorAt = null;
     status.textContent = "Compiling…";
-    const output = await compiler.compile(editor.value, target.value);
+    const compiled = await compiler.compile(editor.value, target.value);
     if (attempt !== renderSerial) return;
-    codePanel.textContent = output.ok ? output.code : "No code was emitted.";
+    output = compiled;
+    scheduleLabel.hidden = !output.ok || !output.schedules;
+    codePanel.replaceChildren();
     lanesPanel.replaceChildren();
     messagesPanel.replaceChildren();
     if (!output.ok) {
@@ -112,9 +151,15 @@ async function start(root: HTMLElement): Promise<void> {
     previous.disabled = lessonIndex === 0;
     next.disabled = lessonIndex === lessons.length - 1;
     const wholeProgram = /(^|\n)(slow|run|record|state|embed|extern|const)\s/m.test(starter);
-    if (wholeProgram) target.value = "wasm-simd128";
+    if (lesson.target) {
+      target.value = lesson.target;
+      if (!target.value) throw new Error(`Unknown tutorial target ${lesson.target}`);
+    } else if (wholeProgram) {
+      target.value = "wasm-simd128";
+    }
+    schedule.value = "balanced";
     required<HTMLElement>(root, "[data-target-note]").textContent = wholeProgram
-      ? "WebAssembly covers stack runs and general runs over views. SSE2, AVX2, AVX-512 and NEON compile stack runs over f32, i32 and u32 columns and byte or 16-bit columns widened explicitly into 32-bit racks, with masked and compacted selections. The native profiles support i32s/u32s bitcasts, signed and unsigned integer/float conversions in both directions, and runtime-uniform bit shifts modulo 32. Conditions accept and, or and not, with reusable Boolean bindings. Runtime inner loops, state carried between chunks, general native runs and cross-lane traversal operations remain work in progress. Results come from Rake's interpreter."
+      ? "WebAssembly supports general runs. On x86 you can also compare instruction order in integer view runs. Results come from Rake’s interpreter."
       : "Inspect vector code for SSE2, AVX2, AVX-512, NEON or WebAssembly. Results come from Rake's interpreter.";
     history.replaceState(null, "", `#lesson-${lessonIndex + 1}`);
     highlight();
@@ -269,6 +314,7 @@ function collectLessons(): Lesson[] {
     const instructions: Node[] = [];
     let firstSource = "";
     let markedSource = "";
+    let target: string | undefined;
     let markedStarter = false;
     let sibling = heading.nextSibling;
     while (sibling) {
@@ -276,6 +322,9 @@ function collectLessons(): Lesson[] {
       if (sibling.nodeType === Node.COMMENT_NODE && sibling.textContent?.trim() === "playground-starter") {
         markedStarter = true;
       } else if (sibling instanceof HTMLElement) {
+        if (sibling.dataset.playgroundTarget) {
+          target = sibling.dataset.playgroundTarget;
+        }
         if (sibling.matches("[data-playground-starter]")) {
           markedStarter = true;
           sibling = sibling.nextSibling;
@@ -293,7 +342,7 @@ function collectLessons(): Lesson[] {
       sibling = sibling.nextSibling;
     }
     const source = markedSource || firstSource;
-    if (source) lessons.push({ heading, source, instructions });
+    if (source) lessons.push({ heading, source, target, instructions });
   }
   return lessons;
 }

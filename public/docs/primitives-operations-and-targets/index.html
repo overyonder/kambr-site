@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Primitives, operations, and targets | Rake","name":"Primitives, operations, and targets | Rake","description":"What each Rake profile compiles: float and integer racks, bit operations, shuffles, floating-point rules, relaxed SIMD, calling conventions and checks.","url":"https://rake-lang.org/docs/primitives-operations-and-targets/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -90,6 +90,9 @@ of <code>f32</code> lanes, and the target profile gives its width.</p>
 </div>
 <p>WIP: work in progress and rejected by the compiler.</p>
 <p><code>--target native</code> is the default and selects the strongest available profile, i.e. AVX-512F, then AVX2 with FMA, then SSE2 on x86 or Advanced SIMD on AArch64. Other targets are rejected, including the proposed <a href="/docs/gpu/">GPU profiles</a>. <code>--width n</code> asserts the <code>f32</code> lane count and any mismatch with the profile is an error (the compiler never splits or narrows a rack).</p>
+<p>The x86 profiles also support <a href="/docs/packs-and-runs/#x86-view-runs">counted integer view runs</a>.
+SSE2 and AVX2 can use 16-bit lanes in these runs. The SSE2 profile
+can opt into <a href="#four-word-operations">four-word operations</a>.</p>
 <h2 id="float-racks">Float racks</h2>
 <p>Rake 0.7.0 compiles these operations on <code>f32s</code> racks:</p>
 <div class="table-scroll"><table><thead><tr><th>Operation</th><th class="align-center"><code>x86-sse2</code></th><th class="align-center"><code>x86-avx2</code></th><th class="align-center"><code>x86-avx512</code></th><th class="align-center"><code>aarch64-neon</code></th><th class="align-center"><code>wasm-simd128</code></th></tr></thead><tbody>
@@ -243,6 +246,33 @@ become quiet NaNs.</p>
   <span class="tok-operator-flow">|</span> <span class="tok-variable">b</span> <span class="tok-operator-flow">&lt;|</span> <span class="tok-function">to_i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-function">to_f32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">high</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">*</span> <span class="tok-variable">high_scale</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-function">max</span><span class="tok-punctuation-bracket">(</span><span class="tok-function">narrow</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">a</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">b</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
+<h2 id="four-word-operations">Four-word operations</h2>
+<p>In an <a href="/docs/packs-and-runs/#x86-view-runs">x86 view run</a> on
+<code>x86-sse2</code>, a <code>u32s</code> rack contains four words. These operations
+act on that group as a whole. Lane 0 holds the word at the lowest
+address. The result is another <code>u32s</code> rack.</p>
+<p>Use <code>--x86-features</code> to enable the required instructions on the
+destination CPU. The option leaves the rack width unchanged.
+For example, <code>--x86-features sha,ssse3,pclmul</code> enables all the
+operations below. The compiler rejects a missing extension during
+instruction selection.</p>
+<div class="table-scroll"><table><thead><tr><th>Operation</th><th>Effect</th><th>Extension</th></tr></thead><tbody>
+<tr><td><code>reverse_bytes(x)</code></td><td>Reverse the bytes within each word</td><td>SSSE3</td></tr>
+<tr><td><code>carryless_mul(a, b, &lt;i&gt;, &lt;j&gt;)</code></td><td>Multiply half <code>i</code> of <code>a</code> by half <code>j</code> of <code>b</code> as binary polynomials and return the full 128-bit product</td><td>PCLMUL</td></tr>
+<tr><td><code>sha1_message1(a, b)</code>, <code>sha1_message2(a, b)</code></td><td>First and second stages of SHA-1 message expansion</td><td>SHA</td></tr>
+<tr><td><code>sha1_next_e(a, w)</code></td><td>Add the next SHA-1 E value from <code>a</code> to the high word of <code>w</code></td><td>SHA</td></tr>
+<tr><td><code>sha1_rounds4(a, w, &lt;phase&gt;)</code></td><td>Four SHA-1 rounds, starting in lane 3 with E included in the first message word</td><td>SHA</td></tr>
+<tr><td><code>sha256_message1(a, b)</code>, <code>sha256_message2(a, b)</code></td><td>First and second stages of SHA-256 message expansion</td><td>SHA</td></tr>
+<tr><td><code>sha256_rounds2(cdgh, abef, wk)</code></td><td>Two SHA-256 rounds using the low two message words plus their constants in <code>wk</code>. Return the updated A, B, E and F</td><td>SHA</td></tr>
+</tbody></table>
+</div>
+<p>The half selectors are constants, 0 for the low 64 bits and 1 for
+the high 64 bits. The SHA-1 phase is a constant from 0 through 3,
+one per group of 20 rounds. SHA-1 packs A through D in lanes 3
+through 0. The two SHA-256 state racks use the same high-to-low
+order within each group.</p>
+<p>The <a href="https://github.com/rakelang/rake/tree/main/demo/hashr">four-checksum example</a>
+uses these operations and a scalar MD5 calculation in one loop.</p>
 <h2 id="bitwise-operations-and-bit-shifts">Bitwise operations and bit shifts</h2>
 <p>Bitwise operations <code>bit_and(a, b)</code>, <code>bit_or(a, b)</code> and <code>bit_xor(a, b)</code> perform bitwise operations on two integer racks of the same bit width. <code>bit_andnot(a, b)</code> performs <code>a &amp; ~b</code>. a or b may be marked uniforms of the same type, and the result is a rack even if both a and b are.</p>
 <p><code>shift_bits_left(x, n)</code> shifts all bits of a lane towards the high end, with zero fill. <code>shift_bits_right(x, n)</code> shifts all bits of a lane towards the low end, with zero fill. <code>shift_bits_right_signed(x, n)</code> shifts all bits of a lane towards the low end, with sign bit fill. n is an integer literal less than the bit width of the lane, or a uniform <code>u32</code> reduced modulo the bit width of the lane.</p>
@@ -366,7 +396,7 @@ code agree bit for bit.</p>
   <span class="tok-function">relaxed_madd</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">a</span> <span class="tok-operator">-</span> <span class="tok-variable">b</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">weight</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">b</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <h2 id="calling-conventions">Calling conventions</h2>
-<p>A scratch or rake is a function that C can call. Its parameters arrive in
+<p>C can call a scratch or a rake. Its parameters arrive in
 registers and its result returns in one. No profile passes an argument on
 the stack, so a function that would need to is rejected.</p>
 <p>On x86, the function is a hidden global symbol following the System V
@@ -446,7 +476,8 @@ permits neither scalar arithmetic nor an intermediate scalar lane transfer.</p>
 one, such as a splatted zero for a constant, or compute arithmetic on splats
 of uniforms as scalars and splat the result. The verifier accepts both,
 because both stay in registers.</p>
-<p>Native stack runs have explicit loop and memory instructions. Their verifier
+<p>Native stack runs and x86 view runs include loop and memory
+instructions. Their verifier
 compares each complete function with the separately assembled selection,
 including its literal bytes, and rejects unresolved relocations.
 <a href="/docs/packs-and-runs/#the-c-boundary">The C boundary</a> defines the callers'
@@ -459,6 +490,7 @@ obligations.</p>
 <li><a href="#profiles">Profiles</a></li>
 <li><a href="#float-racks">Float racks</a></li>
 <li><a href="#integer-racks">Integer racks</a></li>
+<li><a href="#four-word-operations">Four-word operations</a></li>
 <li><a href="#bitwise-operations-and-bit-shifts">Bitwise operations and bit shifts</a></li>
 <li><a href="#lane-extraction">Lane extraction</a></li>
 <li><a href="#lane-insertion">Lane insertion</a></li>

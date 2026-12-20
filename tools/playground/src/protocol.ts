@@ -7,8 +7,16 @@ export type LaneTrace = {
   active: number | null;
 };
 
+export type Schedules = { balanced: string; source: string };
+
 export type CompileResult =
-  | { ok: true; result: string | null; code: string; traces: LaneTrace[] }
+  | {
+      ok: true;
+      result: string | null;
+      code: string;
+      schedules: Schedules | null;
+      traces: LaneTrace[];
+    }
   | { ok: false; message: string };
 
 export type WorkerRequest =

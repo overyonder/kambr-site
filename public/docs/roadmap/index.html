@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Compiler roadmap | Rake","name":"Compiler roadmap | Rake","description":"Rake's roadmap for native and WebAssembly coverage, language syntax, editor tooling, package releases and the release checks for each feature.","url":"https://rake-lang.org/docs/roadmap/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -78,7 +78,9 @@
 <p>This is the roadmap of what we are planning to work on next. <a href="/docs/changelog/">The changelog</a> is where the work is recorded once it has landed and <a href="/docs/goals/">the goals</a> are where the requirements for each change are.</p>
 <h2 id="capabilities-and-coverage">Capabilities and coverage</h2>
 <h3 id="native-runs">Native runs</h3>
-<p>General native runs, runtime counted inner loops, and the remaining scalar kernel boundaries, together with the run model itself. General view runs continue to rely on explicit counted loops over record prefixes and over neighbours, both of which will be converted to stack runs, as column scans and shifted column reads. The pairwise interaction between two stacks, formerly expressed with the now-deleted nested traversal, will re-emerge as an explicit outer form. On native profiles, stack runs will introduce replacements for byte/16-bit fields, views, gathers and 64-bit domains, and on WebAssembly, they will introduce compaction for 8-bit domains. Loop-invariant work (such as broadcasting a uniform) will be lifted out of each iteration.</p>
+<p>Counted x86 loops now cover integer views and straight-line scalar
+blocks. Work remains on floating-point views, nested loops, NEON view
+runs and scalar kernel boundaries. General view runs continue to rely on explicit counted loops over record prefixes and over neighbours, both of which will be converted to stack runs, as column scans and shifted column reads. The pairwise interaction between two stacks, formerly expressed with the now-deleted nested traversal, will re-emerge as an explicit outer form. On native profiles, stack runs will introduce replacements for byte/16-bit fields, views, gathers and 64-bit domains, and on WebAssembly, they will introduce compaction for 8-bit domains. Loop-invariant work (such as broadcasting a uniform) will be lifted out of each iteration.</p>
 <h3 id="c-interoperation">C interoperation</h3>
 <p>Rake-owned union layout and interpreted union storage is ongoing work. We'll check layout, alignment, field offsets and calls in both directions against independently-compiled C headers on x86-64 and AArch64, and we'll expand the checks to new foreign types and platforms as they come. Scalar work inside slow may be lowered by the platform C compiler, but rack work outside the block will not be.</p>
 <h3 id="webassembly">WebAssembly</h3>

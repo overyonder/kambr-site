@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Testing the compiler | Rake","name":"Testing the compiler | Rake","description":"How the Rake compiler is tested: the fixture manifest, the interpreter and WebAssembly differential, the C boundary tests and the checked documentation.","url":"https://rake-lang.org/docs/testing/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -123,6 +123,7 @@ parser differential and the website.</p>
 <p>The other native suites use the same approach, with compiled code compared against independent C on the four physical profiles:</p>
 <div class="table-scroll"><table><thead><tr><th>Script</th><th>Checks</th></tr></thead><tbody>
 <tr><td><code>native_program_test.sh</code></td><td>slow code against the interpreter, including recursive frames, pointers, traps and recursive large locals on 128 KiB thread stacks, and the C ABI through imported and exported functions, padded structs and callbacks</td></tr>
+<tr><td><code>native_view_test.sh</code></td><td>both x86 schedules against a scalar C model with overlapping views, checked traps and loop-carried values, <a href="https://github.com/rakelang/rake/blob/main/demo/levenshtein/README.md">AVX2 edit distance</a> against the interpreter and <a href="https://github.com/rakelang/rake/blob/main/demo/hashr/README.md">four checksums</a> against the interpreter and Odin standard library</td></tr>
 <tr><td><code>native_stream_test.sh</code></td><td>stack runs, with every column ending at a guard page for counts from zero to 65, compact columns, masked updates and compaction</td></tr>
 <tr><td><code>native_conversion_test.sh</code></td><td>integer and float conversions against an integer-only binary32 oracle, covering ties, saturation, infinities and NaNs</td></tr>
 <tr><td><code>native_lane_transfer_test.sh</code></td><td>extraction, insertion and shuffles for every lane, with exact float and integer bits</td></tr>

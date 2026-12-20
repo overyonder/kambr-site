@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Rake","url":"https://rake-lang.org/","description":"Rake is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.","codeRepository":"https://github.com/rakelang/rake","programmingLanguage":"Rake","version":"0.7.0","license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -42,7 +42,7 @@
 <div>
 <h1>Rake</h1>
 <p>Rust handles safety with <code>unsafe {}</code>, and Rake handles speed with <code>slow {}</code>.</p>
-<p>In Rust the type system and the borrow checker ensure memory safety in safe code, and within an <code>unsafe</code> block it's your responsibility. In Rake the compiler enforces that vector calculations become vector instructions (checking the generated assembly for you, and failing to compile if it can't keep your calculations vectorised). A <code>slow { ... }</code> block is a clear place to do scalar work, and you continue using vectors after the closing brace.</p>
+<p>In Rust the type system and the borrow checker ensure memory safety in safe code, and within an <code>unsafe</code> block it's your responsibility. In Rake the compiler enforces that vector calculations become vector instructions (checking the generated assembly for you, and failing to compile if it can't keep your calculations vectorised). A <code>slow { ... }</code> block tells Rake exactly which work can use scalar instructions.</p>
 <p>Rake is a SIMD (vector) programming language for calculations where you do the same thing to lots of numbers at once. Currently there are profiles for CPUs and WebAssembly, and in the future there will be profiles for GPUs that keep parallel work across warp lanes, put matrix products on the tensor cores in their declared formats, and compile each fused region to a single kernel (or fail to compile).</p>
 <ul class="link-row">
 <li><a class="link-button" href="/docs/">Documentation</a></li>
@@ -51,6 +51,16 @@
 </ul>
 </div>
 </div>
+<h2 id="scalar-and-vector-instructions-in-one-loop">Scalar and vector instructions in one loop</h2>
+<p>Hashr calculates four checksums for each file. While MD5 waits for the
+result of one addition, the CPU can work on SHA-1 or SHA-256. Rake's x86
+scheduler interleaves the scalar instructions in a <code>slow</code> block with
+independent vector instructions.</p>
+<p>On a Ryzen 7 5800X3D, changing just the instruction order cut the CPU
+time for 64 MiB from <strong>97.1 ms to 76.0 ms</strong>. The hand-scheduled assembly
+took 78.9 ms and Hashr in Odin took 90.5 ms.</p>
+<p><a href="/docs/playground/#lesson-13">Compare the two instruction orders in lesson 13</a>
+or <a href="/docs/comparisons/#four-checksums-in-one-pass">see the benchmarks</a>.</p>
 <h2 id="checked-vectorisation">Checked vectorisation</h2>
 <p>Suppose we need square roots of a column of numbers, with zero for the negative cases. Using the normal C looping constructs, this is very readable:</p>
 <pre class="code code-c"><code><span class="tok-keyword">#include</span> <span class="tok-string">&lt;math.h&gt;</span>
@@ -141,7 +151,9 @@ native lowering: call to 'sin' is not supported by native scratch lowering
   <span class="tok-variable">output</span> <span class="tok-keyword">with</span> <span class="tok-punctuation-bracket">{</span> <span class="tok-property">value</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">input</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">value</span><span class="tok-punctuation-bracket">)</span> <span class="tok-punctuation-bracket">}</span>
 </code></pre>
 <h3 id="a-polynomial-sine">A polynomial sine</h3>
-<p>Suppose we can restrict our algorithm to the sine of angles in the range −0.5 to 0.5 radians. We can use a ninth-degree polynomial on that interval, in place of the general library call, and this has the advantage that it consists of only multiplies and adds, so it satisfies the Rake vector checks:</p>
+<p>If our angles stay between −0.5 and 0.5 radians, we can approximate sine
+with a ninth-degree polynomial. It uses only multiplies and adds, so
+Rake can check every vector operation.</p>
 <pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">bounded_sine</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">square</span> <span class="tok-operator">=</span> <span class="tok-variable">values</span> <span class="tok-operator">*</span> <span class="tok-variable">values</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">fifth</span> <span class="tok-operator">=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0000027557319223985893</span><span class="tok-operator">&gt;</span></span> <span class="tok-operator">*</span> <span class="tok-variable">square</span> <span class="tok-operator">-</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0001984126984126984</span><span class="tok-operator">&gt;</span></span>
@@ -320,7 +332,9 @@ to <code>positive_roots</code>”:</p>
 positive_roots: [ 4,  ·, 3,  ·]
 negative_roots: [ ·, -2, ·, -1]
 </code></pre>
-<p>The dots mean "undefined lane" and the compiler verifies all subsequent uses of <code>positive_roots</code> with the mask in which it is defined. The binding does not require a temporary array; the value can live in a vector register.</p>
+<p>The dots mark undefined lanes. At each use of <code>positive_roots</code>, Rake
+checks that the mask selects only defined lanes. The roots can stay
+in a vector register.</p>
 <h3 id="sweeps">Sweeps</h3>
 <p>A sweep operation selects the values which escape the function, in order, trying all its arms. The first two arms get the root for each lane from the through block where it was computed. The last arm assigns zero to lanes which were in neither mask, determined by gaps; this is a perfect complement of the two masks, so that a NaN which failed both comparisons can still get a value. The result is <code>[4, -2, 3, -1]</code> with the same values in the same lanes. Since <code>sweep:</code> is the result form of the rake, it doesn't require the return keyword.</p>
 <p>Trying to read <code>positive_roots</code> in a negative lane would be an error at compile time. If you want a full intermediate rack for some subsequent computation, a through fallback like <code>else &lt;0.0&gt;</code> will define all the lanes. An optional _ final arm collects the unmatched lanes, which is omitted when the masks are guaranteed to cover all the lanes (as is the case here for tines and their gaps). Undefined lanes cannot trap or raise an FPE; in hardware CPU profiles they get benign operands, and WebAssembly SIMD has no FPE flags.</p>
@@ -411,7 +425,9 @@ front of each column, and shrinks the count to match:</p>
 </code></pre>
 <p>Which is faster depends on how many particles survive, so the source chooses.</p>
 <h3 id="slow-code">Slow code</h3>
-<p>Programs have setup, bookkeeping, state and C/kernel calls. These things are tagged slow and they don't rack. In the course of a run <code>slow { ... }</code> is a lexical escape to do scalar stuff. The resulting scalar is promoted to a rack explicitly with broadcast:</p>
+<p>Use <code>slow</code> for setup, bookkeeping, state and calls to C. A <a href="/docs/slow-tier/#slow-blocks">slow block</a>
+inside a run can return a scalar. In this WebAssembly example the block
+sums the integers from zero up to <code>steps</code>, excluding <code>steps</code> itself.</p>
 <pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">shift</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">steps</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">rack</span> <span class="tok-operator">=</span> <span class="tok-variable">values</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span>
   <span class="tok-keyword">let</span> <span class="tok-operator">&lt;</span><span class="tok-variable">offset</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span> <span class="tok-operator">=</span> <span class="tok-keyword">slow</span> <span class="tok-punctuation-bracket">{</span>
@@ -422,9 +438,15 @@ front of each column, and shrinks the count to match:</p>
   <span class="tok-punctuation-bracket">}</span>
   <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">rack</span> <span class="tok-operator">+</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">offset</span><span class="tok-operator">&gt;</span></span>
 </code></pre>
-<p>The loop calculates a scalar offset and the first vector add operation after } applies it to all lanes. <a href="/docs/slow-tier/#slow-blocks">The slow tier</a> is the cutoff.</p>
+<p>The angle brackets in <code>rack + &lt;offset&gt;</code> broadcast the sum to every lane.
+That addition needs the result of the scalar loop. When two calculations
+are independent, Rake can <a href="/docs/playground/#lesson-13">interleave their instructions on x86</a>.</p>
 <h3 id="verified-output">Verified output</h3>
-<p><code>rakec --verify-native</code> disassembles what it generated and checks it against the profile. No hidden calls, no stack operations, on physical targets a rack is one physical register, on <code>wasm-simd128</code> only the allowed WebAssembly virtual instructions.</p>
+<p><code>rakec --verify-native</code> disassembles the object and checks the vector
+code against the selected profile. In a native register kernel, each
+rack fits in one physical register. Calls and spills fail verification.
+For a native run, Rake also checks the loop, memory accesses and
+register saves. WebAssembly has its own <a href="/docs/slow-tier/#verification">instruction checks</a>.</p>
 <h2 id="notation">Notation</h2>
 <p>Most of Rake reads like any expression language. These marks are its own:</p>
 <div class="table-scroll"><table><thead><tr><th>Mark</th><th>Example</th><th>Meaning</th></tr></thead><tbody>
@@ -450,9 +472,13 @@ who come from C or Python.</p>
 <tr><td><code>wasm-simd128</code></td><td>one <code>v128</code>, 4 <code>f32</code> lanes</td><td>float and integer racks, runs and whole programs, as C</td></tr>
 </tbody></table>
 </div>
-<p>The native profiles also compile stack runs over <code>f32</code>, <code>i32</code> and <code>u32</code>
-columns, while general native runs are still work in progress.
-<a href="/docs/primitives-operations-and-targets/">Primitives, operations, and targets</a> lists what each profile
+<p>Native profiles also compile stack runs over <code>f32</code>, <code>i32</code> and <code>u32</code>
+columns. All three x86 profiles support <a href="/docs/packs-and-runs/#x86-view-runs">counted loops over 32-bit
+integer views</a>. SSE2 and AVX2 also
+support 16-bit integer views. On SSE2 you can enable <a href="/docs/primitives-operations-and-targets/#four-word-operations">four-word
+operations</a>
+for CPUs with the corresponding extensions.</p>
+<p><a href="/docs/primitives-operations-and-targets/">Primitives, operations, and targets</a> lists what each profile
 compiles, <a href="/docs/backend/#whole-programs">the backend</a> explains which parts
 of a program come from Rake and which use a platform C compiler, and
 <a href="/docs/roadmap/">the roadmap</a> covers what comes next.</p>

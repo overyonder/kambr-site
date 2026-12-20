@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Packs, stacks and runs | Rake","name":"Packs, stacks and runs | Rake","description":"Define one record as a pack, collect its fields into a stack of columns, then traverse target-sized racks with a run. Includes tails and the C ABI.","url":"https://rake-lang.org/docs/packs-and-runs/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -78,9 +78,9 @@
 <p>A run applies rakes and scratches to whole stacks. The source chooses the
 columns and the calculations, and the compiler splits the columns into racks,
 handles the final partial rack, fuses the calculations and stores the results.
-Stack runs compile for SSE2, AVX2, AVX-512, NEON and <code>wasm-simd128</code>, while
-<a href="#general-runs">general runs</a>, which index views with counted loops, compile
-for <code>wasm-simd128</code>.</p>
+Stack runs compile for SSE2, AVX2, AVX-512, NEON and WebAssembly.
+WebAssembly also compiles <a href="#general-runs">general runs</a> over views.
+The <a href="#x86-view-runs">x86 profiles</a> compile a subset of integer view runs.</p>
 <h2 id="packs-and-stacks">Packs and stacks</h2>
 <p>A <code>pack</code> defines one record. A <code>stack</code> holds many of those records in
 structure-of-arrays storage: one contiguous column for each field, and a
@@ -234,7 +234,10 @@ to its endpoints, and for <code>to_u32</code> negative values become zero.</p>
 <p>A stack of zero records does nothing. A count not a multiple of the lane count ends in a tail rack masked with <code>lane &lt; count mod lanes</code>, which does guarded/masked load/store operations on the native targets, lane-sized on WebAssembly, accessing only existing records. The tail sets all inactive lanes of a column to zero. Expressions are evaluated with the tail mask, with inactive operands being made benign prior to exception-raising arithmetic.</p>
 <p>Racks load all of their input columns before storing their output, so a replacement sees the values in the record as they were.</p>
 <h2 id="kernel-report">Kernel report</h2>
-<p>If the build succeeds and produces code, the final message will be written to standard error. It will show the summary of the runs and the compiler decisions for each one: domain, lanes, read and written columns, update in place, selection (all records, masked, compacted) and selection method, memory transfers in the tail. For example, for the first example with AVX2 build we have:</p>
+<p>After a successful build the compiler reports each stack run on
+standard error. The report lists the domain, lane count, column reads
+and writes, in-place updates, selection method and memory transfers
+in the tail. Here is the AVX2 report for the first example.</p>
 <pre class="code code-text"><code>rakec: kernel report for x86-avx2
   run advance: 32-bit domain, 8 lanes
     reads kill, posx, velx, posy, vely; replaces posx, posy in place
@@ -286,8 +289,34 @@ in registers across a loop.</p>
 which can't capture racks or scalarise the rack work around it. Outside slow
 blocks, a run can't loop with <code>while</code>, <code>break</code> or <code>continue</code>, call slow code,
 call C, or read module state.</p>
+<h2 id="x86-view-runs">X86 view runs</h2>
+<p>A counted loop over integer views can keep scalar and rack work in the
+same function. Each view takes two System V AMD64 argument registers,
+one for its address and one for the element count. Each <code>i32</code> or <code>u32</code>
+uniform takes one. A run can use up to six argument registers.</p>
+<p>Choose one element width for the whole run. All three x86 profiles
+support 32-bit integer views. SSE2 and AVX2 also support 16-bit integer
+views. Operations include wrapping rack addition and subtraction,
+bitwise logic, constant shifts and contiguous loads and stores.
+The exact instruction set depends on the profile. For example, AVX2
+can take the signed maximum of two 16-bit racks. AVX-512F alone
+has no 16-bit integer arithmetic.</p>
+<p>A loop counts up from a nonnegative <code>i32</code> constant with a positive
+constant stride. Use a constant index, the loop index or the loop
+index plus a nonnegative constant. The compiler checks that the
+addition fits even on the last iteration. An ordinary view access
+then checks the full width at the access. With <code>unchecked</code> the caller
+is responsible for every lane, including the final rack.</p>
+<p>A <a href="/docs/slow-tier/#slow-blocks">slow block</a> can compute with
+<code>i32</code> and <code>u32</code> values and update 32-bit views. Keep the block
+straight-line. The compiler rejects unsupported operations,
+nested runtime loops and programs that need spills. A rack can
+carry a value from one iteration to the next. If two locations
+swap values, both reads see their old values before the swap.</p>
+<p><a href="/docs/playground/#lesson-13">Lesson 13</a>
+shows both instruction orders for one loop.</p>
 <h2 id="addressing">Addressing</h2>
-<p>All accesses with an affine index in any of the counted iterations share the same reduced strength pointers, one for each view, stride and invariant base, and the constant term of the index becomes an offset in the instruction. If a uniform is used only for such accesses, it is not recomputed on each iteration. A single check is made before the loop to cover all iterations of affine indices in the first and last iterations of the loop.</p>
+<p>On WebAssembly, all accesses with an affine index in any of the counted iterations share the same reduced strength pointers, one for each view, stride and invariant base, and the constant term of the index becomes an offset in the instruction. If a uniform is used only for such accesses, it is not recomputed on each iteration. A single check is made before the loop to cover all iterations of affine indices in the first and last iterations of the loop.</p>
 <p>In clang, constant offsets are only folded into webassembly loads if the address is known not to wrap, which is not the case when the loop has had strength reduction applied. The default <code>--wasm-addressing barrier</code> inserts an empty asm statement at the start of each iteration to keep all pointers opaque, allowing the offsets to fold. The <code>--wasm-addressing plain</code> option removes these barriers.</p>
 <h2 id="the-c-boundary">The C boundary</h2>
 <p>A run is an external C function named as in the source and returning <code>void</code>.
@@ -298,7 +327,7 @@ Its C parameters follow the source order:</p>
 <tr><td><code>x: []T</code></td><td><code>const T *p_x, int32_t p_x_count</code></td></tr>
 <tr><td><code>x: mut []T</code></td><td><code>T *p_x, int32_t p_x_count</code></td></tr>
 <tr><td><code>&lt;n: T&gt;</code></td><td>the C type of <code>T</code></td></tr>
-<tr><td><code>x: f32s</code>, or another rack</td><td><code>v128_t x</code></td></tr>
+<tr><td><code>x: f32s</code>, or another rack, on WebAssembly</td><td><code>v128_t x</code></td></tr>
 </tbody></table>
 </div>
 <p>A stack descriptor holds the count, then one pointer for each column in
@@ -328,8 +357,8 @@ element of one starts at exactly the same address as the corresponding element
 of the other, for an in-place update. Otherwise their storage needs to be
 disjoint. The C declaration has no <code>restrict</code>, because that exact aliasing is
 allowed.</p>
-<p>On x86-64 Linux a stack run follows System V, and on AArch64 Linux it follows
-AAPCS64. Stack descriptors take integer argument registers in source order, and
+<p>A stack run uses the System V ABI on x86-64 Linux and AAPCS64 on
+AArch64 Linux. Stack descriptors take integer argument registers in source order, and
 <code>f32</code> uniforms take the vector argument registers, <code>xmm0</code> to <code>xmm7</code> or <code>s0</code> to
 <code>s7</code>. <code>i32</code>, <code>u32</code> and <code>bool</code> uniforms advance the integer register counter.
 The run never spills an argument or accepts stack arguments, so a run with more
@@ -357,6 +386,7 @@ and fail compilation.</p>
 <li><a href="#count-and-tail">Count and tail</a></li>
 <li><a href="#kernel-report">Kernel report</a></li>
 <li><a href="#general-runs">General runs</a></li>
+<li><a href="#x86-view-runs">X86 view runs</a></li>
 <li><a href="#addressing">Addressing</a></li>
 <li><a href="#the-c-boundary">The C boundary</a></li>
 <li><a href="#verification">Verification</a></li>

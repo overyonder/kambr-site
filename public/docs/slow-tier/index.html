@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The slow tier | Rake","name":"The slow tier | Rake","description":"Rake's slow tier: scalar programs, records, state, embedded data and calls to C, with explicit boundaries between scalar work and vector kernels.","url":"https://rake-lang.org/docs/slow-tier/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -86,7 +86,7 @@ compiles to one C translation unit with a C entry point, the form required
 by a C-only judge. On x86-64 and AArch64, Rake emits native C and objects
 that combine slow orchestration with register kernels, and SSE2, AVX2,
 AVX-512 and NEON also compile <a href="/docs/packs-and-runs/#stack-runs">stack runs</a>.
-General runs over views remain work in progress on those profiles.</p>
+The x86 profiles also compile <a href="/docs/packs-and-runs/#x86-view-runs">integer view runs</a>.</p>
 <h2 id="native-kernel-calls">Native kernel calls</h2>
 <p>A native register kernel called from slow code takes uniform <code>f32</code>, <code>bool</code>,
 <code>i32</code> or <code>u32</code> parameters and returns one of those types. Rake selects the
@@ -167,7 +167,11 @@ C <code>bool</code>:</p>
 <p>Inside the block, steps is simply a scalar name. Outside the block, <code>&lt;offset&gt;</code> explicitly broadcasts the result.</p>
 <p>A block has lexical scope and can be nested. Its locals are terminated by } and cannot shadow any binding from a surrounding block; sibling blocks can re-use a name. A block within a slow function can use the same mutable locations. A block within a run can use the run's uniforms and scalar-element views, and can write to a mutable view. It cannot access a rack, mask, rack array or stack column. Because a block's result is always scalar or void, it cannot escape any local array, record or borrowed view.</p>
 <p>Statements within the same line are separated by semicolons, as in <code>slow { let x = 2; x + 1 }</code> which gives 3. For multiline bodies, indentation is the same as other Rake bodies. <code>slow {}</code> is an empty block. Inside a slow function's block, a return statement returns from the slow function. There is no early return from a run. Inside a run, break and continue statements within a block only apply to scalar loops within that block.</p>
-<p>Slow blocks are not allowed within scratches, rakes, or fused regions. Blocks and entire programs containing memory runs will only compile to WebAssembly.</p>
+<p>A slow block can't appear in a scratch, rake or fused region.
+In an x86 view run the compiler can place independent rack instructions
+between the instructions of a straight-line scalar block. Stores and
+checks that can trap still happen in order. Try both schedules in
+<a href="/docs/playground/#lesson-13">lesson 13</a>.</p>
 <h2 id="definitions">Definitions</h2>
 <div class="table-scroll"><table><thead><tr><th>Definition</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>slow name(parameters) -&gt; T:</code></td><td>a scalar function, with or without <code>-&gt; T</code></td></tr>
@@ -414,13 +418,16 @@ stack's limit is missing. The interpreter evaluates a run's rack
 expressions in the same reference semantics as scratches. An extern has no
 implementation there, so programs that call C are tested through C.</p>
 <h2 id="the-c-unit">The C unit</h2>
-<p>Slow functions are C functions (with C linkage, even on WebAssembly) and thus callable from any other C code you might have compiled. The entry point with no arguments is <code>int main(void)</code>. Arrays, views and records are structs. Static data holds state and embedded data. Each run is an external, never-inlined <code>void</code> function. Checked operations invoke <code>__builtin_trap</code>.</p>
+<p>C can call a slow function directly. Slow functions have C linkage even on WebAssembly. The entry point with no arguments is <code>int main(void)</code>. Arrays, views and records are structs. Static data holds state and embedded data. Each run is an external, never-inlined <code>void</code> function. Checked operations invoke <code>__builtin_trap</code>.</p>
 <p>On native targets, slow functions follow the C ABI for the target platform: Arguments of scalar type or pointer type are passed by value. Array arguments and record arguments are borrowed pointers. Record return values are returned by value. Records and unions with a backing header preserve their C representation, including native size of pointers and padding. Module state is process-wide and must be synchronized by the caller in the usual way if accessed by multiple threads.</p>
-<p>A slow block in a run becomes a never-inlined scalar helper function which takes scalar arguments for captured uniform values and pointer/count arguments for captured view values; thus the run does not require a C stack frame.</p>
+<p>On WebAssembly, a run calls a separate scalar helper for each slow
+block. The helper receives uniforms by value and views as pointer and
+count pairs. In an x86 view run the compiler selects the instructions
+for the block directly. Ordinary slow functions still use the C ABI.</p>
 <p>All aggregate local variables of a slow function together constitute a single stack frame. Frames of up to 256 bytes are allocated on the host stack; larger ones are allocated in Rake's bounded arena, which on WebAssembly is linear memory; on native targets the arena is thread-local. On WebAssembly this avoids large locals on the C stack; wasm-ld places the stack (default size 64 KiB) after static data, so an overflow would write over that static data, without trapping. <code>RAKE_FRAME_BYTES</code> sets the size of the arena (4 MiB by default if not overridden when compiling the C), including alignment padding. Each frame is released on normal return from the call, copying back any returned value. Exceeding the capacity of the arena or not being able to allocate one for the current thread causes a trap. Non-local exits like C longjmp do not clean up frames; such exits are not supported between active Rake frames.</p>
 <h2 id="verification">Verification</h2>
 <p>For a native mixed program, <code>--emit-obj</code> and <code>--verify-native</code> both check each
-embedded register kernel and native stack run in the final object. The
+embedded register kernel, stack run and x86 view run in the final object. The
 ordinary slow functions keep the platform compiler's C semantics and aren't
 held to these instruction checks. A slow-only unit uses <code>--emit-obj</code>.</p>
 <p>On WebAssembly, <code>rakec --verify-native</code> compiles and disassembles the unit.

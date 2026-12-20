@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=19558db8">
+  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The compiler backend | Rake","name":"The compiler backend | Rake","description":"How rakec lowers native CPU and WebAssembly code, checks objects and separates its planned GPU lane mapping from NVIDIA's physical allocation.","url":"https://rake-lang.org/docs/backend/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -91,7 +91,11 @@
        wasm-simd128  WebAssembly instructions -&gt; C with one intrinsic each -&gt; clang
   -&gt; object verifier                                     the disassembled object
 </code></pre>
-<p>The type checker only allows programs with all of its constructs that have a type rule and are present on the selected profile. If a profile does not compile a feature, such as <code>fma</code> on SSE2, then it will be rejected by the type checker when the source uses it, with the reason of the profile. The command <code>rakec --print-capabilities</code> tells which feature is present (or partially present; <code>i32</code> and <code>u32</code> racks but not 8, 16 or 64 bit ones, and stack but not general runs over views are partially supported on physical profiles). The script <code>test/capability_profile_test.sh</code> ensures that the printed capabilities correspond to the fixtures that compile on each profile.</p>
+<p>The checker requires a type rule and support on the selected profile.
+For example, it rejects <code>fma</code> on SSE2. <code>rakec --print-capabilities</code>
+lists partial support too, including which profiles compile integer
+view runs. <code>test/capability_profile_test.sh</code> compares that report
+with the fixtures compiled for each profile.</p>
 <p>The type checker instantiates global tines with typed arguments. It uses a Boolean decision diagram to prove that partial through result values are always used within their mask, and that the sweep covers all lanes. Comparison is considered as independent Boolean atoms, so there is no need to assume numeric identities (which would not hold for NaNs) to complement a mask with gaps. Cross-lane operations require fully defined operands.</p>
 <p>Native lowering compiles a scratch or rake to typed SSA, inlining its calls to other scratches and rakes. The IR verifier ensures that all values are defined once before use, that types of operands match, that all fused regions are contiguous and pure, and that there is always exactly one terminator per basic block. When floating-point exceptions are present on the profile, it verifies that all exceptionable operations under a mask have substituted inactive operands. The command <code>--emit-native-ir</code> outputs the IR after optimisation. For the advance scratch of <a href="/docs/fused-bindings/">fused bindings</a>, on <code>x86-avx2</code>:</p>
 <pre class="code code-text"><code>func @advance(%0 : rack&lt;f32&gt; positions, %1 : rack&lt;f32&gt; velocities) -&gt; rack&lt;f32&gt; {
@@ -100,7 +104,7 @@
   return %4
 }
 </code></pre>
-<p>Constants are represented by their bits. <code>{fused=0}</code> or <code>{through=%3}</code> indicates the fused region or mask under which an instruction is applied. On <code>wasm-simd128</code> the same function keeps its mul and add, as this profile does not support fused multiply-adds.</p>
+<p>Constants are represented by their bits. <code>{fused=0}</code> identifies the instruction's fused region. <code>{through=%3}</code> identifies its mask. On <code>wasm-simd128</code> the same function keeps its mul and add, as this profile does not support fused multiply-adds.</p>
 <p>Instruction selection either succeeds in finding a native code for every operation or else fails for the function (and then it reports that to the operation). There is no such thing as falling back to scalar code or to a helper function. On x86 and AArch64 the allocators manage to put all live racks and all temporaries of a sequence into their own registers, and will fail to allocate if they require more registers than the profile has or else if they need stack arguments.</p>
 <h2 id="instruction-selection">Instruction selection</h2>
 <p>Every operation works on full-width registers of 32-bit lanes, and integer
@@ -180,7 +184,11 @@ enters a register kernel.</p>
   -&gt; clang for wasm32 with SIMD128
   -&gt; object verifier               scratches, rakes and runs in the object
 </code></pre>
-<p>The tier checker enforces the rules for <a href="/docs/slow-tier/">the slow tier</a>: slow code doesn't hold racks, scalars are racked only by marked argument, and calling scalar code or reading module state from a run is possible only by an explicit slow block in the run. C emitter promotes each such block to never-inlined scalar helper that holds scalar values and pointer/count pairs but not racks, generates run's addresses, writes run's loops, tails and checks, and inlines run's rack expressions that are compiled like in a scratch. <code>rakec --interpret</code> runs main in executable semantics of Rake, and <code>test/program_test.sh</code> compares it against the compiled program.</p>
+<p>The tier checker enforces the <a href="/docs/slow-tier/">slow tier</a>
+rules. A slow block can use the run's uniforms and views but can't
+hold a rack. WebAssembly extracts each block into a scalar helper.
+The <a href="#scheduling-x86-view-runs">x86 scheduler</a> keeps the block in
+the run. Both forms use the same interpreter semantics.</p>
 <p>The same tier IR is compiled into one C unit on native targets:</p>
 <pre class="code code-text"><code>register kernels -&gt; Rake selection and allocation -&gt; opaque GNU assembly ─┐
 explicit slow code -&gt; scalar C and C ABI declarations ────────────────────┤
@@ -193,7 +201,14 @@ explicit slow code -&gt; scalar C and C ABI declarations ───────�
                                                                         |
                                                               register-kernel verifier
 </code></pre>
-<p>Platform compiler lowers the explicit slow code and provides System V AMD64 or AAPCS64 C ABI. It doesn't know how to rewrite the opaque kernel assembly, and the final-object verifier checks it against the selection made by Rake. This way compiles stack runs on SSE2, AVX2, AVX-512 and NEON, but there the general runs over views are still work in progress. Slow callers may pass uniform <code>f32</code>, <code>i32</code>, <code>u32</code> and bool arguments to register kernels and receive results of the same types. A process entry with parameters gets a compiler-owned adapter to <code>int main(int argc, char **argv)</code>.</p>
+<p>The platform compiler lowers ordinary slow functions and provides the
+System V AMD64 or AAPCS64 C ABI. Rake selects the instructions for
+register kernels, stack runs and x86 integer view runs. The platform
+compiler treats the assembly as opaque. Rake checks it in the final
+object. Slow callers can pass uniform <code>f32</code>, <code>i32</code>, <code>u32</code> and bool
+arguments to register kernels and receive results of the same types.
+For a process entry with parameters, Rake generates an adapter to
+<code>int main(int argc, char **argv)</code>.</p>
 <h2 id="profiles">Profiles</h2>
 <p>On x86, an <code>f32s</code> rack and its mask each occupy one XMM register on SSE2, one
 YMM register on AVX2 or one ZMM register on AVX-512F. The three profiles
@@ -242,10 +257,35 @@ work with scalar lane loops.</p>
 </div>
 <p>A run maintains up to twenty columns in vector registers (six for SSE2, seven for AVX2 and NEON); up to eight uniform arguments are copied into vector registers that are allocated across iterations. Compilation fails if there are not enough argument registers, vector registers, or space in the allocator.</p>
 <p>The verifier checks that the assembled final run's entire bytes, including its branches, address operands, and literal inclusions, match a separately assembled choice. Unresolved relocations cause verification failure; unverified helpers or external constants cannot alter the run. <a href="/docs/packs-and-runs/#the-c-boundary">The C boundary</a> specifies the callers' responsibilities.</p>
+<h2 id="scheduling-x86-view-runs">Scheduling x86 view runs</h2>
+<p>For an integer <a href="/docs/packs-and-runs/#x86-view-runs">view run</a>,
+<code>X86_view</code> gives each assignment a fresh value and records which
+values feed the next iteration. A loop carries rack state in vector
+registers. The allocator resolves a cycle of assignments with a
+scratch register so that one transfer can't overwrite another input.</p>
+<p>The compiler can carry a scalar value in a register too. Suppose each
+iteration reads a word and writes its replacement to the same address.
+The first read can move just past the loop's entry check if no earlier
+operation could trap or write memory. A later store through a different
+view can alias the word and prevent forwarding. The original store
+stays in the loop so other reads can still observe it.</p>
+<p><code>X86_view_asm</code> allocates the scalar and vector registers first.
+<code>X86_schedule</code> then merges the two instruction sequences. Each keeps
+its own order. The next instruction comes from the sequence with the
+smaller fraction of its work already emitted. This spreads the shorter
+sequence across the longer one while keeping register reuse intact.</p>
+<p>In a window both sequences may read memory through stable address
+registers. Scalar instructions own the flags. Stores, bounds checks,
+possible traps, branches, transfers between register classes and
+fused boundaries end a window. The compiler assumes no separation
+between two views, even when their parameter names differ.</p>
+<p><code>--schedule source</code> skips the merge. The <a href="https://github.com/rakelang/rake/tree/main/demo/hashr">Hashr benchmark</a>
+compares the instructions in the two objects before timing them.</p>
 <h2 id="object-verification">Object verification</h2>
-<p><code>--verify-native</code> disassembles the object, and checks the register kernels against their profile's list of instructions. For a native stack run it adds the complete-function check above:</p>
+<p><code>--verify-native</code> disassembles the object, and checks the register kernels against their profile's list of instructions. For a native stack run or x86 view run it checks the entire function,
+including the loop, any saves of callee-saved registers and literal data.</p>
 <ul>
-<li>On SSE2, AVX2, AVX-512 and NEON, no calls, no stack, all rack in a single register, no scalar arithmetic on the lanes, only the cross-lane instructions in the select reductions, scans, extractions, insertions, and shuffles, and only the ones selected by the compiler for fused multiply-adds. One checked terminal transfer into eax or <code>w0</code> for integer results.</li>
+<li>In an SSE2, AVX2, AVX-512 or NEON register kernel, no calls, no stack, each rack in a single register, no scalar arithmetic on the lanes, only the cross-lane instructions in the select reductions, scans, extractions, insertions, and shuffles, and only the ones selected by the compiler for fused multiply-adds. One checked terminal transfer into eax or <code>w0</code> for integer results.</li>
 <li>On a <code>wasm-simd128</code> scratch or rake, only local, constant and register instructions, no calls, memory or branches.</li>
 <li>On a <code>wasm-simd128</code> run, only direct calls to the helper objects for the explicitly slow blocks, as verified by their object relocations, no C stack, only the selected vector instructions from its source or their documented equivalents, and no more lane operations or loops than declared in the source.</li>
 </ul>
@@ -275,6 +315,7 @@ Vulkan (later): Rake subgroup mapping -&gt; SPIR-V -&gt; driver -&gt; device ver
 <li><a href="#whole-programs">Whole programs</a></li>
 <li><a href="#profiles">Profiles</a></li>
 <li><a href="#native-stack-runs">Native stack runs</a></li>
+<li><a href="#scheduling-x86-view-runs">Scheduling x86 view runs</a></li>
 <li><a href="#object-verification">Object verification</a></li>
 <li><a href="#ownership">Ownership</a></li>
 <li><a href="#planned-gpu-pipeline">Planned GPU pipeline</a></li>

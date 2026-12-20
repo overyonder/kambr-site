@@ -879,6 +879,26 @@ kbd {
   display: none;
 }
 
+.playground-schedule:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--colour-rule);
+  font-size: var(--size-small);
+}
+
+.playground-code mark {
+  color: var(--colour-text);
+  background: color-mix(in srgb, var(--colour-rust) 25%, var(--colour-ground));
+  box-shadow: -3px 0 var(--colour-rust);
+}
+
+.playground-code:focus-visible {
+  outline: 2px solid var(--colour-sand);
+  outline-offset: -2px;
+}
+
 .playground-code {
   color: var(--colour-code-text);
   font-family: var(--font-code);
@@ -990,5 +1010,19 @@ kbd {
   .playground-check {
     width: 100%;
     margin-left: 0;
+  }
+  .playground-tabs {
+    gap: 0;
+    padding-inline: var(--space-1);
+  }
+  .playground-tabs button {
+    padding-inline: var(--space-2);
+  }
+  .playground-code,
+  .playground-schedule:not([hidden]) {
+    padding-inline: var(--space-2);
+  }
+  .playground-code {
+    font-size: 0.78rem;
   }
 }

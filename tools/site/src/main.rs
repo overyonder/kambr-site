@@ -306,8 +306,8 @@ fn render(
     let mut index = 0;
     while index < events.len() {
         match &events[index] {
-            // The playground uses one source marker per lesson. Other HTML
-            // comments are documentation-checker annotations, not page copy.
+            // The tutorial owns its starter code and target.
+            // Other comments are documentation checks.
             Event::Html(html) | Event::InlineHtml(html)
                 if html.trim() == "<!-- playground-starter -->" =>
             {
@@ -316,7 +316,19 @@ fn render(
                 )));
             }
             Event::Html(html) | Event::InlineHtml(html)
-                if html.trim_start().starts_with("<!--") => {}
+                if html.trim_start().starts_with("<!--") =>
+            {
+                if let Some(target) = html
+                    .trim()
+                    .strip_prefix("<!-- playground-target ")
+                    .and_then(|s| s.strip_suffix(" -->"))
+                {
+                    output.push(Event::Html(CowStr::from(format!(
+                        "<span data-playground-target=\"{}\" hidden></span>\n",
+                        escape(target)
+                    ))));
+                }
+            }
             Event::Start(Tag::Heading { level, .. }) => {
                 let level = *level;
                 let mut inner = Vec::new();
@@ -459,7 +471,14 @@ fn rewrite_link<'a>(
         let base = Path::new(source).parent().unwrap_or(Path::new(""));
         let target = normalise(&base.join(path));
         if let Some(url) = routes.get(&target) {
-            format!("{url}{fragment}")
+            // A numbered tutorial heading opens that lesson in the editor.
+            match (
+                url.as_str(),
+                lesson_number(fragment.trim_start_matches('#')),
+            ) {
+                ("/docs/playground/", Some(n)) => format!("{url}#lesson-{n}"),
+                _ => format!("{url}{fragment}"),
+            }
         } else {
             let on_disk = config.rake.join(&target);
             if !on_disk.exists() {
@@ -480,6 +499,10 @@ fn rewrite_link<'a>(
         title,
         id,
     }))
+}
+
+fn lesson_number(id: &str) -> Option<usize> {
+    id.split_once('-')?.0.parse().ok()
 }
 
 fn normalise(path: &Path) -> String {
@@ -639,9 +662,8 @@ fn fill(
         let lesson_anchors: String = rendered
             .sections
             .iter()
-            .filter_map(|(_, title)| {
-                let (number, _) = title.split_once(". ")?;
-                let number = number.parse::<usize>().ok()?;
+            .filter_map(|(id, _)| {
+                let number = lesson_number(id)?;
                 Some(format!("<span id=\"lesson-{number}\" hidden></span>\n"))
             })
             .collect();
@@ -696,7 +718,7 @@ fn playground(assets: &BTreeMap<String, String>) -> Result<String, String> {
   data-rake-highlights="{}">
   <header class="playground-heading">
     <div>
-      <p class="playground-progress" data-lesson-number>Lesson 1 of 12</p>
+      <p class="playground-progress" data-lesson-number>Lesson 1</p>
       <p class="playground-lesson-title" data-lesson-title>A program</p>
     </div>
     <nav class="playground-steps" aria-label="Tutorial lessons">
@@ -738,7 +760,16 @@ fn playground(assets: &BTreeMap<String, String>) -> Result<String, String> {
         </div>
         <div id="playground-panel-result" class="playground-panel" role="tabpanel" aria-labelledby="playground-tab-result" data-panel="result"></div>
         <div id="playground-panel-lanes" class="playground-panel" role="tabpanel" aria-labelledby="playground-tab-lanes" data-panel="lanes" hidden></div>
-        <pre id="playground-panel-code" class="playground-panel playground-code" role="tabpanel" aria-labelledby="playground-tab-code" data-panel="code" hidden></pre>
+        <div id="playground-panel-code" role="tabpanel" aria-labelledby="playground-tab-code" data-panel="code" hidden>
+          <label class="playground-schedule" data-schedule-label hidden>Code view
+            <select data-schedule>
+              <option value="balanced">Interleaved</option>
+              <option value="source">Source order</option>
+              <option value="unit">C and assembly</option>
+            </select>
+          </label>
+          <pre class="playground-panel playground-code" data-code tabindex="0"></pre>
+        </div>
         <div id="playground-panel-messages" class="playground-panel" role="tabpanel" aria-labelledby="playground-tab-messages" data-panel="messages" hidden></div>
       </div>
       <p class="playground-status" id="playground-status" role="status" data-status>Loading the compiler…</p>
