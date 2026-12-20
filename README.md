@@ -1,6 +1,6 @@
 # kambr-site
 
-The [Kambr](https://github.com/overyonder/kambr) web site. Pages are generated from src/index.md (the home page) and the markdown from the compiler's repository (documented in src/pages.tsv where each page has a title, description, and address).
+This repository builds [kambr.over-yonder.tech](https://kambr.over-yonder.tech/), the website and documentation for [Kambr](https://github.com/overyonder/kambr). A Rust generator (`tools/site/`) combines `src/index.md` with Markdown from a sibling `kambr` checkout (listed in `src/pages.tsv`), highlights code with the grammar from a sibling `tree-sitter-kambr` checkout, checks the Kambr examples, and writes the static site to `public/` for Cloudflare Pages.
 
 | Path | Holds |
 | --- | --- |
