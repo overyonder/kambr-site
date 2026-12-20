@@ -478,6 +478,15 @@ pre.code code {
   text-wrap: pretty;
 }
 
+.home-intro strong {
+  display: block;
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: .65rem;
+  color: var(--colour-bright);
+}
+
 .layout-home .site-nav {
   display: grid;
   gap: 0;

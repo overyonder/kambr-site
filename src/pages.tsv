@@ -1,5 +1,5 @@
 url	source	group	schema	title	description
-/	site:src/index.md	-	SoftwareSourceCode	Kambr: a programming language for SIMD kernels	Kambr is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.
+/	site:src/index.md	-	SoftwareSourceCode	Kambr | A language and compiler for SIMD	Kambr is a language and compiler that does for speed what Rust does for safety. Vector operations compile to SIMD instructions or the build fails.
 /docs/	site:src/docs.md	Overview	CollectionPage	Kambr documentation	Learn Kambr with the interactive tutorial, look up the language rules and explore how the compiler selects and checks SIMD instructions.
 /docs/syntax/	kambr:docs/spec/00_syntax.md	Language	TechArticle	Syntax reference | Kambr	Kambr's syntax: layout, identifiers, literals, types, statements and expressions, with the marks for uniforms, tines and fused stages explained.
 /docs/primitives-operations-and-targets/	kambr:docs/spec/01_primitives_operations_and_targets.md	Language	TechArticle	Primitives, operations, and targets | Kambr	What each Kambr profile compiles: float and integer racks, bit operations, shuffles, floating-point rules, relaxed SIMD, calling conventions and checks.

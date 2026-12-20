@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kambr: a programming language for SIMD kernels</title>
-  <meta name="description" content="Kambr is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.">
+  <title>Kambr | A language and compiler for SIMD</title>
+  <meta name="description" content="Kambr is a language and compiler that does for speed what Rust does for safety. Vector operations compile to SIMD instructions or the build fails.">
   <link rel="canonical" href="https://kambr.over-yonder.tech/">
-  <meta property="og:title" content="Kambr: a programming language for SIMD kernels">
-  <meta property="og:description" content="Kambr is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.">
+  <meta property="og:title" content="Kambr | A language and compiler for SIMD">
+  <meta property="og:description" content="Kambr is a language and compiler that does for speed what Rust does for safety. Vector operations compile to SIMD instructions or the build fails.">
   <meta property="og:url" content="https://kambr.over-yonder.tech/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
@@ -20,15 +20,15 @@
   <link rel="preload" href="/fonts/yonder-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/tokens.css?v=016188c2">
-  <link rel="stylesheet" href="/styles/components.css?v=48195bdd">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Kambr","url":"https://kambr.over-yonder.tech/","description":"Kambr is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.","codeRepository":"https://github.com/overyonder/kambr","programmingLanguage":"Kambr","version":"0.8.0","license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="stylesheet" href="/styles/components.css?v=bb65c2d3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Kambr","url":"https://kambr.over-yonder.tech/","description":"Kambr is a language and compiler that does for speed what Rust does for safety. Vector operations compile to SIMD instructions or the build fails.","codeRepository":"https://github.com/overyonder/kambr","programmingLanguage":"Kambr","version":"0.8.0","license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 <script type="module" src="/scripts/lanes.js?v=216415c5"></script>
 </head>
 <body class="layout-home">
   <header class="site-header">
     <h1><span class="wordmark">Kambr</span><img src="/images/logo.svg?v=3b9135f9" alt="" width="561" height="108"></h1>
 <img class="fjord" src="/images/aurora.png?v=405db0d2" alt="" width="1700" height="840" fetchpriority="high">
-<p class="home-intro">Write SIMD kernels knowing the compiler checks vectorisation. It emits vector instructions for your target or gives an error naming any unsupported operation.</p>
+<p class="home-intro"><strong>Kambr is a language and compiler that does for speed what Rust does for safety.</strong> It guarantees that vector operations compile to SIMD instructions or the build fails. You mark scalar code with <code>slow</code>.</p>
 
     <nav class="site-nav" aria-label="Site">
       <a href="/docs/playground/">Playground</a>
@@ -41,8 +41,8 @@
   <div class="page">
 
     <main class="content">
-<h2 id="checked-vectorisation">Checked vectorisation</h2>
-<p>Eight AVX2 f32 lanes take square roots of non-negative numbers and return zero for negatives. Click any input to change it.</p>
+<h2 id="no-scalar-fallbacks">No scalar fallbacks</h2>
+<p>A SIMD instruction operates on several values at once. On AVX2, <code>safe_root</code> takes eight numbers in one register. It returns their square roots, or zero for negative inputs. If Kambr can’t vectorise a step, it rejects the code. Click any input to change it.</p>
 <figure class="root-demo">
 <figcaption><strong>safe_root</strong> <span>AVX2 · 8 × f32</span></figcaption>
 <div class="lanes">
@@ -76,7 +76,7 @@
 <section class="home-proof" aria-labelledby="scalar-and-vector-instructions-in-one-loop">
 <div>
 <h2 id="scalar-and-vector-instructions-in-one-loop">Four checksums in one pass</h2>
-<p>To test our x86 scheduler on real work, we wrote a separate Kambr version of <a href="https://archivist.over-yonder.tech/hashing">Archivist’s four checksums</a>. Interleaving independent instructions lets one CPU thread do other work while a result is pending, dropping the median from 97.1 to 76.0 ms.</p>
+<p>To test our x86 scheduler on real work, we wrote a separate Kambr version of <a href="https://archivist.over-yonder.tech/hashing">Archivist’s four checksums</a>. Interleaving independent instructions lets one CPU thread do other work while waiting for a result, dropping the median time from 97.1 to 76.0 ms.</p>
 <p><a href="/docs/playground/#lesson-13">Try both schedules in lesson 13</a> · <a href="/docs/comparisons/#four-checksums-in-one-pass">See the benchmark</a></p>
 </div>
 <figure class="checksum-chart">
