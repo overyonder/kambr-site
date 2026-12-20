@@ -20,7 +20,7 @@
   <link rel="preload" href="/fonts/yonder-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/tokens.css?v=016188c2">
-  <link rel="stylesheet" href="/styles/components.css?v=bb65c2d3">
+  <link rel="stylesheet" href="/styles/components.css?v=9055f04e">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Memory operations | Kambr","name":"Memory operations | Kambr","description":"How Kambr runs read and write memory: checked and unchecked accesses, masks, the WebAssembly gather, and designs for scatter, compression and expansion.","url":"https://kambr.over-yonder.tech/docs/memory-operations/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -76,9 +76,7 @@
 </nav>
     <main class="content">
 <h1 id="memory-operations">Memory operations</h1>
-<p>Runs read and write memory through views and packs. This page defines
-accesses and the gather, implemented on <code>wasm-simd128</code>. Scatter,
-compression and expansion are designs, and no backend implements them yet.</p>
+<p>Runs read and write memory through views and packs. WebAssembly supports general view runs and <code>gather</code>. The x86 profiles support integer view runs. Scatter, compression and expansion remain proposals.</p>
 <h2 id="accesses">Accesses</h2>
 <p>A view, <code>[]T</code>, is a count of elements of type <code>T</code>, and a run reads and
 writes it with these forms:</p>
@@ -156,7 +154,7 @@ scatter instruction store its lanes in any order. A scatter would be excluded
 from fused regions, and allowed under a mask only where the backend can
 suppress every inactive store.</p>
 <h2 id="compression-and-expansion">Compression and expansion</h2>
-<p>This section is a design. Kambr has no syntax for these operations yet.</p>
+<p>Kambr has no syntax for compression or expansion yet.</p>
 <p>Compression would move a rack's selected lanes to its low lanes, in order.
 For a rack <code>values</code> and a mask <code>selected</code> with <code>K</code> true lanes, where
 <code>source(j)</code> is the lane of the <code>j</code>th true lane counting from lane 0:</p>
@@ -172,7 +170,7 @@ result[i] = passthrough[i]     elsewhere
 neither would touch memory. An all-false mask would compress to all positive
 zeros, and an all-true mask would return the input.</p>
 <h2 id="planned-avx2-gather">Planned AVX2 gather</h2>
-<p>This section is a design. The x86 backend has no runs, so it has no gather.</p>
+<p>The x86 backend supports integer view runs. The following design would add gather support.</p>
 <p>An AVX2 gather of 32-bit elements would use <code>vgatherdps</code> with scale four and
 the access's mask as its mask operand. The instruction clears its mask
 register, so the backend would copy a still-live mask first. A checked

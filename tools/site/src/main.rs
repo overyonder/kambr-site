@@ -765,7 +765,7 @@ fn playground(assets: &BTreeMap<String, String>) -> Result<String, String> {
         <button type="button" data-reset>Reset</button>
         <label class="playground-check"><input type="checkbox" data-ligatures checked> Ligatures</label>
       </div>
-      <p class="playground-target-note" data-target-note></p>
+      <p class="playground-target-note">Kambr interprets the program at the selected target’s register width. Open <strong>Code</strong> to inspect the compiler output.</p>
       <div class="playground-output">
         <div class="playground-tabs" role="tablist" aria-label="Compiler output">
           <button id="playground-tab-result" type="button" role="tab" aria-selected="true" aria-controls="playground-panel-result" data-tab="result">Result</button>

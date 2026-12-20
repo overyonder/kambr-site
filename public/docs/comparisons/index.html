@@ -20,7 +20,7 @@
   <link rel="preload" href="/fonts/yonder-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/tokens.css?v=016188c2">
-  <link rel="stylesheet" href="/styles/components.css?v=bb65c2d3">
+  <link rel="stylesheet" href="/styles/components.css?v=9055f04e">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Kambr and other languages | Kambr","name":"Kambr and other languages | Kambr","description":"Compare how Kambr, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.","url":"https://kambr.over-yonder.tech/docs/comparisons/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -76,7 +76,7 @@
 </nav>
     <main class="content">
 <h1 id="kambr-and-other-languages">Kambr and other languages</h1>
-<p>Kambr's closest relative in existing languages is Intel's ISPC, since both allow the programmer to directly describe parallel lanes, while Bend 2 allows the programmer to describe parallel tasks.</p>
+<p>Kambr and ISPC both let you program parallel lanes directly. Kambr also checks how the compiler implements the work on the selected target. Bend 2 expresses parallelism through independent tasks.</p>
 <h2 id="ways-to-write-simd-code">Ways to write SIMD code</h2>
 <div class="table-scroll"><table><thead><tr><th>Approach</th><th>Left to the programmer</th></tr></thead><tbody>
 <tr><td>A C or Rust scalar loop</td><td>confirming that autovectorisation happened at the intended width, without helper calls, and still happens after the next change to the source or compiler</td></tr>
@@ -87,7 +87,7 @@
 </div>
 <p>The <code>demo/soa-proof</code> harness in the compiler repo does <code>output_x[i] = position_x[i] + velocity_x[i] * dt</code> for 400 particles, in Kambr, strict C and Rust. Then it does <code>sin()</code> of all lanes. No build has a vector sin so with the strict flags of the harness the C and Rust builds call scalar <code>sinf()</code> for each value, while the Kambr build stops because <code>call to 'sin' is not supported by native scratch lowering</code>.</p>
 <h2 id="kambr-and-ispc">Kambr and ISPC</h2>
-<p>ISPC is a C-like programming language for expressing a single program for multiple CPU vector lanes. It takes a similar approach to Kambr, where the source code describes multiple lanes rather than relying on an optimiser to discover SIMD within a scalar loop, and the target controls the number of lanes. Both languages have a distinction between values shared between the lanes and values local to lanes, the ability to execute different code depending on an execution mask, special syntax and types for columnar data layouts, and the ability to target both CPU and GPU architectures.</p>
+<p>Both ISPC and Kambr let you share values across lanes, mask off parts of a calculation and store fields in columns. The target sets the vector width. ISPC supports CPUs and Intel Xe GPUs. Kambr currently targets CPUs and WebAssembly.</p>
 <p>The same update-all-particles operation on a structure of arrays in ISPC:</p>
 <pre class="code code-c"><code><span class="tok-type">export</span> <span class="tok-variable">void</span> <span class="tok-function">advance_x</span>(
     <span class="tok-type">uniform</span> <span class="tok-variable">float</span> <span class="tok-variable">position_x</span>[],
@@ -108,7 +108,7 @@
 <span class="tok-keyword">run</span> <span class="tok-function">advance_x</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">particles</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">stack</span> <span class="tok-type">Particles</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">dt</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-keyword">stack</span> <span class="tok-type">Particles</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">particles</span> <span class="tok-keyword">with</span> <span class="tok-punctuation-bracket">{</span> <span class="tok-property">position_x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-variable">particles</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">position_x</span> <span class="tok-operator">+</span> <span class="tok-variable">particles</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">velocity_x</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">dt</span><span class="tok-operator">&gt;</span></span> <span class="tok-punctuation-bracket">}</span>
 </code></pre>
-<p>ISPC maintains familiar imperative loop constructs, indices, assignments and pointers. Values held in the gang vary by lane unless marked uniform. Kambr uses a pure expression without any explicit loop or index. The program is then executed over entire columns of a stack. These are decomposed into racks by the compiler. Shared values are marked, with angle brackets.</p>
+<p>ISPC uses a <code>foreach</code> loop and indices. Values can vary by lane or stay uniform across the group. Kambr applies a single expression to entire columns. The compiler divides them into racks, and the angle brackets mark shared values.</p>
 <div class="table-scroll"><table><thead><tr><th></th><th>ISPC</th><th>Kambr</th></tr></thead><tbody>
 <tr><td>Parallel unit</td><td>a gang of program instances, which may be wider than one CPU vector</td><td>a rack: one physical CPU vector register or one WebAssembly <code>v128</code></td></tr>
 <tr><td>Columns</td><td><code>soa&lt;n&gt;</code> makes an <code>n</code>-wide structure of arrays</td><td>a <code>pack</code> describes a record, and a <code>stack</code> holds its columns</td></tr>
@@ -120,7 +120,7 @@
 </div>
 <p>The ISPC <a href="https://ispc.github.io/perfguide.html">performance guide</a> and its <a href="https://ispc.github.io/ispc_for_xe.html">Xe guide</a> explain the penalties for irregular accesses which must become gathers, scatters or serialised loads. Or for register pressure which leads to spills. Kambr takes these penalties as hard rules, which it will reject your program for violating. It also includes diagnostics identifying the offending operation. The <a href="https://ispc.github.io/ispc.html">ISPC guide</a> describes the language.</p>
 <h2 id="gpu-execution-kambr-ispc-and-bend">GPU execution: Kambr, ISPC and Bend</h2>
-<p>On an NVIDIA GPU, a warp is a set of 32 threads which all share the same values for each lane and all perform the same operation on those values, except in cases of divergence where some lanes may not be used. The program controls which work to do on which lanes, and the hardware controls which warps are scheduled at any given time. (NVIDIA's <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html#simt-execution-model">SIMT description</a>)</p>
+<p>An <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html#simt-execution-model">NVIDIA warp</a> groups 32 threads. Each thread has its own values. The program controls which lanes take part in an operation, and the hardware schedules warps.</p>
 <div class="table-scroll"><table><thead><tr><th></th><th>Kambr GPU design</th><th>ISPC</th><th>Bend 2</th></tr></thead><tbody>
 <tr><td>Parallel work</td><td>rack lanes mapped onto a specified warp or subgroup</td><td>SPMD program instances in a gang</td><td>independent parallel calls, arranged as binary fork–join tasks</td></tr>
 <tr><td>Lowering</td><td>Kambr checks the lane mapping, and NVIDIA allocates and schedules</td><td>LLVM and the Intel GPU compiler lower gangs for Xe</td><td>the runtime distributes tasks across CPU or GPU workers</td></tr>
@@ -140,28 +140,18 @@
 <tr><td>Research languages</td><td>Impala and AnyDSL, Lift and Shine, Accelerate and Dex</td><td>staged compilation, rewrite systems and functional data parallelism</td></tr>
 </tbody></table>
 </div><h2 id="four-checksums-in-one-pass">Four checksums in one pass</h2>
-<p>Hashr computes CRC-32, MD5, SHA-1 and SHA-256 for the same file. Each
-MD5 step depends on the last. The SHA instructions have their own
-chain of dependencies. While the CPU waits for the next MD5 input,
-it can work on SHA.</p>
-<p>In <a href="https://github.com/overyonder/kambr/tree/main/demo/hashr">the Kambr implementation</a>,
-MD5 runs inside a <code>slow</code> block. The <a href="/docs/backend/#scheduling-x86-view-runs">x86 scheduler</a>
-mixes that scalar work with independent SIMD instructions. Switching
-from source order to interleaving cut CPU time by <strong>22%</strong>. The two
-builds used the same instructions in a different order.</p>
+<p><a href="https://github.com/overyonder/hashr">Hashr</a> uses <a href="https://github.com/overyonder/kambr/tree/main/demo/hashr">Kambr’s interleaved loop</a> on supported x86-64 CPUs to compute CRC-32, MD5, SHA-1 and SHA-256 in one pass. Reordering the same instructions cut CPU time by <strong>22%</strong> compared with source order and <strong>16%</strong> compared with Hashr’s earlier Odin implementation.</p>
+<p>Each MD5 step needs the result of the previous one. Putting MD5 inside a <code>slow</code> block lets the <a href="/docs/backend/#scheduling-x86-view-runs">x86 scheduler</a> interleave independent SIMD instructions with that scalar work.</p>
 <div class="table-scroll"><table><thead><tr><th>Implementation</th><th class="align-right">CPU time for 64 MiB</th></tr></thead><tbody>
 <tr><td>Kambr, interleaved</td><td class="align-right">76.0 ms</td></tr>
 <tr><td>Hand-scheduled assembly</td><td class="align-right">78.9 ms</td></tr>
-<tr><td>Hashr in Odin</td><td class="align-right">90.5 ms</td></tr>
+<tr><td>Hashr, earlier Odin build</td><td class="align-right">90.5 ms</td></tr>
 <tr><td>Kambr, source order</td><td class="align-right">97.1 ms</td></tr>
 <tr><td>RustCrypto with assembly MD5</td><td class="align-right">161.3 ms</td></tr>
 <tr><td>RustCrypto</td><td class="align-right">166.2 ms</td></tr>
 </tbody></table>
 </div>
-<p>The Kambr version used <strong>16% less CPU time</strong> than Hashr in Odin.
-For the assembly comparison we took the loop from the Odin build
-and reordered its instructions by hand. The Rust versions called
-crc32fast and the three RustCrypto hash functions once per chunk.</p>
+<p>For the assembly comparison we reordered the loop from Hashr’s earlier Odin build by hand. The Rust versions called <code>crc32fast</code> and the three RustCrypto hash functions once per chunk.</p>
 <p>These are medians of 21 runs per implementation on one logical CPU
 of a Ryzen 7 5800X3D under Linux. Each run read one buffer in 32 KiB
 chunks and wrote all four checksums, including padding and final byte
@@ -185,9 +175,7 @@ of 16-bit scores let one loop iteration update 32 cells.</p>
 </tbody></table>
 </div>
 <p>The current list has 72 words, with each pair counted once. The
-older list has 88 words, with both orders counted. We compared
-every distance against the benchmark's C implementation. The sums
-are 554,324 and 2,908,328 respectively.</p>
+older list has 88 words, with both orders counted. Every distance matched the benchmark’s C implementation.</p>
 <p>These are median elapsed times over 21 runs on the same Ryzen,
 including allocation of the results and excluding file I/O and
 validation. We used <a href="https://pastebin.com/8mRh8GDp">Rezo Bolkvadze's Mk code</a>

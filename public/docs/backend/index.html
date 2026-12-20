@@ -20,7 +20,7 @@
   <link rel="preload" href="/fonts/yonder-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/tokens.css?v=016188c2">
-  <link rel="stylesheet" href="/styles/components.css?v=bb65c2d3">
+  <link rel="stylesheet" href="/styles/components.css?v=9055f04e">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The compiler backend | Kambr","name":"The compiler backend | Kambr","description":"How kambrc lowers native CPU and WebAssembly code, checks objects and separates its planned GPU lane mapping from NVIDIA's physical allocation.","url":"https://kambr.over-yonder.tech/docs/backend/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -76,7 +76,7 @@
 </nav>
     <main class="content">
 <h1 id="the-backend">The backend</h1>
-<p>This page documents the process of <code>kambrc</code> transforming source to machine code and which check of the requirements from <a href="/docs/goals/">the goals</a> happens at which stage.</p>
+<p><code>kambrc</code> checks types and lane coverage before it selects instructions. For native builds, <code>kambrc</code> also checks register allocation and the assembled object against the <a href="/docs/goals/">language guarantees</a>.</p>
 <h2 id="scratches-and-combs">Scratches and combs</h2>
 <pre class="code code-text"><code>source
   -&gt; layout check, lexer and layout tokens, parser       the AST

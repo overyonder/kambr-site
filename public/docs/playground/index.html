@@ -20,9 +20,9 @@
   <link rel="preload" href="/fonts/yonder-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/tokens.css?v=016188c2">
-  <link rel="stylesheet" href="/styles/components.css?v=bb65c2d3">
+  <link rel="stylesheet" href="/styles/components.css?v=9055f04e">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Playground and tutorial | Kambr","name":"Playground and tutorial | Kambr","description":"Run Kambr programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.","url":"https://kambr.over-yonder.tech/docs/playground/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
-<script type="module" src="/scripts/playground.js?v=daf49f50"></script>
+<script type="module" src="/scripts/playground.js?v=69dbceef"></script>
 </head>
 <body class="layout-playground">
   <header class="site-header">
@@ -92,7 +92,7 @@
         <button type="button" data-reset>Reset</button>
         <label class="playground-check"><input type="checkbox" data-ligatures checked> Ligatures</label>
       </div>
-      <p class="playground-target-note" data-target-note></p>
+      <p class="playground-target-note">Kambr interprets the program at the selected target’s register width. Open <strong>Code</strong> to inspect the compiler output.</p>
       <div class="playground-output">
         <div class="playground-tabs" role="tablist" aria-label="Compiler output">
           <button id="playground-tab-result" type="button" role="tab" aria-selected="true" aria-controls="playground-panel-result" data-tab="result">Result</button>
@@ -118,44 +118,26 @@
     </section>
   </div>
 </section>
-<article id="playground-reference" class="playground-reference"><p>A playground that teaches Kambr to someone who has never seen SIMD code, consisting of tiny programs to edit and execute in the browser. The lessons are designed such that every lesson teaches exactly one thing that is visible in the result, the lane trace, the generated code or a compiler message. This page is the source of all lessons, and is run through a documentation checker which compiles all of the programs and checks whether they produce the intended result. This way, when the language changes in a way that breaks a lesson, the compiler's tests will fail.</p>
+<article id="playground-reference" class="playground-reference"><p><a href="https://kambr.over-yonder.tech/docs/playground/">Run and edit the examples in your browser</a>. Choose a target to see how Kambr compiles the same code for WebAssembly, x86 or Arm.</p>
 <h2 id="tabs-and-targets">Tabs and targets</h2>
-<p>The editor has four output tabs:</p>
 <div class="table-scroll"><table><thead><tr><th>Tab</th><th>Shows</th></tr></thead><tbody>
-<tr><td>Result</td><td>what <code>main</code> returned, or the trap that stopped it, with its line</td></tr>
+<tr><td>Result</td><td>the value <code>main</code> returns, or the line where the program stopped</td></tr>
 <tr><td>Lanes</td><td>each computed rack as a row with one decimal value per lane, and each mask as a row of filled and empty cells</td></tr>
-<tr><td>Code</td><td>the selected target's output: C with WebAssembly intrinsics, native kernel assembly, or native mixed C with opaque kernel assembly</td></tr>
-<tr><td>Messages</td><td>the compiler's errors, each also underlined in the editor at its line and column</td></tr>
+<tr><td>Code</td><td>the assembly or C that Kambr emits for the selected target</td></tr>
+<tr><td>Messages</td><td>compiler errors and their locations</td></tr>
 </tbody></table>
-</div>
-<p>The target menu offers WebAssembly, SSE2, AVX2, AVX-512 and NEON.
-Whole programs start on WebAssembly, except for lesson 13, which
-uses SSE2 to show how Kambr schedules a loop. Results and lane traces
-come from the interpreter at the selected width. Code shows the
-compiler's output. For a mixed x86 loop you can compare the two
-instruction orders and inspect the full C unit.</p>
-<h2 id="the-browser-compiler">The browser compiler</h2>
-<p><code>kambrc</code> is written in OCaml, and <code>js_of_ocaml</code> compiles its front end,
-interpreter and emitters for the browser, so the playground runs the same code
-as <code>kambrc --interpret</code>, <code>kambrc --emit-c</code> and <code>kambrc --emit-asm</code>. Compilation
-and execution happen in a worker, so a program that runs for more than three
-seconds is stopped without freezing the editor. Object verification needs clang and a disassembler, so it stays on the
-command line.</p>
+</div><h2 id="the-browser-compiler">The browser compiler</h2>
+<p>The browser runs the interpreter. To check the machine code in a native object, run <a href="/docs/kambrc/"><code>kambrc --verify-native</code></a> locally with a disassembler.</p>
 <h2 id="1-a-program">1. A program</h2>
-<p>A Kambr file is a list of definitions. <code>slow main() -&gt; i32:</code> defines the
-program's entry point, a function with no parameters that returns a 32-bit
-integer. A line ending in a colon opens the indented body below it, <code>let</code>
-binds a name to a value, and <code>~~</code> starts a comment.</p>
+<p>Change <code>6 * 7</code> to <code>9 * 9</code> and press <strong>Run</strong>. The result changes from <code>42</code> to <code>81</code>.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-kambr"><code><span class="tok-comment">~~ The program's result is what main returns.</span>
-<span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">answer</span> <span class="tok-operator">=</span> <span class="tok-number">6</span> <span class="tok-operator">*</span> <span class="tok-number">7</span>
   <span class="tok-keyword">return</span> <span class="tok-variable">answer</span>
 </code></pre>
-<p>Result: <code>main returned 42</code>. Change <code>6 * 7</code> to <code>9 * 9</code> and run, and Result
-changes to <code>main returned 81</code>.</p>
+<p>Kambr starts at <code>main</code>. The <code>slow</code> keyword marks scalar code. Here <code>let</code> gives the calculation a name and <code>return</code> sends its value back as a 32-bit integer.</p>
 <h2 id="2-changing-values">2. Changing values</h2>
-<p>One let binding is permanent. A changing name is a place, created by <code>:=</code> and altered by <code>&lt;-</code>. <code>for i from 0 up to 10:</code> loops over numbers 0..9, and % is modulo.</p>
+<p>Use <code>:=</code> to create a variable and <code>&lt;-</code> to change its value. The loop adds the even numbers from 0 through 9 for a total of 20.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">total</span> <span class="tok-operator">:=</span> <span class="tok-number">0</span>
@@ -164,12 +146,9 @@ changes to <code>main returned 81</code>.</p>
       <span class="tok-variable">total</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">total</span> <span class="tok-operator">+</span> <span class="tok-variable">i</span>
   <span class="tok-keyword">return</span> <span class="tok-variable">total</span>
 </code></pre>
-<p>Result: <code>main returned 20</code>, the sum of 0, 2, 4, 6 and 8. If you change <code>total := 0</code> to <code>let total = 0</code> and execute, you will see Messages saying <code>this location can't be assigned</code> at <code>&lt;-</code> because an immutable binding can't be changed.</p>
+<p>Replace <code>total := 0</code> with <code>let total = 0</code>. Run the program and open <strong>Messages</strong>. Kambr rejects the assignment because <code>let</code> fixes the value.</p>
 <h2 id="3-a-rack">3. A rack</h2>
-<p>On WebAssembly an <code>f32s</code> rack holds four floats in one <code>v128</code>. The run
-reads from <code>x: []f32</code> and writes to <code>out: mut []f32</code>. The expression
-<code>x[&lt;0&gt;]</code> reads four floats starting at position 0. Multiplying by
-<code>&lt;2.0&gt;</code> doubles every lane. <code>out[&lt;0&gt;] &lt;- ...</code> writes all four results.</p>
+<p>A rack holds several values in one vector register. On WebAssembly, <code>x[&lt;0&gt;]</code> loads four floats and one SIMD multiply doubles all four.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">run</span> <span class="tok-function">twice</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">x</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">2.0</span><span class="tok-operator">&gt;</span></span>
@@ -180,9 +159,9 @@ reads from <code>x: []f32</code> and writes to <code>out: mut []f32</code>. The 
   <span class="tok-function">twice</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">doubled</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">doubled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">doubled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">doubled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">2</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">doubled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 20</code>. Now change it to <code>&lt;3.0&gt;</code> and run again; Result changes to <code>main returned 30</code>. In Lanes you see the load operation sets a whole row of 4 cells to <code>1 2 3 4</code> and then the multiply operation converts the entire row to <code>3 6 9 12</code> in one fell swoop; in Code you see it as one <code>wasm_f32x4_mul</code>.</p>
+<p>Change <code>&lt;2.0&gt;</code> to <code>&lt;3.0&gt;</code> and run. <strong>Lanes</strong> shows <code>3 6 9 12</code>. <strong>Code</strong> shows a single <code>wasm_f32x4_mul</code> for that row.</p>
 <h2 id="4-marking-uniforms">4. Marking uniforms</h2>
-<p>Scratch is a function of racks. <code>&lt;factor: f32&gt;</code> declares a uniform, shared by all the lanes; <code>&lt;factor&gt;</code> uses it. The brackets occur in both places to show where the transition from scalar to rack happens.</p>
+<p>Use angle brackets to share a scalar across every lane. In <code>scale</code>, <code>&lt;factor: f32&gt;</code> declares a uniform and <code>&lt;factor&gt;</code> marks where the multiplication uses it.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scale</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">values</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">factor</span><span class="tok-operator">&gt;</span></span>
@@ -197,16 +176,12 @@ reads from <code>x: []f32</code> and writes to <code>out: mut []f32</code>. The 
   <span class="tok-function">scale_all</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">scaled</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">factor</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">scaled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 40</code>. Slow code writes factor naked where it is just a number, <code>&lt;factor&gt;</code> at the call site where it enters vector code. Lose the brackets in factor in the scratch and run:</p>
+<p>Remove the brackets from <code>&lt;factor&gt;</code> in the multiplication and run. Kambr points to the missing broadcast in <strong>Messages</strong>.</p>
 <pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scale</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">values</span> <span class="tok-operator">*</span> <span class="tok-variable">factor</span>
 </code></pre>
-<p>The message tells you what to write, and tells you that you're doing it on factor. Broadcasting a scalar costs an instruction, which Kambr never does in the dark.</p>
 <h2 id="5-loops-and-reductions">5. Loops and reductions</h2>
-<p>In a run, <code>for &lt;i: i32&gt; from &lt;0&gt; up to &lt;n&gt; by &lt;4&gt;:</code> counts in steps of four,
-with a uniform index. <code>sums := &lt;0.0&gt;</code> is a location holding a rack of four
-running sums, <code>sum(sums)</code> adds a rack's lanes into one scalar, and
-<code>let &lt;whole: f32&gt; = ...</code> binds that scalar as a uniform.</p>
+<p>Keep a running sum in each lane, then call <code>sum</code> to add the lanes together. The loop advances by four elements on each iteration.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">run</span> <span class="tok-function">total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">n</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">sums</span> <span class="tok-operator">:=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
@@ -221,35 +196,18 @@ running sums, <code>sum(sums)</code> adds a rack's lanes into one scalar, and
   <span class="tok-function">total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">result</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">12</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">result</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 78</code>, the sum of 1 to 12. Change the count passed to
-<code>total</code> from <code>&lt;12&gt;</code> to <code>&lt;8&gt;</code> and run, and Result becomes <code>main returned 36</code>.
-Lanes shows <code>sums</code> holding <code>6 8 10 12</code>, one running sum in each lane, and
-<code>sum</code> folds them from lane 0 upwards into 36: vector code adds in columns, then
-reduces once at the end.</p>
+<p>Change <code>&lt;12&gt;</code> to <code>&lt;8&gt;</code> and run. Look for <code>6 8 10 12</code> in <strong>Lanes</strong>. The reduction adds those four totals to get <code>36</code>.</p>
 <h2 id="6-fused-stages">6. Fused stages</h2>
-<p><code>| step &lt;| velocities * &lt;dt&gt;</code> is one stage of a fused computation, read from
-right to left: the expression flows into <code>step</code>. Consecutive stages form one
-region of pure arithmetic, and their identifiers are for the reader, so the
-compiler sees <code>positions + velocities * &lt;dt&gt;</code>.</p>
+<p>Name intermediate results with <code>| name &lt;| expression</code> so Kambr can optimise the stages together. Here <code>step</code> multiplies velocity by time and <code>moved</code> adds the result to position.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">advance</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">positions</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">velocities</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">dt</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-operator-flow">|</span> <span class="tok-variable">step</span>  <span class="tok-operator-flow">&lt;|</span> <span class="tok-variable">velocities</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">dt</span><span class="tok-operator">&gt;</span></span>
   <span class="tok-operator-flow">|</span> <span class="tok-variable">moved</span> <span class="tok-operator-flow">&lt;|</span> <span class="tok-variable">positions</span> <span class="tok-operator">+</span> <span class="tok-variable">step</span>
   <span class="tok-variable">moved</span>
 </code></pre>
-<p>This lesson has no <code>main</code>. Select <code>x86-avx2</code>, run the compiler and open Code
-to find the two instructions that implement the scratch:</p>
-<pre class="code code-text"><code>advance:
-    vbroadcastss ymm2, xmm2
-    vfmadd231ps ymm0, ymm1, ymm2
-    ret
-</code></pre>
-<p>The multiply and the add became one fused multiply-add on eight lanes, after
-a broadcast of <code>&lt;dt&gt;</code>. On <code>wasm-simd128</code>, which has no fused multiply-add, the
-tab shows a splat, a multiply and an add.</p>
+<p>Select <code>x86-avx2</code>, press <strong>Run</strong> and open <strong>Code</strong>. Look for <code>vfmadd231ps</code>, which combines the multiply and add. Switch to <code>wasm-simd128</code> to see separate instructions.</p>
 <h2 id="7-choosing-by-lane">7. Choosing by lane</h2>
-<p>A comparison of racks gives a mask, one true or false for each lane, and
-<code>if v &gt; w then v - w else w - v</code> with a mask condition chooses lane by lane.</p>
+<p>A vector comparison produces a mask. Both subtractions run across the rack, then the mask selects the result for each lane.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">distance</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">v</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">w</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">if</span> <span class="tok-variable">v</span> <span class="tok-operator">&gt;</span> <span class="tok-variable">w</span> <span class="tok-keyword">then</span> <span class="tok-variable">v</span> <span class="tok-operator">-</span> <span class="tok-variable">w</span> <span class="tok-keyword">else</span> <span class="tok-variable">w</span> <span class="tok-operator">-</span> <span class="tok-variable">v</span>
@@ -264,13 +222,9 @@ tab shows a splat, a multiply and an add.</p>
   <span class="tok-function">distances</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">a</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">b</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">result</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">result</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-number">1000.0</span> <span class="tok-operator">+</span> <span class="tok-variable">result</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-number">100.0</span> <span class="tok-operator">+</span> <span class="tok-variable">result</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">2</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-number">10.0</span> <span class="tok-operator">+</span> <span class="tok-variable">result</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 4703</code>, the four distances 4, 7, 0 and 3 as digits.
-Change the first value of <code>a</code> from <code>1.0</code> to <code>6.0</code> and run, and Result becomes
-<code>main returned 1703</code>. In Lanes, the first mask value changes and the select
-takes the other subtraction for that lane. Both subtractions still run on all
-four lanes, because there's only one instruction stream.</p>
+<p>Change the first element of <code>a</code> from <code>1.0</code> to <code>6.0</code> and run. In <strong>Lanes</strong>, the first comparison flips. The program packs the four distances into digits, so <code>4703</code> becomes <code>1703</code>.</p>
 <h2 id="8-tines-and-sweeps">8. Tines and sweeps</h2>
-<p>Taking the square root of a negative value is NaN.</p>
+<p>Taking the square root of a negative number gives <code>NaN</code>. The conversion to <code>i32</code> then fails.</p>
 <pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
@@ -283,11 +237,7 @@ four lanes, because there's only one instruction stream.</p>
   <span class="tok-function">all_roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">2</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>The last line traps. The square root of −4 is NaN, so <strong>Lanes</strong>
-shows <code>4 NaN 3 1</code> and the sum won't fit in an <code>i32</code>.</p>
-<p>The editor starts with a fix. The tine <code>#valid(values)</code> selects the
-nonnegative inputs. The <code>through</code> block defines <code>rooted</code> only in those
-lanes. The sweep takes the roots there and fills the gaps with zero.</p>
+<p>In the editor, the tine <code>#valid</code> selects nonnegative inputs. <code>through</code> defines <code>rooted</code> in those lanes and <code>sweep</code> fills the gaps with zero.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 
@@ -308,16 +258,10 @@ lanes. The sweep takes the roots there and fills the gaps with zero.</p>
   <span class="tok-function">all_roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">2</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 8</code>, and the NaN has now left Lanes: <code>4 0 3 1</code>.</p>
-<p>Set the value of the gaps arm to <code>&lt;-1.0&gt;</code> and run. Result is now <code>main returned 7</code>, output lanes <code>4 -1 3 1</code>. Note there is no intermediate zero to modify because rooted has a value only when the predicate <code>#valid(values)</code> holds.</p>
-<p>Remove the gaps arm and run. The compiler reports
-<code>Sweep does not provably cover every lane</code>. Restore the arm and change
-its value to <code>rooted</code>. The compiler rejects that too, because the
-negative input has no defined root. Insert <code>else &lt;999.0&gt;</code> before
-<code>into rooted</code> in the through header. With <code>rooted</code> still in both arms,
-the sum is now 1007. Reset the lesson to restore the original program.</p>
+<p>Open <strong>Lanes</strong> to see <code>4 0 3 1</code>. Change the <code>gaps</code> result to <code>&lt;-1.0&gt;</code> and run. The total drops from <code>8</code> to <code>7</code>.</p>
+<p>Delete the <code>gaps</code> arm and run again. Kambr rejects a sweep that leaves lanes uncovered. Restore the arm and try <code>rooted</code> instead of zero. Kambr rejects that too because <code>rooted</code> has no value in those lanes.</p>
 <h2 id="9-columns">9. Columns</h2>
-<p>One particle is represented in a pack, and many are in a stack, where all particles of one field are in one column, and the number of records in the column is also counted. In a run the whole position column is represented as <code>particles.position</code>, which the compiler iterates rack-wise, plus a final partial rack. The age column of bytes is one byte per record, which is then widened to unsigned 32-bit lanes, which is then converted to floats to do the computation with <code>to_f32</code>.</p>
+<p>A <code>pack</code> defines a record. A <code>stack</code> stores each field in a separate column. A <code>run</code> processes a column one rack at a time and handles a partial rack at the end.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particles</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">position</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-property">velocity</span><span class="tok-punctuation-delimiter">;</span>
@@ -340,16 +284,10 @@ the sum is now 1007. Reset the lesson to restore the original program.</p>
     <span class="tok-variable">total</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">total</span> <span class="tok-operator">+</span> <span class="tok-variable">particles</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">position</span><span class="tok-punctuation-bracket">[</span><span class="tok-variable">i</span><span class="tok-punctuation-bracket">]</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">total</span> <span class="tok-operator">*</span> <span class="tok-number">10.0</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 1570</code>. Calling advance moves the stack in and returns it with the position replaced, so the program has to put it back into particles. Change <code>let n = 6</code> to <code>let n = 5</code> and run. Now the second rack in Lanes has only one live lane and three empty ones, because only the existing record is loaded and stored at the tail.</p>
-<p>Now only keep the young particles. Add <code>tine #young means age &lt; &lt;2.0&gt;</code> after the <code>let</code> in <code>advance</code> and change its last line to <code>compact particles with { position: ... } where #young</code>, keeping the same expression for position. Now with <code>n = 6</code> we get <code>main returned 860</code>. Only four particles have survived, which are now in front of all columns, and <code>count(particles)</code> is 4.</p>
-<p>The lesson was started on WebAssembly, where 4 records fit into one rack as on SSE2 and NEON. Choose AVX2 with 8, or AVX-512 with 16, and both counts fit into one partial rack.</p>
+<p>Change <code>let n = 6</code> to <code>let n = 5</code> and run on WebAssembly. In <strong>Lanes</strong>, only one lane of the second rack holds a particle. Switch to AVX2 and all five fit in one rack.</p>
+<p>To keep only young particles, reset the program. Add <code>tine #young means age &lt; &lt;2.0&gt;</code> after the <code>let</code> in <code>advance</code>. Change the last line to <code>compact particles with { position: ... } where #young</code>, keeping the position calculation. Four particles survive and the result drops from <code>1570</code> to <code>860</code>.</p>
 <h2 id="10-a-whole-program">10. A whole program</h2>
-<p>Slow code holds a program's records, state and control flow. A <code>record</code>
-groups fields, <code>state games: i32 := 0</code> keeps a value for the life of the
-program, and a <code>mut</code> parameter lets the function write to it. Inside a run,
-<code>slow { ... }</code> enters scalar mode, the performance boundary corresponding to
-Rust's <code>unsafe { ... }</code> safety boundary, and at <code>}</code> the run resumes vector
-mode.</p>
+<p>Use <code>slow</code> for scalar control flow and shared state. A <code>mut</code> parameter lets <code>play</code> update the caller’s score. The module variable <code>games</code> keeps its value across calls.</p>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">record</span> <span class="tok-type">Score</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">best</span><span class="tok-punctuation-delimiter">;</span>
@@ -378,41 +316,27 @@ mode.</p>
   <span class="tok-function">play</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">score</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">second</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">score</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">best</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">*</span> <span class="tok-number">100</span> <span class="tok-operator">+</span> <span class="tok-variable">score</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">rounds</span> <span class="tok-operator">*</span> <span class="tok-number">10</span> <span class="tok-operator">+</span> <span class="tok-variable">games</span>
 </code></pre>
-<p>Result: <code>main returned 922</code>: the best score 9, two rounds and two games. Add
-<code>play(score, first)</code> after the two existing calls and run. Result becomes
-<code>main returned 933</code>, because the record and module state survive each call.</p>
-<p>Now remove <code>slow {</code> and its closing brace, leaving <code>games &lt;- games + 1</code> in
-the run. Run it and read the error: vector code can't access module state.
-Restore the block and run again, then find the scalar helper call in Code,
-between the vector reduction before it and the broadcast store after it.</p>
-<p>A block can return a scalar to a marked uniform binding, but it can't capture
-a rack: move
-the <code>maximum</code> into it as <code>let top = maximum(x[&lt;0&gt;])</code>, run, and read the error.
-Then restore the reduction outside the block. A reduction or extraction is the
-explicit boundary from a rack to a scalar.</p>
-<p>Slow code can't hold a rack at all, so this separate example is rejected:</p>
+<p>Add a third call to <code>play(score, first)</code> before the return in <code>main</code>. The best score stays at 9 and both counts rise to 3, so the result changes from <code>922</code> to <code>933</code>.</p>
+<p>Replace <code>slow { games &lt;- games + 1; }</code> with <code>games &lt;- games + 1</code>. Kambr rejects the update because vector code can’t access module state.</p>
+<p>Scalar code can’t take a rack as an argument. Use a reduction such as <code>maximum</code> to pass a single value across the boundary.</p>
 <pre class="code code-kambr"><code><span class="tok-keyword">slow</span> <span class="tok-function">total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">return</span> <span class="tok-number">0.0</span>
 
 <span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">return</span> <span class="tok-number">0</span>
 </code></pre>
-<h2 id="11-proved-or-refused">11. Proved or refused</h2>
-<p>The target menu selects a profile, and each profile has different rules for compiled programs. Physical profiles keep each rack in one register without calls or spills, and WebAssembly keeps each rack as a single <code>v128</code> and only executes the virtual instructions listed by the profile. Note that Kambr doesn't yet have a vector sine:</p>
+<h2 id="11-when-kambr-rejects-an-operation">11. When Kambr rejects an operation</h2>
+<p>Kambr fails the build when it can’t compile a vector operation to SIMD. Run this program and open <strong>Messages</strong>. The compiler rejects <code>sin</code> because the target lacks a vector implementation.</p>
+<span data-playground-target="x86-avx2" hidden></span>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">wave</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">sin</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Run this and see the message about unsupported operations, then edit and replace <code>sin(values)</code> with <code>abs(values)</code> and run. Now it compiles and Code shows the vector instruction. A C compiler with a sine of every lane might just call scalar sinf once for each lane and continue, more slowly, but Kambr stops and tells you what it can't compile.</p>
+<p>Replace <code>sin(values)</code> with <code>abs(values)</code> and run again. Open <strong>Code</strong> to see the vector instruction.</p>
 <h2 id="12-bits">12. Bits</h2>
-<p>Racks hold integers too. A <code>u8s</code> rack holds sixteen bytes, and here each byte
-is one row of an 8 by 8 board, with its bits as the row's cells.
-<code>shift_bits_left</code> and <code>shift_bits_right</code> move every row's bits one cell east
-or west at once, and <code>repeat</code> runs its body a fixed number of times.</p>
+<p>Each byte holds one row of the board. Each bit represents a cell. The two shifts spread the fill east and west across every row, and <code>bit_and</code> keeps it out of walls.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-kambr"><code><span class="tok-comment">~~ One step of a flood fill on an 8 by 8 board, a row to each byte lane:</span>
-<span class="tok-comment">~~ every reached cell spreads to its east and west neighbours that are open.</span>
-<span class="tok-keyword">scratch</span> <span class="tok-function">spread</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">reached</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">open</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">spread</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">reached</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">open</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">east</span> <span class="tok-operator">=</span> <span class="tok-function">shift_bits_left</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">reached</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">1</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">west</span> <span class="tok-operator">=</span> <span class="tok-function">shift_bits_right</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">reached</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">1</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-function">bit_and</span><span class="tok-punctuation-bracket">(</span><span class="tok-function">bit_or</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">reached</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-function">bit_or</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">east</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">west</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">open</span><span class="tok-punctuation-bracket">)</span>
@@ -430,16 +354,9 @@ or west at once, and <code>repeat</code> runs its body a fixed number of times.<
   <span class="tok-function">flood</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">start</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">open</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">filled</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">filled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Result: <code>main returned 15</code>. The fill starts at bit 3 of the first row, and bit
-4 is a wall, so it spreads west to bits 0 to 3. Change the first byte in
-<code>open</code> from <code>239</code> to <code>255</code> and run, and Result becomes <code>main returned 255</code>
-because the fill reaches the whole row. Lanes shows sixteen decimal byte
-values, one per lane, and each shift updates all sixteen at once.</p>
+<p>The first row has a wall at bit 4, so the fill reaches only bits 0 through 3. Change the first byte of <code>open</code> from <code>239</code> to <code>255</code> and run. With the wall gone, the first row fills and the result changes from <code>15</code> to <code>255</code>.</p>
 <h2 id="13-scalar-and-vector-instructions">13. Scalar and vector instructions</h2>
-<p>Each trip through this loop reads four words. The rack calculation
-updates four lanes together. Inside <code>slow</code>, a scalar calculation uses
-the second word to update a separate total. Neither calculation
-needs the other's result, so the CPU can work on both at once.</p>
+<p>The vector update and the scalar rotation use the same input but neither needs the other’s result. Kambr can interleave their instructions to keep the CPU busy.</p>
 <span data-playground-target="x86-sse2" hidden></span>
 <span data-playground-starter hidden></span>
 <pre class="code code-kambr"><code><span class="tok-keyword">run</span> <span class="tok-function">mix</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">input</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">n</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
@@ -459,56 +376,29 @@ needs the other's result, so the CPU can work on both at once.</p>
   <span class="tok-function">mix</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">data</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">out</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">8</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">+</span> <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">4</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>With <code>x86-sse2</code> selected, open <strong>Code</strong>. Switch between <strong>Source
-order</strong> and <strong>Interleaved</strong>. The highlights show which instructions
-changed position. In source order, <code>paddd</code> and <code>pxor</code> finish the rack
-update before the scalar add. Interleaving puts the scalar rotate
-(<code>rol</code>) between them. Both orders return 186.</p>
-<p>Change the rotation from 3 to 2 and run again. The result falls to 66,
-but the rows under <strong>Lanes</strong> stay the same. A <code>slow</code> block can read
-the input directly. It can't read individual lanes from <code>v</code>.</p>
+<p>With <code>x86-sse2</code> selected, open <strong>Code</strong> and switch between <strong>Source order</strong> and <strong>Interleaved</strong>. Watch the scalar <code>rol</code> move between <code>paddd</code> and <code>pxor</code>. Both schedules return <code>186</code>.</p>
+<p>Change the rotation from <code>3</code> to <code>2</code> and run. The result drops to <code>66</code>. <strong>Lanes</strong> stays the same because only the scalar calculation changed.</p>
 <h2 id="reading-kambr">Reading Kambr</h2>
-<p>Kambr takes much of its look from functional languages such as OCaml, Haskell,
-Elm and Erlang, and its layout from Python.</p>
 <h3 id="layout">Layout</h3>
-<p>A line ending in <code>:</code> opens the lines indented below it, as in Python, for
-function and control-flow bodies, and tabs aren't allowed. Braces enclose pack
-and record fields, stack constructors and <code>slow { ... }</code> blocks. In a slow
-block, multiline statements are indented and inline statements use
-semicolons, and the last expression is the block's value unless a semicolon
-discards it.</p>
+<p>A colon at the end of a line opens an indented block. Write <code>~~</code> for a line comment or wrap a block comment in <code>(*</code> and <code>*)</code>.</p>
 <h3 id="types-after-identifiers">Types after identifiers</h3>
-<p><code>values: f32s</code> reads "values, of type <code>f32s</code>", in the order of Python's type
-hints, TypeScript, Rust and the ML family, where C writes <code>float values</code>. The
-result type follows <code>-&gt;</code>, as in <code>slow main() -&gt; i32:</code>, and the plural spelling
-is a rack: <code>f32</code> is one float and <code>f32s</code> a register of them.</p>
+<p>Write the type after the name, as in <code>x: f32</code>. The arrow in <code>main() -&gt; i32</code> gives the return type.</p>
 <h3 id="bindings-and-locations">Bindings and locations</h3>
-<p><code>let</code> binds a name to a value once, as in OCaml and Haskell, or <code>const</code> in
-JavaScript. A location is created with <code>:=</code> and changed with <code>&lt;-</code>, which come
-from Pascal, ALGOL and OCaml. Keeping both apart from <code>=</code> means <code>=</code> is always
-a comparison, so <code>if i % 2 = 0:</code> tests equality where C would write <code>==</code>.</p>
+<p>Use <code>let</code> for a fixed value, <code>:=</code> to create a variable and <code>&lt;-</code> to update it.</p>
 <h3 id="conditional-expressions">Conditional expressions</h3>
-<p><code>if v &gt; w then v - w else w - v</code> is an expression with a value, like C's
-<code>v &gt; w ? v - w : w - v</code> or OCaml's and Haskell's <code>if ... then ... else</code>. A
-statement <code>if</code> with a colon and a body is the ordinary kind.</p>
+<p><code>if test then a else b</code> selects a value. With a lane mask, Kambr evaluates both sides and selects a result for each lane.</p>
 <h3 id="the-marks">The marks</h3>
-<div class="table-scroll"><table><thead><tr><th>Mark</th><th>Read it as</th><th>Familiar from</th></tr></thead><tbody>
-<tr><td><code>&lt;x&gt;</code>, <code>&lt;x: f32&gt;</code></td><td>"the uniform <code>x</code>", the same in every lane</td><td>Kambr's own: angle brackets around a scalar</td></tr>
-<tr><td><code>#valid</code></td><td>"the tine <code>valid</code>", a mask of lanes</td><td>Kambr's own: the <code>#</code> is drawn like a mask with open lanes</td></tr>
-<tr><td><code>| moved &lt;| e</code></td><td>"<code>e</code> flows into <code>moved</code>"</td><td><code>&lt;|</code> is backward application in Elm and F#, the mirror of <code>|&gt;</code></td></tr>
-<tr><td><code>| #valid =&gt; rooted</code></td><td>"where <code>#valid</code>, take <code>rooted</code>"</td><td>the cases of OCaml's and Haskell's <code>match</code> and <code>case</code>, and the arms of Rust's <code>match</code></td></tr>
-<tr><td><code>_</code></td><td>"every other lane"</td><td>the wildcard pattern of OCaml, Haskell, Rust and Erlang</td></tr>
-<tr><td><code>~~</code></td><td>"a comment to the end of the line"</td><td>Kambr's own, like <code>//</code> in C. <code>(* ... *)</code> is a block comment, as in OCaml and Pascal</td></tr>
+<div class="table-scroll"><table><thead><tr><th>Mark</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>&lt;x&gt;</code>, <code>&lt;x: f32&gt;</code></td><td>All lanes share the uniform value <code>x</code>.</td></tr>
+<tr><td><code>#valid</code></td><td>A tine names a mask of lanes.</td></tr>
+<tr><td><code>| moved &lt;| e</code></td><td>Bind the fused stage <code>e</code> to <code>moved</code>.</td></tr>
+<tr><td><code>| #valid =&gt; rooted</code></td><td>Use <code>rooted</code> in the lanes that match <code>#valid</code>.</td></tr>
+<tr><td><code>_</code></td><td>Match every remaining lane.</td></tr>
 </tbody></table>
 </div><h3 id="brackets">Brackets</h3>
-<p><code>[4]f32</code> is an array of four floats, written before the element type as in
-Go, and <code>[]f32</code> is a view of any number of them. <code>[1.0, 2.0]</code> is an array
-literal, and <code>[0.0; 4]</code> is four copies of <code>0.0</code>, as in Rust. <code>x[&lt;i&gt;]</code> with a
-uniform index loads a rack of consecutive elements, and <code>x[i]</code> in slow code
-reads one.</p>
+<p><code>[4]f32</code> holds four floats. <code>[]f32</code> gives a view of any number of floats. Write <code>[1.0, 2.0]</code> for an array literal or <code>[0.0; 4]</code> for four zeros. A uniform index in <code>x[&lt;i&gt;]</code> loads a rack of consecutive elements. In scalar code, <code>x[i]</code> reads one element.</p>
 <h2 id="ligatures">Ligatures</h2>
-<p>If you're using a programming font with ligatures, like the one on this site (JetBrains Mono), Fira Code or Cascadia Code, these operators <code>-&gt;</code>, <code>&lt;-</code>, <code>=&gt;</code>, <code>&lt;|</code> and <code>~~</code> will be drawn as such, but the raw characters are still stored in the file.</p>
-<p>The negative uniform literal begins with the same two characters as assignment, so all of these fonts will draw <code>&lt;-1.0&gt;</code> as an arrow followed by <code>1.0&gt;</code>. The playground knows that <code>&lt;-1.0&gt;</code> is a uniform and turns off the ligatures inside of them, so the literal is left raw, but <code>total &lt;- total</code> will get the arrow. If you're in an editor that doesn't have that rule, <code>&lt; -1.0&gt;</code> (with a space) is equivalent and will be drawn normally. If you flip the Ligatures switch next to the target menu you can see the raw characters, for pasting code into an editor that handles it differently.</p>
+<p>Some fonts join <code>&lt;-</code> into an arrow even inside a negative uniform such as <code>&lt;-1.0&gt;</code>. Add a space as in <code>&lt; -1.0&gt;</code> or switch off ligatures to see the individual characters.</p>
 </article>
     </main>
 

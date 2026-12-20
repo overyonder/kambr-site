@@ -440,16 +440,11 @@ pre.code code {
 }
 
 .layout-home .site-header {
-  position: sticky;
-  top: 0;
   display: block;
   align-self: start;
   padding: var(--edge);
   padding-right: 0;
   border: 0;
-  max-height: 100dvh;
-  overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 .layout-home .site-header h1 { margin: 0; }
@@ -468,8 +463,8 @@ pre.code code {
 
 .fjord {
   display: block;
-  width: 110%;
-  margin: 1rem -5% .8rem;
+  width: 100%;
+  margin: 1rem 0 .8rem;
   height: auto;
 }
 
@@ -520,6 +515,12 @@ pre.code code {
 .layout-home .content > h2:first-child {
   margin-top: 0;
   font-size: clamp(1.45rem, 5.2cqi, 2.375rem);
+}
+.layout-home pre.code {
+  white-space: pre-wrap;
+}
+.layout-home pre.code code {
+  overflow-wrap: anywhere;
 }
 .layout-home .site-footer { grid-column: 1/-1; }
 
@@ -697,12 +698,9 @@ pre.code code {
 @media (max-width: 58rem) {
   .layout-home { display: block; }
   .layout-home .site-header {
-    position: static;
     display: grid;
     grid-template-columns: 1fr 1fr;
     padding: var(--edge) var(--edge) 0;
-    max-height: none;
-    overflow: visible;
     max-width: calc(var(--measure) + 2 * var(--edge));
     margin: auto;
     gap: 1.25rem;

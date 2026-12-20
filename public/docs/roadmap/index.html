@@ -20,7 +20,7 @@
   <link rel="preload" href="/fonts/yonder-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/tokens.css?v=016188c2">
-  <link rel="stylesheet" href="/styles/components.css?v=bb65c2d3">
+  <link rel="stylesheet" href="/styles/components.css?v=9055f04e">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Compiler roadmap | Kambr","name":"Compiler roadmap | Kambr","description":"Kambr's roadmap for native and WebAssembly coverage, language syntax, editor tooling, package releases and the release checks for each feature.","url":"https://kambr.over-yonder.tech/docs/roadmap/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -76,7 +76,7 @@
 </nav>
     <main class="content">
 <h1 id="roadmap">Roadmap</h1>
-<p>This is the roadmap of what we are planning to work on next. <a href="/docs/changelog/">The changelog</a> is where the work is recorded once it has landed and <a href="/docs/goals/">the goals</a> are where the requirements for each change are.</p>
+<p>We’re extending CPU support and C interoperation before we start on GPU targets. See the <a href="/docs/changelog/">changelog</a> for released features and the <a href="/docs/goals/">language goals</a> for the compiler guarantees.</p>
 <h2 id="capabilities-and-coverage">Capabilities and coverage</h2>
 <h3 id="native-runs">Native runs</h3>
 <p>Counted x86 loops now cover integer views and straight-line scalar
@@ -156,9 +156,9 @@ over rack results, scatter, compression and expansion.</p>
 <h3 id="playground-projects">Playground projects</h3>
 <p>The tutorial and single-file compiler will be extended to grow persistent projects, shareable links, multiple files, and explicit compiler version selection. The interactive lessons will remain reproducible examples, rather than a separate dialect of the language.</p>
 <h3 id="tree-sitter-packages">Tree-sitter packages</h3>
-<p>The grammar is published on npm, PyPI and crates.io and CI builds with SwiftPM with Foundation available, in addition to the npm, Python, Rust and Go package checks. We will maintain the ability to install from each of these registries and release syntax changes in lockstep with the compiler. Generated bindings, comments, queries and version metadata will continue to come from the same current grammar revision.</p>
+<p>We plan to release syntax changes alongside the compiler. The npm, Python, Rust, Go and Swift bindings, queries and version metadata all need to come from the same grammar revision.</p>
 <h2 id="release-checks">Release checks</h2>
-<p>The transition from "capability is unsupported" to "capability is supported" occurs when:</p>
+<p>We require all of these checks before we mark a capability as supported.</p>
 <ul>
 <li>the specification defines the types and semantics of the capability</li>
 <li>the compiler provides diagnostics with source location for invalid and malformed uses</li>

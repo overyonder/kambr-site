@@ -158,9 +158,6 @@ async function start(root: HTMLElement): Promise<void> {
       target.value = "wasm-simd128";
     }
     schedule.value = "balanced";
-    required<HTMLElement>(root, "[data-target-note]").textContent = wholeProgram
-      ? "WebAssembly supports general runs. On x86 you can also compare instruction order in integer view runs. Results come from Kambr’s interpreter."
-      : "Inspect vector code for SSE2, AVX2, AVX-512, NEON or WebAssembly. Results come from Kambr's interpreter.";
     history.replaceState(null, "", `#lesson-${lessonIndex + 1}`);
     highlight();
     if (ready) void compile();

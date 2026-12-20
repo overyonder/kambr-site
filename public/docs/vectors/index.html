@@ -20,7 +20,7 @@
   <link rel="preload" href="/fonts/yonder-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/tokens.css?v=016188c2">
-  <link rel="stylesheet" href="/styles/components.css?v=bb65c2d3">
+  <link rel="stylesheet" href="/styles/components.css?v=9055f04e">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Vectors cheat sheet | Kambr","name":"Vectors cheat sheet | Kambr","description":"CPU and GPU vector terminology explained with diagrams: lanes, masks, gather, shuffle, splat, reductions, warps, memory access and execution costs.","url":"https://kambr.over-yonder.tech/docs/vectors/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
@@ -76,11 +76,11 @@
 </nav>
     <main class="content">
 <h1 id="vectors-cheat-sheet">Vectors cheat sheet</h1>
-<p>Vector operations are operations which work on multiple values at once. This page describes the terminology for such operations, first as applied to CPU registers and then to GPU threads. (See the <a href="/docs/glossary/">language glossary</a> for Kambr's terminology, and see <a href="/docs/primitives-operations-and-targets/">primitives, operations, and targets</a> for what Kambr implements. Kambr's <a href="/docs/gpu/">GPU profiles</a> are currently a design.) Examples are given using 4-lane vectors, so that you can follow the values. A vector operation is a function which performs the same operation on multiple values. For example, on the CPU, an operation of adding two 4-byte values together might be performed by adding each byte together to produce a 4-byte result</p>
-<p><a href="#cpu">CPU</a> · <a href="#gpu">GPU</a></p>
+<p>A single vector instruction can add two rows of numbers in parallel. Each position in a row is a <strong>lane</strong>. Add <code>[1, 2, 3, 4]</code> to <code>[10, 20, 30, 40]</code> and the four lanes give <code>[11, 22, 33, 44]</code>.</p>
+<p><a href="#cpu">CPU</a> · <a href="#gpu">GPU</a> · <a href="/docs/glossary/">Kambr glossary</a> · <a href="/docs/primitives-operations-and-targets/">Supported operations</a> · <a href="/docs/gpu/">Proposed GPU profiles</a></p>
 <h2 id="cpu">CPU</h2>
 <h3 id="values-lanes-and-registers">Values, lanes and registers</h3>
-<p>A vector register is a row of cells. Each cell can have an element in it. An instruction can act on the whole row. In a 256-bit register you can have eight 32-bit floats, sixteen 16-bit ints, thirty-two 8-bit ints, etc.</p>
+<p>A vector register holds a fixed number of bits. The element type determines how many lanes fit. A 256-bit register holds eight 32-bit floats, sixteen 16-bit integers or thirty-two bytes.</p>
 <figure class="diagram diagram-vector-ops">
 <div class="diagram-scroll" tabindex="0" role="region" aria-label="CPU lane operations, scroll horizontally on a narrow screen">
 <svg viewBox="0 0 680 284" role="img" aria-labelledby="vector-basic-title vector-basic-desc">
@@ -127,7 +127,7 @@
 </div>
 <p>Arch refs: <a href="https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html">Intel intrinsics</a>, <a href="https://arm-software.github.io/acle/neon_intrinsics/advsimd.html">Arm Advanced SIMD</a>, <a href="https://arm-software.github.io/acle/main/acle.html#sve-language-extensions">Arm scalable vectors</a>, <a href="https://docs.riscv.org/reference/isa/unpriv/v-st-ext.html">RISC-V vectors</a>, <a href="https://webassembly.github.io/spec/core/syntax/instructions.html#vector-instructions">WebAssembly vector instructions</a>.</p>
 <h3 id="moving-values-between-lanes">Moving values between lanes</h3>
-<p>Shuffling is a subset of gathering (because it doesn't look in memory), and the indices are used in the same way, but there is a latency and memory usage difference.</p>
+<p>A shuffle uses indices to pick lanes from a register. A gather uses indices to load elements from memory.</p>
 <div class="table-scroll"><table><thead><tr><th>Term</th><th>Meaning and example</th></tr></thead><tbody>
 <tr><td>Broadcast / splat</td><td>Replicate one value, from memory or a register lane: <code>7 → [7,7,7,7]</code>.</td></tr>
 <tr><td>Shuffle / permute</td><td>Select and reorder source lanes, possibly repeating them: <code>[a,b,c,d]</code> with <code>[2,0,3,1]</code> gives <code>[c,a,d,b]</code>.</td></tr>
@@ -274,7 +274,7 @@
 <p>SIMD execution and layout costs are covered in <a href="https://ispc.github.io/perfguide.html">ISPC's performance guide</a>. Kambr's <a href="/docs/backend/">backend</a> has the checked lowering.</p>
 <h2 id="gpu">GPU</h2>
 <h3 id="threads-warps-and-workgroups">Threads, warps and workgroups</h3>
-<p>In a GPU, each thread has its own set of values and there is a set of threads performing lane-parallel work, so the above arithmetic notions of the CPU also apply to the GPU in terms of the values in each lane. A GPU shuffle is the operation of exchanging values among the threads, similar to a CPU register shuffle but with additional restrictions on participation.</p>
+<p>On a GPU, each thread holds its own values. A shuffle exchanges values between threads. Each shuffle has its own participation rules.</p>
 <figure class="diagram diagram-vector-ops">
 <div class="diagram-scroll" tabindex="0" role="region" aria-label="GPU thread hierarchy, scroll horizontally on a narrow screen">
 <svg viewBox="0 0 680 264" role="img" aria-labelledby="vector-gpu-title vector-gpu-desc">
