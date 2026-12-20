@@ -1,11 +1,11 @@
 <h1><span class="wordmark">Kambr</span><img src="{{asset:images/logo.svg}}" alt="" width="561" height="108"></h1>
 <img class="fjord" src="{{asset:images/aurora.png}}" alt="" width="1700" height="840" fetchpriority="high">
-<p class="home-intro">Write SIMD kernels knowing the compiler checks vectorisation. It emits vector instructions for your target or gives an error naming any unsupported operation.</p>
+<p class="home-intro"><strong>Kambr is a language and compiler that does for speed what Rust does for safety.</strong> It guarantees that vector operations compile to SIMD instructions or the build fails. You mark scalar code with <code>slow</code>.</p>
 
 
-## Checked vectorisation
+## No scalar fallbacks
 
-Eight AVX2 f32 lanes take square roots of non-negative numbers and return zero for negatives. Click any input to change it.
+A SIMD instruction operates on several values at once. On AVX2, `safe_root` takes eight numbers in one register. It returns their square roots, or zero for negative inputs. If Kambr can’t vectorise a step, it rejects the code. Click any input to change it.
 
 <figure class="root-demo">
 <figcaption><strong>safe_root</strong> <span>AVX2 · 8 × f32</span></figcaption>
@@ -44,7 +44,7 @@ run roots(input: stack Samples, output: stack Samples) -> stack Samples:
 <section class="home-proof" aria-labelledby="scalar-and-vector-instructions-in-one-loop">
 <div>
 <h2 id="scalar-and-vector-instructions-in-one-loop">Four checksums in one pass</h2>
-<p>To test our x86 scheduler on real work, we wrote a separate Kambr version of <a href="https://archivist.over-yonder.tech/hashing">Archivist’s four checksums</a>. Interleaving independent instructions lets one CPU thread do other work while a result is pending, dropping the median from 97.1 to 76.0 ms.</p>
+<p>To test our x86 scheduler on real work, we wrote a separate Kambr version of <a href="https://archivist.over-yonder.tech/hashing">Archivist’s four checksums</a>. Interleaving independent instructions lets one CPU thread do other work while waiting for a result, dropping the median time from 97.1 to 76.0 ms.</p>
 <p><a href="/docs/playground/#lesson-13">Try both schedules in lesson 13</a> · <a href="/docs/comparisons/#four-checksums-in-one-pass">See the benchmark</a></p>
 </div>
 <figure class="checksum-chart">
