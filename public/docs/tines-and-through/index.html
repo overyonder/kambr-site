@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tines, through and sweeps | Rake</title>
-  <meta name="description" content="How a Rake rake chooses values lane by lane without branches: tines define masks, through blocks compute under them, and a sweep chooses each result.">
-  <link rel="canonical" href="https://rake-lang.org/docs/tines-and-through/">
-  <meta property="og:title" content="Tines, through and sweeps | Rake">
-  <meta property="og:description" content="How a Rake rake chooses values lane by lane without branches: tines define masks, through blocks compute under them, and a sweep chooses each result.">
-  <meta property="og:url" content="https://rake-lang.org/docs/tines-and-through/">
+  <title>Tines, through and sweeps | Kambr</title>
+  <meta name="description" content="How a comb selects values without branching. Tines define masks, through blocks calculate under each mask and a sweep picks one result per lane.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/tines-and-through/">
+  <meta property="og:title" content="Tines, through and sweeps | Kambr">
+  <meta property="og:description" content="How a comb selects values without branching. Tines define masks, through blocks calculate under each mask and a sweep picks one result per lane.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/tines-and-through/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Tines, through and sweeps | Rake","name":"Tines, through and sweeps | Rake","description":"How a Rake rake chooses values lane by lane without branches: tines define masks, through blocks compute under them, and a sweep chooses each result.","url":"https://rake-lang.org/docs/tines-and-through/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Tines, through and sweeps | Kambr","name":"Tines, through and sweeps | Kambr","description":"How a comb selects values without branching. Tines define masks, through blocks calculate under each mask and a sweep picks one result per lane.","url":"https://kambr.over-yonder.tech/docs/tines-and-through/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,7 +68,7 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
@@ -77,9 +76,9 @@
 <h1 id="tines-through-and-sweeps">Tines, through and sweeps</h1>
 <p>A tine selects lanes, a through block computes under that mask, and the
 sweep chooses the value that leaves each lane.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
+<pre class="code code-kambr"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 
-<span class="tok-keyword">rake</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<span class="tok-keyword">comb</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">into</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
@@ -100,18 +99,18 @@ sweep chooses the value that leaves each lane.</p>
     <span class="tok-variable">total</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">total</span> <span class="tok-operator">+</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-bracket">[</span><span class="tok-variable">i</span><span class="tok-punctuation-bracket">]</span>
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">total</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>A rake's body has any setup bindings, any local tines, at least one through
+<p>A comb's body has any setup bindings, any local tines, at least one through
 block, and its final sweep, in that order. Global tines are defined outside
-the rake. Rakes compile on SSE2, AVX2, AVX-512, NEON and WebAssembly. The
+the comb. Combs compile on SSE2, AVX2, AVX-512, NEON and WebAssembly. The
 example uses <code>f32s</code>, and the development compiler also accepts <code>i32s</code> and <code>u32s</code>
 results with <a href="/docs/primitives-operations-and-targets/#integer-racks">the native integer operation subset</a>.
-A scratch, rake or run can call one.</p>
+A scratch, comb or run can call one.</p>
 <h2 id="tines">Tines</h2>
 <p><code>tine #valid(values: f32s) means values &gt;= &lt;0.0&gt;</code> creates a named, reusable predicate with an explicit value. The operation of <code>#valid(values)</code> on an input results in a lane-wise Boolean computation. Global tines have no external values and no associated runtime mask. All arguments have types, including the uniform parameters enclosed in angle brackets and their arguments.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">at_least</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">limit</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">x</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">limit</span><span class="tok-operator">&gt;</span></span>
+<pre class="code code-kambr"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">at_least</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">limit</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">x</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">limit</span><span class="tok-operator">&gt;</span></span>
 <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-tag">#</span><span class="tok-tag">at_least</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">x</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 
-<span class="tok-keyword">rake</span> <span class="tok-function">clipped_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<span class="tok-keyword">comb</span> <span class="tok-function">clipped_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">into</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">sweep</span><span class="tok-punctuation-delimiter">:</span>
@@ -119,14 +118,14 @@ A scratch, rake or run can call one.</p>
     <span class="tok-operator-flow">|</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">gaps</span> <span class="tok-operator-flow">=&gt;</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 </code></pre>
 <p>Global tines can reference other global tines (including later ones in the same file), but not recursively. Argument expressions may only contain pure field and arithmetic expressions, and not ordinary function calls.</p>
-<p>A rake may also contain local tines, e.g. <code>tine #valid means values &gt;= &lt;0.0&gt;</code> which refer directly to the inputs or setup bindings of that rake, and is invoked without arguments as <code>#valid</code>. Local tines may only reference earlier local tines. A predicate is a combination of comparisons and tines joined by not, and, and or.</p>
+<p>A comb may also contain local tines, e.g. <code>tine #valid means values &gt;= &lt;0.0&gt;</code> which refer directly to the inputs or setup bindings of that comb, and is invoked without arguments as <code>#valid</code>. Local tines may only reference earlier local tines. A predicate is a combination of comparisons and tines joined by not, and, and or.</p>
 <p><code>#valid(values) gaps</code> computes the complement of the tine, all the lanes without the tine. Parenthesis reverses the order of the mask, e.g. <code>(#positive or #negative) gaps</code>. This may seem counterintuitive as you could interpret the gaps of <code>x &gt;= &lt;0.0&gt;</code> to mean <code>x &lt; &lt;0.0&gt;</code>. However, the gaps function reverses the Boolean mask, not the comparison, so a NaN that does not satisfy either comparison will still be a member of the gaps.</p>
 <h2 id="through-blocks">Through blocks</h2>
 <p><code>through #valid(values) into rooted:</code> evaluates the roots in the selected lanes and stores them in rooted. Otherwise, the lanes are not defined. The compiler allows reading them later if and only if the mask implies the original mask. Reading rooted through <code>#valid(values) gaps</code> (moving the undefined lanes into the selected lane with a shuffle) is a compile error.</p>
 <p>The header can be a local tine, a global application or a parenthesized compound predicate: <code>through (#valid and #large gaps)</code>. If you provide a fallback such as <code>else &lt;0.0&gt;</code>, then you define the inactive lanes for any subsequent use, where the binding will be treated as a full rack for any mask.</p>
 <p>The body is any combination of lets and fused bindings, followed by an expression for the result. It may not use assignments, loops, non-intrinsic function calls, lane reduction, scan or %.</p>
-<p>The bindings declared in the body are local to it. The identifier after into is part of the enclosing rake.</p>
-<p>Inactive lanes do not execute. They can neither produce a fault due to an invalid operand nor raise an fp exception nor have any other effect through their through body. They are simply skipped by <code>rakec --interpret</code>.</p>
+<p>The bindings declared in the body are local to it. The identifier after into is part of the enclosing comb.</p>
+<p>Inactive lanes do not execute. They can neither produce a fault due to an invalid operand nor raise an fp exception nor have any other effect through their through body. They are simply skipped by <code>kambrc --interpret</code>.</p>
 <p>For vector backends, all the lanes are evaluated; thus, the operands of inactive lanes are replaced by benign values just before each operation that could possibly raise an exception, and then the results are selected:</p>
 <div class="table-scroll"><table><thead><tr><th>Operation</th><th>Benign operands in inactive lanes</th></tr></thead><tbody>
 <tr><td><code>sqrt</code></td><td><code>1.0</code></td></tr>
@@ -138,10 +137,10 @@ A scratch, rake or run can call one.</p>
 </div>
 <p>Each replacement is recorded in the native IR, and the IR verifier forbids use of an exception-capable operation under a mask where not all operands have been replaced. WebAssembly has no fp exception state, so on <code>wasm-simd128</code> the compiler never replaces any operand and the final selection simply discards the value of inactive lanes. Memory accesses are masked on all targets.</p>
 <h2 id="sweeps">Sweeps</h2>
-<pre class="code code-rake"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">high</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">scores</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">scores</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">90.0</span><span class="tok-operator">&gt;</span></span>
+<pre class="code code-kambr"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">high</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">scores</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">scores</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">90.0</span><span class="tok-operator">&gt;</span></span>
 <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">pass</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">scores</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">scores</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">50.0</span><span class="tok-operator">&gt;</span></span>
 
-<span class="tok-keyword">rake</span> <span class="tok-function">grade</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">scores</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<span class="tok-keyword">comb</span> <span class="tok-function">grade</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">scores</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">high</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">scores</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">into</span> <span class="tok-variable">top</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">3.0</span><span class="tok-operator">&gt;</span></span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">pass</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">scores</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">into</span> <span class="tok-variable">middle</span><span class="tok-punctuation-delimiter">:</span>
@@ -166,7 +165,7 @@ A scratch, rake or run can call one.</p>
 <p>Backends realize the sweep by using vector selection. The temporary results are inaccessible from the checked source and cannot be used as fallback on inactive lanes.</p>
 <h2 id="intermediate-and-final-fallbacks">Intermediate and final fallbacks</h2>
 <p>The optional <code>else</code> part of a through block fills inactive lanes in its intermediate rack. The <code>_</code> part of the sweep is optional and provides a final result for each lane not selected by the earlier arms, so they have different scopes even if both are zero.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">rake</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">comb</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span> <span class="tok-keyword">else</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span> <span class="tok-keyword">into</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
@@ -205,7 +204,8 @@ A scratch, rake or run can call one.</p>
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

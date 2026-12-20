@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The compiler backend | Rake</title>
-  <meta name="description" content="How rakec lowers native CPU and WebAssembly code, checks objects and separates its planned GPU lane mapping from NVIDIA's physical allocation.">
-  <link rel="canonical" href="https://rake-lang.org/docs/backend/">
-  <meta property="og:title" content="The compiler backend | Rake">
-  <meta property="og:description" content="How rakec lowers native CPU and WebAssembly code, checks objects and separates its planned GPU lane mapping from NVIDIA's physical allocation.">
-  <meta property="og:url" content="https://rake-lang.org/docs/backend/">
+  <title>The compiler backend | Kambr</title>
+  <meta name="description" content="How kambrc lowers native CPU and WebAssembly code, checks objects and separates its planned GPU lane mapping from NVIDIA's physical allocation.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/backend/">
+  <meta property="og:title" content="The compiler backend | Kambr">
+  <meta property="og:description" content="How kambrc lowers native CPU and WebAssembly code, checks objects and separates its planned GPU lane mapping from NVIDIA's physical allocation.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/backend/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The compiler backend | Rake","name":"The compiler backend | Rake","description":"How rakec lowers native CPU and WebAssembly code, checks objects and separates its planned GPU lane mapping from NVIDIA's physical allocation.","url":"https://rake-lang.org/docs/backend/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The compiler backend | Kambr","name":"The compiler backend | Kambr","description":"How kambrc lowers native CPU and WebAssembly code, checks objects and separates its planned GPU lane mapping from NVIDIA's physical allocation.","url":"https://kambr.over-yonder.tech/docs/backend/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/" aria-current="page">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,14 +68,14 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
     <main class="content">
 <h1 id="the-backend">The backend</h1>
-<p>This page documents the process of <code>rakec</code> transforming source to machine code and which check of the requirements from <a href="/docs/goals/">the goals</a> happens at which stage.</p>
-<h2 id="scratches-and-rakes">Scratches and rakes</h2>
+<p>This page documents the process of <code>kambrc</code> transforming source to machine code and which check of the requirements from <a href="/docs/goals/">the goals</a> happens at which stage.</p>
+<h2 id="scratches-and-combs">Scratches and combs</h2>
 <pre class="code code-text"><code>source
   -&gt; layout check, lexer and layout tokens, parser       the AST
   -&gt; type checker                                        types, capabilities and lane coverage
@@ -92,12 +91,12 @@
   -&gt; object verifier                                     the disassembled object
 </code></pre>
 <p>The checker requires a type rule and support on the selected profile.
-For example, it rejects <code>fma</code> on SSE2. <code>rakec --print-capabilities</code>
+For example, it rejects <code>fma</code> on SSE2. <code>kambrc --print-capabilities</code>
 lists partial support too, including which profiles compile integer
 view runs. <code>test/capability_profile_test.sh</code> compares that report
 with the fixtures compiled for each profile.</p>
 <p>The type checker instantiates global tines with typed arguments. It uses a Boolean decision diagram to prove that partial through result values are always used within their mask, and that the sweep covers all lanes. Comparison is considered as independent Boolean atoms, so there is no need to assume numeric identities (which would not hold for NaNs) to complement a mask with gaps. Cross-lane operations require fully defined operands.</p>
-<p>Native lowering compiles a scratch or rake to typed SSA, inlining its calls to other scratches and rakes. The IR verifier ensures that all values are defined once before use, that types of operands match, that all fused regions are contiguous and pure, and that there is always exactly one terminator per basic block. When floating-point exceptions are present on the profile, it verifies that all exceptionable operations under a mask have substituted inactive operands. The command <code>--emit-native-ir</code> outputs the IR after optimisation. For the advance scratch of <a href="/docs/fused-bindings/">fused bindings</a>, on <code>x86-avx2</code>:</p>
+<p>Native lowering compiles a scratch or comb to typed SSA, inlining its calls to other scratches and combs. The IR verifier ensures that all values are defined once before use, that types of operands match, that all fused regions are contiguous and pure, and that there is always exactly one terminator per basic block. When floating-point exceptions are present on the profile, it verifies that all exceptionable operations under a mask have substituted inactive operands. The command <code>--emit-native-ir</code> outputs the IR after optimisation. For the advance scratch of <a href="/docs/fused-bindings/">fused bindings</a>, on <code>x86-avx2</code>:</p>
 <pre class="code code-text"><code>func @advance(%0 : rack&lt;f32&gt; positions, %1 : rack&lt;f32&gt; velocities) -&gt; rack&lt;f32&gt; {
   %2 : rack&lt;f32&gt; = rack.splat f32:0x3f000000
   %4 : rack&lt;f32&gt; = rack.fma %1, %2, %0 {fused=0}
@@ -140,7 +139,7 @@ match the other profiles. The
 <a href="https://cdrdv2-public.intel.com/835757/325383-sdm-vol-2abcd.pdf">Intel</a> and
 <a href="https://documentation-service.arm.com/static/67e40f3398aa3c3b6eea6a85">Arm</a>
 instruction references describe the conversion and rounding instructions.</p>
-<p>SSE2 lacks several integer instructions, so Rake builds them from older ones.
+<p>SSE2 lacks several integer instructions, so Kambr builds them from older ones.
 Unsigned extrema and comparisons XOR bit 31 into copies of both inputs and
 compare those as signed, and AVX2 does the same for unsigned comparisons.
 Unsigned racks keep a distinct IR element through selection, so unsigned
@@ -182,7 +181,7 @@ enters a register kernel.</p>
                                    pipeline above
   -&gt; C emitter                     one C file with a C entry point
   -&gt; clang for wasm32 with SIMD128
-  -&gt; object verifier               scratches, rakes and runs in the object
+  -&gt; object verifier               scratches, combs and runs in the object
 </code></pre>
 <p>The tier checker enforces the <a href="/docs/slow-tier/">slow tier</a>
 rules. A slow block can use the run's uniforms and views but can't
@@ -190,7 +189,7 @@ hold a rack. WebAssembly extracts each block into a scalar helper.
 The <a href="#scheduling-x86-view-runs">x86 scheduler</a> keeps the block in
 the run. Both forms use the same interpreter semantics.</p>
 <p>The same tier IR is compiled into one C unit on native targets:</p>
-<pre class="code code-text"><code>register kernels -&gt; Rake selection and allocation -&gt; opaque GNU assembly ─┐
+<pre class="code code-text"><code>register kernels -&gt; Kambr selection and allocation -&gt; opaque GNU assembly ─┐
 explicit slow code -&gt; scalar C and C ABI declarations ────────────────────┤
                                                                         v
                                                               one native C unit
@@ -202,12 +201,12 @@ explicit slow code -&gt; scalar C and C ABI declarations ───────�
                                                               register-kernel verifier
 </code></pre>
 <p>The platform compiler lowers ordinary slow functions and provides the
-System V AMD64 or AAPCS64 C ABI. Rake selects the instructions for
+System V AMD64 or AAPCS64 C ABI. Kambr selects the instructions for
 register kernels, stack runs and x86 integer view runs. The platform
-compiler treats the assembly as opaque. Rake checks it in the final
+compiler treats the assembly as opaque. Kambr checks it in the final
 object. Slow callers can pass uniform <code>f32</code>, <code>i32</code>, <code>u32</code> and bool
 arguments to register kernels and receive results of the same types.
-For a process entry with parameters, Rake generates an adapter to
+For a process entry with parameters, Kambr generates an adapter to
 <code>int main(int argc, char **argv)</code>.</p>
 <h2 id="profiles">Profiles</h2>
 <p>On x86, an <code>f32s</code> rack and its mask each occupy one XMM register on SSE2, one
@@ -218,7 +217,7 @@ temporaries, AVX2 also needs FMA3, and AVX-512 uses <code>k1</code> for masks wi
 needing AVX-512DQ, BW or VL. Rack, mask and <code>f32</code> arguments follow the System V convention
 in eight SSE-class registers.</p>
 <p>Integer and Boolean uniforms arrive through the C integer argument registers,
-up to six on x86 and eight on AArch64. At entry, Rake moves them into vector
+up to six on x86 and eight on AArch64. At entry, Kambr moves them into vector
 registers, which is the only added scalar instruction, and a Boolean keeps
 only its value bit so that unspecified upper bits can't leak in. The verifier
 checks this entry sequence against the declared register mapping.</p>
@@ -227,7 +226,7 @@ arguments arrive in <code>v0</code> to <code>v7</code>, and rack and <code>f32</
 The allocator uses the 24 caller-saved registers, <code>v0</code> to <code>v7</code> and <code>v16</code> to
 <code>v31</code>.</p>
 <p>On <code>wasm-simd128</code>, a rack is one <code>v128</code> in the WebAssembly virtual machine.
-Rake selects virtual SIMD instructions and locals and leaves physical register
+Kambr selects virtual SIMD instructions and locals and leaves physical register
 allocation to the runtime. The output is C with one <code>wasm_simd128.h</code> intrinsic
 per selected instruction, because some wasm32 toolchains accept only C and
 reject <code>v128</code> operands to inline assembly. A partial store hides its scalar
@@ -245,7 +244,7 @@ selected profile implements the operation. A run may also contain its
 source's uniform address, loop and bounds work, but it never replaces rack
 work with scalar lane loops.</p>
 <h2 id="native-stack-runs">Native stack runs</h2>
-<p>Rake picks the stack run's loop, addresses, full-rack moves, tail, and compaction. Descending passes back all of a rack's replacements, or the compaction's choice and all columns, from a single SSA computation, for re-use and to keep every output in a register until the loop writes it. The tail is descended under its participation mask to avoid arithmetic exceptions by disabled operands. The whole run is a black-box assembly within the native C module; C provides only slow coordination and its ABI.</p>
+<p>Kambr picks the stack run's loop, addresses, full-rack moves, tail, and compaction. Descending passes back all of a rack's replacements, or the compaction's choice and all columns, from a single SSA computation, for re-use and to keep every output in a register until the loop writes it. The tail is descended under its participation mask to avoid arithmetic exceptions by disabled operands. The whole run is a black-box assembly within the native C module; C provides only slow coordination and its ABI.</p>
 <p>Each stack descriptor is an integer register input; each column input or output gets a single loaded pointer. Full rack moves are unaligned vector moves; compact columns are widened by packed extension. SSE2 and NEON tail use count-guarded lane moves; AVX2 uses vmaskmovps; AVX-512F masks each move with <code>k2</code>.</p>
 <p>Compaction maintains a write cursor that never moves past already-read records, so a full rack can be written whole at the cursor without stomping an unread record. A tail only writes chosen lanes.</p>
 <div class="table-scroll"><table><thead><tr><th>Profile</th><th>Selection</th><th>Moving the selected lanes</th><th>Compact columns</th></tr></thead><tbody>
@@ -279,38 +278,38 @@ registers. Scalar instructions own the flags. Stores, bounds checks,
 possible traps, branches, transfers between register classes and
 fused boundaries end a window. The compiler assumes no separation
 between two views, even when their parameter names differ.</p>
-<p><code>--schedule source</code> skips the merge. The <a href="https://github.com/rakelang/rake/tree/main/demo/hashr">Hashr benchmark</a>
+<p><code>--schedule source</code> skips the merge. The <a href="https://github.com/rakelang/kambr/tree/main/demo/hashr">Hashr benchmark</a>
 compares the instructions in the two objects before timing them.</p>
 <h2 id="object-verification">Object verification</h2>
 <p><code>--verify-native</code> disassembles the object, and checks the register kernels against their profile's list of instructions. For a native stack run or x86 view run it checks the entire function,
 including the loop, any saves of callee-saved registers and literal data.</p>
 <ul>
 <li>In an SSE2, AVX2, AVX-512 or NEON register kernel, no calls, no stack, each rack in a single register, no scalar arithmetic on the lanes, only the cross-lane instructions in the select reductions, scans, extractions, insertions, and shuffles, and only the ones selected by the compiler for fused multiply-adds. One checked terminal transfer into eax or <code>w0</code> for integer results.</li>
-<li>On a <code>wasm-simd128</code> scratch or rake, only local, constant and register instructions, no calls, memory or branches.</li>
+<li>On a <code>wasm-simd128</code> scratch or comb, only local, constant and register instructions, no calls, memory or branches.</li>
 <li>On a <code>wasm-simd128</code> run, only direct calls to the helper objects for the explicitly slow blocks, as verified by their object relocations, no C stack, only the selected vector instructions from its source or their documented equivalents, and no more lane operations or loops than declared in the source.</li>
 </ul>
 <p>See <a href="/docs/primitives-operations-and-targets/#verification">primitives, operations, and targets</a> and <a href="/docs/slow-tier/#verification">the slow tier</a> for details.</p>
 <h2 id="ownership">Ownership</h2>
-<p>Rake owns the IR, its rewrites and instruction selection on every profile,
+<p>Kambr owns the IR, its rewrites and instruction selection on every profile,
 and register allocation and assembly on x86 and AArch64. For WebAssembly,
 clang encodes the selected virtual instructions and the runtime assigns
 physical registers. The system toolchain owns object formats, relocations,
-linking and start-up. Rake produces no debug information or exception
+linking and start-up. Kambr produces no debug information or exception
 unwinding.</p>
 <h2 id="planned-gpu-pipeline">Planned GPU pipeline</h2>
 <p>GPU profiles will have lane -&gt; invocation mappings, uniformity and collective participation information as well as existing checked lowering. They will maintain good parallelism with explicit memory and sync effects and not hide a per-thread lane loop like a rack emulator.</p>
-<pre class="code code-text"><code>Physical CPU: Rake selection + allocation -&gt; assembly -&gt; object verification
-WebAssembly: Rake virtual SIMD selection -&gt; object verification -&gt; runtime
-NVIDIA (planned): Rake SIMT mapping -&gt; PTX -&gt; pinned ptxas -&gt; cubin verification
-Vulkan (later): Rake subgroup mapping -&gt; SPIR-V -&gt; driver -&gt; device verification
+<pre class="code code-text"><code>Physical CPU: Kambr selection + allocation -&gt; assembly -&gt; object verification
+WebAssembly: Kambr virtual SIMD selection -&gt; object verification -&gt; runtime
+NVIDIA (planned): Kambr SIMT mapping -&gt; PTX -&gt; pinned ptxas -&gt; cubin verification
+Vulkan (later): Kambr subgroup mapping -&gt; SPIR-V -&gt; driver -&gt; device verification
 </code></pre>
-<p>The proposed <code>nvidia-ptx-sm120a</code> profile supports PTX 8.7 with a 32-lane warp and lowers matrix products to tensor-core <code>mma</code> instructions and compiles a fused region to one kernel. NVIDIA will choose final allocation and instruction scheduling. Rake will check the resulting cubin instructions, control and data flow, and resource usage, failing if it can't recognize them or has insufficient evidence. It will be possible to certify these exact bytes of the resulting artifact. The runtime will only load the verified cubin, and it won't accept an unverified PTX JIT fallback. <a href="/docs/gpu/">The GPU design</a> separates proof obligations from measurements and lists <a href="/docs/gpu/#verification-tests">verification tests</a>.</p>
+<p>The proposed <code>nvidia-ptx-sm120a</code> profile supports PTX 8.7 with a 32-lane warp and lowers matrix products to tensor-core <code>mma</code> instructions and compiles a fused region to one kernel. NVIDIA will choose final allocation and instruction scheduling. Kambr will check the resulting cubin instructions, control and data flow, and resource usage, failing if it can't recognize them or has insufficient evidence. It will be possible to certify these exact bytes of the resulting artifact. The runtime will only load the verified cubin, and it won't accept an unverified PTX JIT fallback. <a href="/docs/gpu/">The GPU design</a> separates proof obligations from measurements and lists <a href="/docs/gpu/#verification-tests">verification tests</a>.</p>
 
     </main>
 <nav class="page-contents" aria-label="On this page">
 <p class="page-contents-title">On this page</p>
 <ul>
-<li><a href="#scratches-and-rakes">Scratches and rakes</a></li>
+<li><a href="#scratches-and-combs">Scratches and combs</a></li>
 <li><a href="#instruction-selection">Instruction selection</a></li>
 <li><a href="#whole-programs">Whole programs</a></li>
 <li><a href="#profiles">Profiles</a></li>
@@ -323,7 +322,8 @@ Vulkan (later): Rake subgroup mapping -&gt; SPIR-V -&gt; driver -&gt; device ver
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

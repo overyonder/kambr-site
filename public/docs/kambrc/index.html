@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The rakec command | Rake</title>
-  <meta name="description" content="The rakec command line: its modes for checking, interpreting, emitting and verifying Rake programs, its options, its environment and its diagnostics.">
-  <link rel="canonical" href="https://rake-lang.org/docs/rakec/">
-  <meta property="og:title" content="The rakec command | Rake">
-  <meta property="og:description" content="The rakec command line: its modes for checking, interpreting, emitting and verifying Rake programs, its options, its environment and its diagnostics.">
-  <meta property="og:url" content="https://rake-lang.org/docs/rakec/">
+  <title>The kambrc command | Kambr</title>
+  <meta name="description" content="The kambrc command line: its modes for checking, interpreting, emitting and verifying Kambr programs, its options, its environment and its diagnostics.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/kambrc/">
+  <meta property="og:title" content="The kambrc command | Kambr">
+  <meta property="og:description" content="The kambrc command line: its modes for checking, interpreting, emitting and verifying Kambr programs, its options, its environment and its diagnostics.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/kambrc/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The rakec command | Rake","name":"The rakec command | Rake","description":"The rakec command line: its modes for checking, interpreting, emitting and verifying Rake programs, its options, its environment and its diagnostics.","url":"https://rake-lang.org/docs/rakec/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The kambrc command | Kambr","name":"The kambrc command | Kambr","description":"The kambrc command line: its modes for checking, interpreting, emitting and verifying Kambr programs, its options, its environment and its diagnostics.","url":"https://kambr.over-yonder.tech/docs/kambrc/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/" aria-current="page">The rakec command</a></li>
+<li><a href="/docs/kambrc/" aria-current="page">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,24 +68,24 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
     <main class="content">
-<h1 id="the-rakec-command">The rakec command</h1>
-<p><code>rakec</code> compiles one <code>.rk</code> file.</p>
-<pre class="code code-sh"><code><span class="tok-function">rakec</span> program.rk                                   <span class="tok-comment"># parse and type-check</span>
-<span class="tok-function">rakec</span> <span class="tok-constant">--interpret</span> program.rk                       <span class="tok-comment"># run main and print its result</span>
-<span class="tok-function">rakec</span> <span class="tok-constant">--interpret</span> program.rk <span class="tok-constant">--</span> alpha <span class="tok-constant">--flag</span>        <span class="tok-comment"># pass process arguments</span>
-<span class="tok-function">rakec</span> <span class="tok-constant">--emit-c</span> <span class="tok-constant">--target</span> x86-avx2 program.rk          <span class="tok-comment"># write program.c</span>
-<span class="tok-function">rakec</span> <span class="tok-constant">--emit-asm</span> <span class="tok-constant">--target</span> x86-avx2 kernels.rk        <span class="tok-comment"># write kernels.s</span>
-<span class="tok-function">rakec</span> <span class="tok-constant">--verify-native</span> <span class="tok-constant">--target</span> wasm-simd128 program.rk  <span class="tok-comment"># write a verified program.o</span>
+<h1 id="the-kambrc-command">The kambrc command</h1>
+<p><code>kambrc</code> compiles one <code>.kambr</code> file.</p>
+<pre class="code code-sh"><code><span class="tok-function">kambrc</span> program.kambr                                   <span class="tok-comment"># parse and type-check</span>
+<span class="tok-function">kambrc</span> <span class="tok-constant">--interpret</span> program.kambr                       <span class="tok-comment"># run main and print its result</span>
+<span class="tok-function">kambrc</span> <span class="tok-constant">--interpret</span> program.kambr <span class="tok-constant">--</span> alpha <span class="tok-constant">--flag</span>        <span class="tok-comment"># pass process arguments</span>
+<span class="tok-function">kambrc</span> <span class="tok-constant">--emit-c</span> <span class="tok-constant">--target</span> x86-avx2 program.kambr          <span class="tok-comment"># write program.c</span>
+<span class="tok-function">kambrc</span> <span class="tok-constant">--emit-asm</span> <span class="tok-constant">--target</span> x86-avx2 kernels.kambr        <span class="tok-comment"># write kernels.s</span>
+<span class="tok-function">kambrc</span> <span class="tok-constant">--verify-native</span> <span class="tok-constant">--target</span> wasm-simd128 program.kambr  <span class="tok-comment"># write a verified program.o</span>
 </code></pre>
 <h2 id="modes">Modes</h2>
 <div class="table-scroll"><table><thead><tr><th>Mode</th><th>Output</th></tr></thead><tbody>
 <tr><td>none</td><td>parses and type-checks the file, and prints a confirmation</td></tr>
-<tr><td><code>--interpret</code></td><td>runs <code>slow main</code> in Rake's executable semantics and prints its result, or the trap</td></tr>
+<tr><td><code>--interpret</code></td><td>runs <code>slow main</code> in Kambr's executable semantics and prints its result, or the trap</td></tr>
 <tr><td><code>--emit-native-ir</code></td><td>the typed native IR after optimisation, and a whole program's tier IR</td></tr>
 <tr><td><code>--emit-c</code></td><td>a C translation unit for the selected profile</td></tr>
 <tr><td><code>--emit-asm</code></td><td>GNU assembly for physical-target register kernels</td></tr>
@@ -116,12 +115,12 @@ uniform <code>f32</code>, <code>bool</code>, <code>i32</code> and <code>u32</cod
 types.</p>
 <h2 id="c-output-and-c-interoperation">C output and C interoperation</h2>
 <p><code>--emit-c</code> gives you source to compile with your C toolchain. On physical CPU
-profiles it contains Rake-selected kernel assembly, with its vector
+profiles it contains Kambr-selected kernel assembly, with its vector
 instructions and allocated registers, alongside C for the slow code, and
 the C compiler lowers that C to the platform ABI. On WebAssembly, the C unit
 expresses the selected virtual instructions through <code>wasm_simd128.h</code>
 intrinsics.</p>
-<p>Rake can call C functions, export slow functions and exchange header-backed
+<p>Kambr can call C functions, export slow functions and exchange header-backed
 records, unions and typed callbacks, whether it emits C or an object.
 <a href="/docs/slow-tier/#definitions">The slow tier</a> explains the declarations.</p>
 <p><code>--emit-asm</code> writes a physical-target file containing only register kernels,
@@ -146,19 +145,19 @@ what <code>--verify-native</code> checks.</p>
 dependencies. Object emission also needs the selected target's toolchain.
 Native profiles use GNU ELF assemblers and disassemblers on every host
 operating system, and a Mach-O or PE assembler can't stand in for them.</p>
-<p>For x86, Rake searches for <code>x86_64-linux-gnu-</code>, <code>x86_64-unknown-linux-gnu-</code>
+<p>For x86, Kambr searches for <code>x86_64-linux-gnu-</code>, <code>x86_64-unknown-linux-gnu-</code>
 and <code>x86_64-elf-</code> tools before unprefixed <code>as</code> and <code>objdump</code>. The AArch64 search uses <code>aarch64-linux-gnu-</code>, <code>aarch64-unknown-linux-gnu-</code>,
 <code>aarch64-none-linux-gnu-</code> and <code>aarch64-elf-</code> tools, so an AArch64 Linux host
 with unprefixed tools sets the overrides to <code>as</code> and <code>objdump</code>. An override is
 one executable path, with no flags or shell expansion. A failed tool or
 verification step is an error.</p>
 <div class="table-scroll"><table><thead><tr><th>Variable</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>RAKE_X86_AS</code></td><td>GNU ELF x86-64 assembler, invoked with <code>--64</code></td></tr>
-<tr><td><code>RAKE_X86_OBJDUMP</code></td><td>GNU x86-64 object disassembler</td></tr>
-<tr><td><code>RAKE_AARCH64_AS</code></td><td>GNU ELF AArch64 assembler</td></tr>
-<tr><td><code>RAKE_AARCH64_OBJDUMP</code></td><td>GNU AArch64 object disassembler</td></tr>
-<tr><td><code>RAKE_AARCH64_CC</code></td><td>GCC-compatible AArch64 compiler for native whole programs</td></tr>
-<tr><td><code>RAKE_NATIVE_CC</code></td><td>native whole-program compiler override, taking precedence for every profile</td></tr>
+<tr><td><code>KAMBR_X86_AS</code></td><td>GNU ELF x86-64 assembler, invoked with <code>--64</code></td></tr>
+<tr><td><code>KAMBR_X86_OBJDUMP</code></td><td>GNU x86-64 object disassembler</td></tr>
+<tr><td><code>KAMBR_AARCH64_AS</code></td><td>GNU ELF AArch64 assembler</td></tr>
+<tr><td><code>KAMBR_AARCH64_OBJDUMP</code></td><td>GNU AArch64 object disassembler</td></tr>
+<tr><td><code>KAMBR_AARCH64_CC</code></td><td>GCC-compatible AArch64 compiler for native whole programs</td></tr>
+<tr><td><code>KAMBR_NATIVE_CC</code></td><td>native whole-program compiler override, taking precedence for every profile</td></tr>
 </tbody></table>
 </div>
 <p>On Debian or Ubuntu, install <code>binutils</code> for x86 objects and
@@ -168,30 +167,30 @@ supplies these toolchains, and other hosts can use a GNU ELF cross-toolchain
 with the same overrides.</p>
 <p>The wasm profiles use these variables:</p>
 <div class="table-scroll"><table><thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>RAKE_WASM_CC</code></td><td><code>clang</code></td><td>the C compiler for wasm32 objects</td></tr>
-<tr><td><code>RAKE_WASM_OBJDUMP</code></td><td><code>llvm-objdump</code></td><td>the disassembler for verification</td></tr>
-<tr><td><code>RAKE_WASM_CFLAGS</code></td><td>empty</td><td>extra flags when compiling a whole program</td></tr>
+<tr><td><code>KAMBR_WASM_CC</code></td><td><code>clang</code></td><td>the C compiler for wasm32 objects</td></tr>
+<tr><td><code>KAMBR_WASM_OBJDUMP</code></td><td><code>llvm-objdump</code></td><td>the disassembler for verification</td></tr>
+<tr><td><code>KAMBR_WASM_CFLAGS</code></td><td>empty</td><td>extra flags when compiling a whole program</td></tr>
 </tbody></table>
 </div>
 <p>A process entry with arguments needs WASI headers when compiling a
 WebAssembly object. The development shell supplies their include path
-through <code>RAKE_WASM_CFLAGS</code>. Elsewhere, set that variable to your WASI include
+through <code>KAMBR_WASM_CFLAGS</code>. Elsewhere, set that variable to your WASI include
 or sysroot flags, and link the object with WASI libc and its command startup
 object.</p>
 <p>The native C path uses <code>gcc</code> on x86 and searches for
 <code>aarch64-linux-gnu-gcc</code>, <code>aarch64-unknown-linux-gnu-gcc</code> and
-<code>aarch64-none-linux-gnu-gcc</code> on AArch64, and <code>RAKE_NATIVE_CC</code> can select any
+<code>aarch64-none-linux-gnu-gcc</code> on AArch64, and <code>KAMBR_NATIVE_CC</code> can select any
 GCC-compatible compiler. It compiles GNU C11 without
 floating-point contraction or fast math, with warnings as errors and the
 source directory on the include path. Link the object with the platform
 linker and its C libraries, including <code>libm</code> for scalar maths.</p>
-<p>The emitted C reads two macros. <code>RAKE_WASM_LINKAGE</code> replaces <code>static inline</code>
-on each scratch and rake, and <code>RAKE_FRAME_BYTES</code> sets the size of a whole
+<p>The emitted C reads two macros. <code>KAMBR_WASM_LINKAGE</code> replaces <code>static inline</code>
+on each scratch and comb, and <code>KAMBR_FRAME_BYTES</code> sets the size of a whole
 program's frame stack, 4 MiB by default, as
 <a href="/docs/slow-tier/#the-c-unit">the slow tier</a> describes.</p>
 <h2 id="diagnostics">Diagnostics</h2>
 <p>Errors give the file, line and column and the stage that failed:</p>
-<pre class="code code-text"><code>program.rk:3:9: Type error: repeat is the unrolled vector loop; slow code counts with for
+<pre class="code code-text"><code>program.kambr:3:9: Type error: repeat is the unrolled vector loop; slow code counts with for
 native instruction selection failed: f: AVX2 selection failed at native instruction 0: ...
 </code></pre>
 <p>Front-end errors are lexical, syntax, layout or type errors. Back-end errors
@@ -213,7 +212,8 @@ failed. A trap from <code>--interpret</code> gives the location and the reason, 
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

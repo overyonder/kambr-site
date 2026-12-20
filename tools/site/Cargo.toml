@@ -1,9 +1,9 @@
 [package]
-name = "rake-site"
-version = "0.7.0"
+name = "kambr-site"
+version = "0.8.0"
 edition = "2021"
 publish = false
-description = "Builds and checks rake-lang.org from the Rake documentation"
+description = "Builds and checks kambr-site from the Kambr documentation"
 
 [dependencies]
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }

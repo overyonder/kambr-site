@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rake documentation</title>
-  <meta name="description" content="Learn Rake with the interactive tutorial, look up the language rules and explore how the compiler selects and checks SIMD instructions.">
-  <link rel="canonical" href="https://rake-lang.org/docs/">
-  <meta property="og:title" content="Rake documentation">
-  <meta property="og:description" content="Learn Rake with the interactive tutorial, look up the language rules and explore how the compiler selects and checks SIMD instructions.">
-  <meta property="og:url" content="https://rake-lang.org/docs/">
+  <title>Kambr documentation</title>
+  <meta name="description" content="Learn Kambr with the interactive tutorial, look up the language rules and explore how the compiler selects and checks SIMD instructions.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/">
+  <meta property="og:title" content="Kambr documentation">
+  <meta property="og:description" content="Learn Kambr with the interactive tutorial, look up the language rules and explore how the compiler selects and checks SIMD instructions.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","headline":"Rake documentation","name":"Rake documentation","description":"Learn Rake with the interactive tutorial, look up the language rules and explore how the compiler selects and checks SIMD instructions.","url":"https://rake-lang.org/docs/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","headline":"Kambr documentation","name":"Kambr documentation","description":"Learn Kambr with the interactive tutorial, look up the language rules and explore how the compiler selects and checks SIMD instructions.","url":"https://kambr.over-yonder.tech/docs/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/" aria-current="page">Rake documentation</a></li>
+<li><a href="/docs/" aria-current="page">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,71 +68,72 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
     <main class="content">
 <h1 id="documentation">Documentation</h1>
-<p>This documentation is for Rake 0.7.0. The language documentation covers each language construct, beginning with <a href="/docs/syntax/">the syntax reference</a>. All Rake programs shown in this documentation are processed by the documentation checks and most of them are also executed with their specified output. Suggested GPU profiles are drafts, they are not implemented.</p>
+<p>This documentation is for Kambr 0.8.0. The language documentation covers each language construct, beginning with <a href="/docs/syntax/">the syntax reference</a>. All Kambr programs shown in this documentation are processed by the documentation checks and most of them are also executed with their specified output. Suggested GPU profiles are drafts, they are not implemented.</p>
 <h2 id="language">Language</h2>
 <dl class="docs-list">
 <dt><a href="/docs/syntax/">Syntax reference</a></dt>
-<dd>Rake's syntax: layout, identifiers, literals, types, statements and expressions, with the marks for uniforms, tines and fused stages explained.</dd>
+<dd>Kambr's syntax: layout, identifiers, literals, types, statements and expressions, with the marks for uniforms, tines and fused stages explained.</dd>
 <dt><a href="/docs/primitives-operations-and-targets/">Primitives, operations, and targets</a></dt>
-<dd>What each Rake profile compiles: float and integer racks, bit operations, shuffles, floating-point rules, relaxed SIMD, calling conventions and checks.</dd>
+<dd>What each Kambr profile compiles: float and integer racks, bit operations, shuffles, floating-point rules, relaxed SIMD, calling conventions and checks.</dd>
 <dt><a href="/docs/tines-and-through/">Tines, through and sweeps</a></dt>
-<dd>How a Rake rake chooses values lane by lane without branches: tines define masks, through blocks compute under them, and a sweep chooses each result.</dd>
+<dd>How a comb selects values without branching. Tines define masks, through blocks calculate under each mask and a sweep picks one result per lane.</dd>
 <dt><a href="/docs/fused-bindings/">Fused bindings</a></dt>
-<dd>Rake's fused bindings: stages of one pure computation that the compiler may rewrite as a whole, how fused multiply-adds form, and what fma guarantees.</dd>
+<dd>Kambr's fused bindings: stages of one pure computation that the compiler may rewrite as a whole, how fused multiply-adds form, and what fma guarantees.</dd>
 <dt><a href="/docs/control-flow/">Control flow</a></dt>
-<dd>Conditional expressions by mask or uniform, fixed-count repeat loops, counted loops and branches in runs, and the control flow of Rake's slow code.</dd>
+<dd>Conditional expressions by mask or uniform, fixed-count repeat loops, counted loops and branches in runs, and the control flow of Kambr's slow code.</dd>
 <dt><a href="/docs/reductions-and-scans/">Reductions and scans</a></dt>
-<dd>Rake's float and integer reductions and inclusive scans: lane order, wrapping arithmetic, strict minimum and maximum, and supported SIMD profiles.</dd>
+<dd>Kambr's float and integer reductions and inclusive scans: lane order, wrapping arithmetic, strict minimum and maximum, and supported SIMD profiles.</dd>
 <dt><a href="/docs/packs-and-runs/">Packs, stacks and runs</a></dt>
 <dd>Define one record as a pack, collect its fields into a stack of columns, then traverse target-sized racks with a run. Includes tails and the C ABI.</dd>
 <dt><a href="/docs/memory-operations/">Memory operations</a></dt>
-<dd>How Rake runs read and write memory: checked and unchecked accesses, masks, the WebAssembly gather, and designs for scatter, compression and expansion.</dd>
+<dd>How Kambr runs read and write memory: checked and unchecked accesses, masks, the WebAssembly gather, and designs for scatter, compression and expansion.</dd>
 <dt><a href="/docs/slow-tier/">The slow tier</a></dt>
-<dd>Rake's slow tier: scalar programs, records, state, embedded data and calls to C, with explicit boundaries between scalar work and vector kernels.</dd>
+<dd>Kambr's slow tier: scalar programs, records, state, embedded data and calls to C, with explicit boundaries between scalar work and vector kernels.</dd>
 </dl>
 <h2 id="learning">Learning</h2>
 <dl class="docs-list">
 <dt><a href="/docs/playground/">Playground and tutorial</a></dt>
-<dd>Run Rake programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.</dd>
+<dd>Run Kambr programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.</dd>
 <dt><a href="/docs/vectors/">Vectors cheat sheet</a></dt>
 <dd>CPU and GPU vector terminology explained with diagrams: lanes, masks, gather, shuffle, splat, reductions, warps, memory access and execution costs.</dd>
 <dt><a href="/docs/glossary/">Glossary</a></dt>
-<dd>Rake's language and compiler terms explained: racks, packs, stacks, uniforms, tines, sweeps, bindings, SSA, register allocation and calling conventions.</dd>
+<dd>Kambr's language and compiler terms explained: racks, packs, stacks, uniforms, tines, sweeps, bindings, SSA, register allocation and calling conventions.</dd>
 </dl>
 <h2 id="compiler">Compiler</h2>
 <dl class="docs-list">
-<dt><a href="/docs/rakec/">The rakec command</a></dt>
-<dd>The rakec command line: its modes for checking, interpreting, emitting and verifying Rake programs, its options, its environment and its diagnostics.</dd>
+<dt><a href="/docs/kambrc/">The kambrc command</a></dt>
+<dd>The kambrc command line: its modes for checking, interpreting, emitting and verifying Kambr programs, its options, its environment and its diagnostics.</dd>
 <dt><a href="/docs/backend/">The compiler backend</a></dt>
-<dd>How rakec lowers native CPU and WebAssembly code, checks objects and separates its planned GPU lane mapping from NVIDIA's physical allocation.</dd>
+<dd>How kambrc lowers native CPU and WebAssembly code, checks objects and separates its planned GPU lane mapping from NVIDIA's physical allocation.</dd>
 <dt><a href="/docs/testing/">Testing the compiler</a></dt>
-<dd>How the Rake compiler is tested: the fixture manifest, the interpreter and WebAssembly differential, the C boundary tests and the checked documentation.</dd>
+<dd>How the Kambr compiler is tested: the fixture manifest, the interpreter and WebAssembly differential, the C boundary tests and the checked documentation.</dd>
 </dl>
 <h2 id="project">Project</h2>
 <dl class="docs-list">
 <dt><a href="/docs/goals/">Language goals</a></dt>
-<dd>Rake's language goals and compiler checks for vector racks, marked scalars, lane masks, pure fused regions, explicit layouts and GPU execution.</dd>
+<dd>Kambr's language goals and compiler checks for vector racks, marked scalars, lane masks, pure fused regions, explicit layouts and GPU execution.</dd>
 <dt><a href="/docs/roadmap/">Compiler roadmap</a></dt>
-<dd>Rake's roadmap for native and WebAssembly coverage, language syntax, editor tooling, package releases and the release checks for each feature.</dd>
+<dd>Kambr's roadmap for native and WebAssembly coverage, language syntax, editor tooling, package releases and the release checks for each feature.</dd>
 <dt><a href="/docs/changelog/">Changelog</a></dt>
-<dd>What changed in each Rake release, starting with 0.4.0-beta: integer racks, runs and whole programs on WebAssembly, and checked documentation examples.</dd>
-<dt><a href="/docs/comparisons/">Rake and other languages</a></dt>
-<dd>Compare how Rake, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.</dd>
+<dd>What changed in each Kambr release, starting with 0.4.0-beta: integer racks, runs and whole programs on WebAssembly, and checked documentation examples.</dd>
+<dt><a href="/docs/comparisons/">Kambr and other languages</a></dt>
+<dd>Compare how Kambr, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.</dd>
 <dt><a href="/docs/gpu/">GPU profiles (design)</a></dt>
-<dd>Rake's proposed GPU contract: warp lanes, explicit costs, PTX to verified cubin, exact artifact loading, and what still needs device measurement.</dd>
+<dd>Kambr's proposed GPU contract: warp lanes, explicit costs, PTX to verified cubin, exact artifact loading, and what still needs device measurement.</dd>
 </dl>
 
     </main>
 
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Primitives, operations, and targets | Rake</title>
-  <meta name="description" content="What each Rake profile compiles: float and integer racks, bit operations, shuffles, floating-point rules, relaxed SIMD, calling conventions and checks.">
-  <link rel="canonical" href="https://rake-lang.org/docs/primitives-operations-and-targets/">
-  <meta property="og:title" content="Primitives, operations, and targets | Rake">
-  <meta property="og:description" content="What each Rake profile compiles: float and integer racks, bit operations, shuffles, floating-point rules, relaxed SIMD, calling conventions and checks.">
-  <meta property="og:url" content="https://rake-lang.org/docs/primitives-operations-and-targets/">
+  <title>Primitives, operations, and targets | Kambr</title>
+  <meta name="description" content="What each Kambr profile compiles: float and integer racks, bit operations, shuffles, floating-point rules, relaxed SIMD, calling conventions and checks.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/primitives-operations-and-targets/">
+  <meta property="og:title" content="Primitives, operations, and targets | Kambr">
+  <meta property="og:description" content="What each Kambr profile compiles: float and integer racks, bit operations, shuffles, floating-point rules, relaxed SIMD, calling conventions and checks.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/primitives-operations-and-targets/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Primitives, operations, and targets | Rake","name":"Primitives, operations, and targets | Rake","description":"What each Rake profile compiles: float and integer racks, bit operations, shuffles, floating-point rules, relaxed SIMD, calling conventions and checks.","url":"https://rake-lang.org/docs/primitives-operations-and-targets/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Primitives, operations, and targets | Kambr","name":"Primitives, operations, and targets | Kambr","description":"What each Kambr profile compiles: float and integer racks, bit operations, shuffles, floating-point rules, relaxed SIMD, calling conventions and checks.","url":"https://kambr.over-yonder.tech/docs/primitives-operations-and-targets/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,7 +68,7 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
@@ -83,7 +82,7 @@ of <code>f32</code> lanes, and the target profile gives its width.</p>
 <tr><td><code>x86-avx2</code></td><td>one 256-bit YMM register, AVX2 and FMA3</td><td class="align-right">8</td><td><code>f32s</code> and the 32-bit integer subset below, as GNU assembly</td></tr>
 <tr><td><code>x86-avx512</code></td><td>one 512-bit ZMM register, AVX-512F</td><td class="align-right">16</td><td><code>f32s</code> and the 32-bit integer subset below, as GNU assembly</td></tr>
 <tr><td><code>aarch64-neon</code></td><td>one 128-bit vector register, AAPCS64</td><td class="align-right">4</td><td><code>f32s</code> and the 32-bit integer subset below, as GNU assembly</td></tr>
-<tr><td><code>wasm-simd128</code></td><td>one <code>v128</code></td><td class="align-right">4</td><td>float and integer scratches and rakes, runs and whole programs, as C</td></tr>
+<tr><td><code>wasm-simd128</code></td><td>one <code>v128</code></td><td class="align-right">4</td><td>float and integer scratches and combs, runs and whole programs, as C</td></tr>
 <tr><td><code>wasm-simd128-relaxed</code></td><td>one <code>v128</code></td><td class="align-right">4</td><td><code>wasm-simd128</code> and the relaxed SIMD operations</td></tr>
 <tr><td><code>scalar</code></td><td>none</td><td class="align-right">1</td><td>WIP*, without the one-register guarantee</td></tr>
 </tbody></table>
@@ -94,7 +93,7 @@ of <code>f32</code> lanes, and the target profile gives its width.</p>
 SSE2 and AVX2 can use 16-bit lanes in these runs. The SSE2 profile
 can opt into <a href="#four-word-operations">four-word operations</a>.</p>
 <h2 id="float-racks">Float racks</h2>
-<p>Rake 0.7.0 compiles these operations on <code>f32s</code> racks:</p>
+<p>Kambr 0.8.0 compiles these operations on <code>f32s</code> racks:</p>
 <div class="table-scroll"><table><thead><tr><th>Operation</th><th class="align-center"><code>x86-sse2</code></th><th class="align-center"><code>x86-avx2</code></th><th class="align-center"><code>x86-avx512</code></th><th class="align-center"><code>aarch64-neon</code></th><th class="align-center"><code>wasm-simd128</code></th></tr></thead><tbody>
 <tr><td><code>+</code> <code>-</code> <code>*</code> <code>/</code>, negation, <code>sqrt</code>, <code>abs</code>, <code>min</code> <code>max</code>, <code>floor</code> <code>ceil</code> <code>trunc</code> <code>nearest</code></td><td class="align-center">yes</td><td class="align-center">yes</td><td class="align-center">yes</td><td class="align-center">yes</td><td class="align-center">yes</td></tr>
 <tr><td>comparisons, <code>and</code> <code>or</code> <code>not</code> on masks, <code>select</code>, <code>if</code> on a mask</td><td class="align-center">yes</td><td class="align-center">yes</td><td class="align-center">yes</td><td class="align-center">yes</td><td class="align-center">yes</td></tr>
@@ -109,7 +108,7 @@ can opt into <a href="#four-word-operations">four-word operations</a>.</p>
 </div>
 <p>†<code>fma(a, b, c)</code> is <code>a * b + c</code> with one rounding. SSE2 and strict
 WebAssembly SIMD have no fused multiply-add instruction, so they reject it.</p>
-<p>A scratch or rake may return a rack, a mask, a scalar from a float reduction
+<p>A scratch or comb may return a rack, a mask, a scalar from a float reduction
 or extraction, a <code>bool</code> from <code>all</code> or <code>any</code>, or a <code>u32</code> from <code>bitmask</code>. <code>%</code> has no float form, and <code>true</code> and
 <code>false</code> have no rack form, so a mask comes from a comparison. <code>sin</code>, <code>cos</code>,
 <code>tan</code>, <code>pow</code> and <code>atan2</code> type-check but have no lowering, so the compiler
@@ -120,12 +119,12 @@ which can be a Boolean from <code>all</code> or <code>any</code>, chooses one ra
 participating lane, as <a href="/docs/control-flow/">control flow</a> describes.</p>
 <p><code>abs</code> takes the magnitude of each lane, changing −0 to +0. It's a bitwise
 operation, so it raises no floating-point exception.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">magnitudes</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">magnitudes</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">abs</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <p><code>min(a, b)</code> and <code>max(a, b)</code> are IEEE 754 minimum and maximum: a quiet NaN if
 either lane is NaN, and −0 below +0.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">clamp</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">low</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">high</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">clamp</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">low</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">high</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">min</span><span class="tok-punctuation-bracket">(</span><span class="tok-function">max</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">low</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">high</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <p><code>floor</code>, <code>ceil</code>, <code>trunc</code> and <code>nearest</code> round each lane to an integral float.
@@ -134,7 +133,7 @@ either lane is NaN, and −0 below +0.</p>
 the nearest integer with ties to even, so 1.5 becomes 2 and 2.5 also becomes 2.
 A zero result keeps the input's sign, infinities stay unchanged and NaNs
 become quiet NaNs.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">whole_values</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">whole_values</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">nearest</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <h2 id="integer-racks">Integer racks</h2>
@@ -152,7 +151,7 @@ become quiet NaNs.</p>
 </div>
 <p>Rack arithmetic is done in full vector registers, without a scalar loop over lanes, and a kernel that would need to spill will not compile. <a href="/docs/backend/">The backend</a> prints out the sequences of instructions for each rack profile. Integer and float masks can select either kind of rack, and the <a href="/docs/packs-and-runs/#stack-runs">native stack runs</a> accept <code>f32</code>, <code>i32</code> and <code>u32</code> columns, and widening loads from signed byte and 16-bit columns to <code>i32s</code> or from unsigned to <code>u32s</code>.</p>
 <p>bitcast preserves all the bits, but converts to a rack of a different element type, so −1 in an <code>i32s</code> lane becomes 4294967295 in <code>u32s</code>. Float zero signs and NaN payloads are preserved through a round trip without raising a floating-point exception.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">unsigned_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">unsigned_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function-builtin">bitcast</span><span class="tok-punctuation-bracket">(</span><span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">float_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
@@ -162,7 +161,7 @@ become quiet NaNs.</p>
   <span class="tok-function-builtin">bitcast</span><span class="tok-punctuation-bracket">(</span><span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <p>An integer literal in a typed parameter will be of the same type and range as the parameter, so <code>&lt;4294967295&gt;</code> will work for a <code>u32</code> parameter, but an untyped literal will use the signed <code>i32</code> range. A rack binding such as <code>let values: u32s = &lt;value&gt;</code> will broadcast the constant value to all the lanes.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">unsigned_identity</span><span class="tok-punctuation-bracket">(</span><span class="tok-operator">&lt;</span><span class="tok-variable-parameter">value</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">unsigned_identity</span><span class="tok-punctuation-bracket">(</span><span class="tok-operator">&lt;</span><span class="tok-variable-parameter">value</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">value</span><span class="tok-operator">&gt;</span></span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">unsigned_limit</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">:</span>
@@ -173,7 +172,7 @@ become quiet NaNs.</p>
   <span class="tok-variable">values</span>
 </code></pre>
 <p>Negation and abs also wrap, so both produce −2³¹ for −2³¹, and unary minus only works on signed racks. Multiplication truncates to the low 32 bits of each product. Comparisons, min and max on <code>u32s</code> order from 0 to 2³²−1, so a lane with bit 31 set is greater than one without.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">increment</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">increment</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">values</span> <span class="tok-operator">+</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">1</span><span class="tok-operator">&gt;</span></span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">negate</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-delimiter">:</span>
@@ -226,7 +225,7 @@ become quiet NaNs.</p>
 <li><code>bitcast(i32s, x)</code> just keeps the bits of the rack and changes the element type.</li>
 </ul>
 <p><code>to_f32</code>, <code>to_i32</code> and <code>to_u32</code> also compile in the physical profiles, for register kernels and native stack runs. In this case, if the lanes inside through and partial racks are inactive, zero is returned instead of the value. An active signalling NaN may raise invalid-operation, and an active conversion may raise inexact (depending on the caller's <a href="#floating-point-values">floating-point environment</a>).</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">signed_floats</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">signed_floats</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">to_f32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">unsigned_floats</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
@@ -238,7 +237,7 @@ become quiet NaNs.</p>
 <span class="tok-keyword">scratch</span> <span class="tok-function">rounded_unsigned_integers</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">to_u32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">accumulate</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">sums</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">pair</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i16s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">weights</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i16s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">accumulate</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">sums</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">pair</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i16s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">weights</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i16s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">sums</span> <span class="tok-operator">+</span> <span class="tok-function">dot</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">pair</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">weights</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">requantise</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">low</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">high</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">low_scale</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">high_scale</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i16s</span><span class="tok-punctuation-delimiter">:</span>
@@ -271,16 +270,16 @@ the high 64 bits. The SHA-1 phase is a constant from 0 through 3,
 one per group of 20 rounds. SHA-1 packs A through D in lanes 3
 through 0. The two SHA-256 state racks use the same high-to-low
 order within each group.</p>
-<p>The <a href="https://github.com/rakelang/rake/tree/main/demo/hashr">four-checksum example</a>
+<p>The <a href="https://github.com/rakelang/kambr/tree/main/demo/hashr">four-checksum example</a>
 uses these operations and a scalar MD5 calculation in one loop.</p>
 <h2 id="bitwise-operations-and-bit-shifts">Bitwise operations and bit shifts</h2>
 <p>Bitwise operations <code>bit_and(a, b)</code>, <code>bit_or(a, b)</code> and <code>bit_xor(a, b)</code> perform bitwise operations on two integer racks of the same bit width. <code>bit_andnot(a, b)</code> performs <code>a &amp; ~b</code>. a or b may be marked uniforms of the same type, and the result is a rack even if both a and b are.</p>
 <p><code>shift_bits_left(x, n)</code> shifts all bits of a lane towards the high end, with zero fill. <code>shift_bits_right(x, n)</code> shifts all bits of a lane towards the low end, with zero fill. <code>shift_bits_right_signed(x, n)</code> shifts all bits of a lane towards the low end, with sign bit fill. n is an integer literal less than the bit width of the lane, or a uniform <code>u32</code> reduced modulo the bit width of the lane.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">clear_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">removed</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">clear_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">removed</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">bit_andnot</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">removed</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <p>Note that the signed right shift operation propagates the sign bit of each lane (including when a and b are racks of <code>u32s</code>). When using a runtime <code>&lt;amount: u32&gt;</code> value for the shift amount, only the bottom five bits are used for 32-bit lane values (so 32 means zero and 4294967295 means 31).</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">high_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">high_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">shift_bits_right</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">24</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">sign_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-delimiter">:</span>
@@ -293,14 +292,14 @@ uses these operations and a scalar MD5 calculation in one loop.</p>
   <span class="tok-function">shift_bits_left</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">amount</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <p>The reserved operations <code>shift_left</code>, <code>shift_right</code>, <code>rotate_left</code> and <code>rotate_right</code> would operate on entire lanes and are not available.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">step_east</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">here</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u64s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">open</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u64s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">board</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u64s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">carry</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u64s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">step_east</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">here</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u64s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">open</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u64s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">board</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u64s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">carry</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u64s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">moving</span> <span class="tok-operator">=</span> <span class="tok-function">bit_and</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">here</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">open</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">moved</span> <span class="tok-operator">=</span> <span class="tok-function">bit_or</span><span class="tok-punctuation-bracket">(</span><span class="tok-function">shift_bits_left</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">moving</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">1</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-function">shift_bits_right</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">moving</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">carry</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-function">bit_or</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">here</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-function">bit_and</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">moved</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">board</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <h2 id="lane-extraction">Lane extraction</h2>
 <p><code>extract(values, 3)</code> extracts the value of lane 3 in the rack of values, which is a scalar. The index is a literal integer, which is always in the range of the profile (0-3 for SSE2 and NEON, 0-7 for AVX2, 0-15 for AVX-512). <code>f32s</code>, <code>i32s</code> and <code>u32s</code> are supported on physical profiles and WebAssembly supports all rack types.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">fourth</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">fourth</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">extract</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">3</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">add_fourth</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
@@ -313,7 +312,7 @@ uses these operations and a scalar MD5 calculation in one loop.</p>
 <p>Extraction never fails and never raises an exception, and preserves all bits, even a signalling NaN. The signedness of the input rack is preserved for integer results. Currently, native stack runs reject extraction (WIP).</p>
 <h2 id="lane-insertion">Lane insertion</h2>
 <p><code>insert(values, 3, &lt;replacement&gt;)</code> will replace lane 3 with a uniform of the same type of element and not modify values. Indexing is done according to the same rules as extraction.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">replace_fourth</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">replacement</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">replace_fourth</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">replacement</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">insert</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">3</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">replacement</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">copy_first_to_fourth</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
@@ -326,7 +325,7 @@ uses these operations and a scalar MD5 calculation in one loop.</p>
 <p>It also keeps every bit without throwing an exception and is WIP in native stack runs.</p>
 <h2 id="shuffles">Shuffles</h2>
 <p><code>shuffle(a, [i0, i1, ...])</code> creates a rack selecting from the lanes of a at static indices, one per lane. <code>shuffle(a, b, [i0, i1, ...])</code> selects from both a and b, with lanes of b indexed as though the racks were laid end to end. Indices may repeat or skip over input lanes, and there must be one per output lane. The compiler will throw an error for incorrect numbers or indices out of range at the shuffle. The same rack types that are available for extraction are available for shuffles.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">reversed</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">reversed</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">shuffle</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">2</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">1</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">interleaved</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">a</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">b</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
@@ -336,7 +335,7 @@ uses these operations and a scalar MD5 calculation in one loop.</p>
   <span class="tok-function">shuffle</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">a</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">b</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">4</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">1</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">5</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <p>These lists have 4 indices for the 128-bit profiles; AVX2 requires 8, and AVX-512 16:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">rotated</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">rotated</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">shuffle</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-punctuation-bracket">[</span><span class="tok-number">1</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">2</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">3</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">4</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">5</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">6</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">7</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">rotated_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-delimiter">:</span>
@@ -347,7 +346,7 @@ uses these operations and a scalar MD5 calculation in one loop.</p>
 <p><code>bitmask(mask)</code> returns a <code>u32</code> with one bit for each lane, lane zero in bit
 zero, and zero above the lane count. <code>all(mask)</code> returns true when every
 lane is true, and <code>any(mask)</code> when at least one is.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">positive_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">positive_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">bitmask</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span> <span class="tok-operator">&gt;</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">every_positive</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">bool</span><span class="tok-punctuation-delimiter">:</span>
@@ -362,14 +361,14 @@ and further scalar operations are WIP*. Cross-lane reductions are forbidden
 in a <code>through</code> block, and mask reductions are WIP* in native stack runs.
 Masks from integer racks other than <code>i32s</code> and <code>u32s</code> reduce on WebAssembly
 only:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">occupied_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">tiles</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">occupied_bits</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">tiles</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">bitmask</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">tiles</span> <span class="tok-operator">!=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <h2 id="floating-point-values">Floating-point values</h2>
 <p>Float arithmetic is IEEE 754 binary32, rounded to nearest with ties to even.
 Every comparison with a NaN operand is false, <code>!=</code> included, so <code>a != b</code>
 means that <code>a</code> and <code>b</code> are ordered and different.</p>
-<p>Native kernels inherit the caller's floating-point environment, and Rake
+<p>Native kernels inherit the caller's floating-point environment, and Kambr
 doesn't change it. The caller needs to select round-to-nearest with ties to
 even and disable flushing subnormals to zero: <code>FTZ</code> and <code>DAZ</code> clear in
 x86's <code>MXCSR</code>, and <code>FZ</code> clear in AArch64's <code>FPCR</code>. NEON also needs
@@ -379,7 +378,7 @@ x86's <code>MXCSR</code>, and <code>FZ</code> clear in AArch64's <code>FPCR</cod
 describes.</p>
 <p>Native comparisons, <code>min</code> and <code>max</code> raise invalid-operation only for a
 signalling NaN in an active lane.</p>
-<p><code>wasm-simd128</code> contracts nothing, so the target and <code>rakec --interpret</code>
+<p><code>wasm-simd128</code> contracts nothing, so the target and <code>kambrc --interpret</code>
 agree on every result bit that isn't a NaN. <code>x86-avx2</code>, <code>x86-avx512</code> and
 <code>aarch64-neon</code> contract an <code>f32</code> multiply and an add into one fused
 multiply-add when both are in one fused region, as
@@ -392,11 +391,11 @@ fixed binary32 sequences, so the interpreter, the slow tier's C and the rack
 code agree bit for bit.</p>
 <h2 id="relaxed-simd">Relaxed SIMD</h2>
 <p><code>--target wasm-simd128-relaxed</code> adds four operations. <code>relaxed_madd(a, b, c)</code> and <code>relaxed_nmadd(a, b, c)</code> are <code>a * b + c</code> and <code>-(a * b) + c</code> with one or two roundings depending on the machine. <code>relaxed_min(a, b)</code> and <code>relaxed_max(a, b)</code> are machine-dependent if either lane is NaN or <code>a</code> and <code>b</code> are both zeros of opposite sign. They are rejected by the <code>wasm-simd128</code> target, and its verifier rejects any relaxed instruction. None of these are available inside a through block.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">blend</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">a</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">b</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">weight</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">blend</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">a</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">b</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">weight</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">relaxed_madd</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">a</span> <span class="tok-operator">-</span> <span class="tok-variable">b</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">weight</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable">b</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <h2 id="calling-conventions">Calling conventions</h2>
-<p>C can call a scratch or a rake. Its parameters arrive in
+<p>C can call a scratch or a comb. Its parameters arrive in
 registers and its result returns in one. No profile passes an argument on
 the stack, so a function that would need to is rejected.</p>
 <p>On x86, the function is a hidden global symbol following the System V
@@ -412,7 +411,7 @@ returns <code>uint32_t</code> in <code>eax</code>.</p>
 <code>edi</code>, <code>esi</code>, <code>edx</code>, <code>ecx</code>, <code>r8d</code> and <code>r9d</code>, counted separately from the
 SIMD registers, and move into vector registers at entry. An <code>i32</code> or <code>u32</code>
 result returns in <code>eax</code>. A C <code>bool</code> argument's upper register bits are
-unspecified, so Rake reads only its value bit. This follows the
+unspecified, so Kambr reads only its value bit. This follows the
 <a href="https://gitlab.com/x86-psABIs/x86-64-ABI">System V AMD64 ABI</a> and <a href="https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst">AAPCS64</a>.</p>
 <div class="table-scroll"><table><thead><tr><th>Profile</th><th>Rack arguments</th><th>Rack result</th><th>C caller flags</th></tr></thead><tbody>
 <tr><td><code>x86-sse2</code></td><td><code>xmm0</code>–<code>xmm7</code></td><td><code>xmm0</code></td><td><code>-msse2</code></td></tr>
@@ -424,12 +423,12 @@ unspecified, so Rake reads only its value bit. This follows the
 vector registers, while AVX2 has 16 and AVX-512 has 32.</p>
 <p>In this scratch on AVX2, <code>a</code> arrives in <code>ymm0</code>, <code>scale</code> in <code>xmm1</code> and <code>b</code> in
 <code>ymm2</code>:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scaled_sum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">a</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">scale</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">b</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scaled_sum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">a</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">scale</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">b</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">a</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">scale</span><span class="tok-operator">&gt;</span></span> <span class="tok-operator">+</span> <span class="tok-variable">b</span>
 </code></pre>
 <p>In this AVX2 scratch, <code>low</code> arrives in <code>edi</code>, <code>values</code> in <code>ymm0</code>, and <code>high</code>
 in <code>esi</code>. Both uniforms take part in unsigned lane arithmetic:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">bounded_values</span><span class="tok-punctuation-bracket">(</span><span class="tok-operator">&lt;</span><span class="tok-variable-parameter">low</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">high</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">bounded_values</span><span class="tok-punctuation-bracket">(</span><span class="tok-operator">&lt;</span><span class="tok-variable-parameter">low</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">high</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">min</span><span class="tok-punctuation-bracket">(</span><span class="tok-function">max</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">low</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">high</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <p>On <code>aarch64-neon</code>, SIMD parameters take <code>v0</code> to <code>v7</code> in their order of
@@ -442,7 +441,7 @@ also return in <code>w0</code>. The register allocator uses <code>v0</code> to <
 <code>v31</code>, because AAPCS64 makes the low halves of <code>v8</code> to <code>v15</code> callee-saved,
 and saving them would need the stack.</p>
 <p>On <code>wasm-simd128</code>, the function is C, <code>static inline</code> unless
-<code>RAKE_WASM_LINKAGE</code> is defined. A rack or mask is a <code>v128_t</code>, a uniform <code>f32</code>
+<code>KAMBR_WASM_LINKAGE</code> is defined. A rack or mask is a <code>v128_t</code>, a uniform <code>f32</code>
 a <code>float</code>, a 64-bit uniform a <code>uint64_t</code>, and any other uniform, <code>bool</code> or
 <code>bitmask</code> result a <code>uint32_t</code>. A slow caller's boundary wrapper uses
 <code>int32_t</code> for signed <code>i32</code> values, with the same bits.</p>
@@ -465,7 +464,7 @@ a whole 128-bit register, lane broadcasts and insertion only in selected
 cross-lane functions (reductions, scans, extractions, insertions and
 shuffles, plus uniform broadcasts), and exactly the selected fused
 multiply-adds.</li>
-<li><code>wasm-simd128</code>: a scratch or rake contains only locals, constants, and SIMD
+<li><code>wasm-simd128</code>: a scratch or comb contains only locals, constants, and SIMD
 and scalar register instructions, with no calls, memory or branches.</li>
 </ul>
 <p>A native <code>bool</code>, <code>i32</code> or <code>u32</code> result has one additional permitted
@@ -504,7 +503,8 @@ obligations.</p>
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

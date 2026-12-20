@@ -3,41 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Playground and tutorial | Rake</title>
-  <meta name="description" content="Run Rake programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.">
-  <link rel="canonical" href="https://rake-lang.org/docs/playground/">
-  <meta property="og:title" content="Playground and tutorial | Rake">
-  <meta property="og:description" content="Run Rake programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.">
-  <meta property="og:url" content="https://rake-lang.org/docs/playground/">
+  <title>Playground and tutorial | Kambr</title>
+  <meta name="description" content="Run Kambr programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/playground/">
+  <meta property="og:title" content="Playground and tutorial | Kambr">
+  <meta property="og:description" content="Run Kambr programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/playground/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Playground and tutorial | Rake","name":"Playground and tutorial | Rake","description":"Run Rake programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.","url":"https://rake-lang.org/docs/playground/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
-<script type="module" src="/scripts/playground.js?v=0c53eed8"></script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Playground and tutorial | Kambr","name":"Playground and tutorial | Kambr","description":"Run Kambr programs in the browser. Trace the lanes, compare scalar and vector instruction schedules and see how the compiler checks your code.","url":"https://kambr.over-yonder.tech/docs/playground/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+<script type="module" src="/scripts/playground.js?v=daf49f50"></script>
 </head>
 <body class="layout-playground">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 
     <main class="content">
-<h1 id="the-rake-playground">The Rake playground</h1>
+<h1 id="the-kambr-playground">The Kambr playground</h1>
 <span id="lesson-1" hidden></span>
 <span id="lesson-2" hidden></span>
 <span id="lesson-3" hidden></span>
@@ -51,12 +50,12 @@
 <span id="lesson-11" hidden></span>
 <span id="lesson-12" hidden></span>
 <span id="lesson-13" hidden></span>
-<section class="playground-app" data-rake-playground
-  data-worker="/scripts/playground-worker.js?v=185e0038"
-  data-compiler="/scripts/rake-compiler.js?v=a068c91b"
+<section class="playground-app" data-kambr-playground
+  data-worker="/scripts/playground-worker.js?v=1a63927a"
+  data-compiler="/scripts/kambr-compiler.js?v=61319f1a"
   data-tree-sitter="/scripts/tree-sitter.wasm?v=114a5d56"
-  data-rake-language="/scripts/tree-sitter-rake.wasm?v=5ef5e65e"
-  data-rake-highlights="/scripts/rake-highlights.scm?v=a9e3f419">
+  data-kambr-language="/scripts/tree-sitter-kambr.wasm?v=21ab9470"
+  data-kambr-highlights="/scripts/kambr-highlights.scm?v=c4da4649">
   <header class="playground-heading">
     <div>
       <p class="playground-progress" data-lesson-number>Lesson 1</p>
@@ -72,10 +71,10 @@
       <div data-lesson-text></div>
       <p class="playground-keyboard"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd> runs the program.</p>
     </section>
-    <section class="playground-workbench" aria-label="Rake editor">
+    <section class="playground-workbench" aria-label="Kambr editor">
       <div class="playground-editor-shell">
         <pre class="playground-highlighting" aria-hidden="true"><code data-highlighting></code></pre>
-        <textarea data-editor aria-label="Rake source code" aria-describedby="playground-status" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <textarea data-editor aria-label="Kambr source code" aria-describedby="playground-status" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
       </div>
       <div class="playground-controls">
         <button class="playground-run" type="button" data-run>Run</button>
@@ -117,7 +116,7 @@
     </section>
   </div>
 </section>
-<article id="playground-reference" class="playground-reference"><p>A playground that teaches Rake to someone who has never seen SIMD code, consisting of tiny programs to edit and execute in the browser. The lessons are designed such that every lesson teaches exactly one thing that is visible in the result, the lane trace, the generated code or a compiler message. This page is the source of all lessons, and is run through a documentation checker which compiles all of the programs and checks whether they produce the intended result. This way, when the language changes in a way that breaks a lesson, the compiler's tests will fail.</p>
+<article id="playground-reference" class="playground-reference"><p>A playground that teaches Kambr to someone who has never seen SIMD code, consisting of tiny programs to edit and execute in the browser. The lessons are designed such that every lesson teaches exactly one thing that is visible in the result, the lane trace, the generated code or a compiler message. This page is the source of all lessons, and is run through a documentation checker which compiles all of the programs and checks whether they produce the intended result. This way, when the language changes in a way that breaks a lesson, the compiler's tests will fail.</p>
 <h2 id="tabs-and-targets">Tabs and targets</h2>
 <p>The editor has four output tabs:</p>
 <div class="table-scroll"><table><thead><tr><th>Tab</th><th>Shows</th></tr></thead><tbody>
@@ -129,24 +128,24 @@
 </div>
 <p>The target menu offers WebAssembly, SSE2, AVX2, AVX-512 and NEON.
 Whole programs start on WebAssembly, except for lesson 13, which
-uses SSE2 to show how Rake schedules a loop. Results and lane traces
+uses SSE2 to show how Kambr schedules a loop. Results and lane traces
 come from the interpreter at the selected width. Code shows the
 compiler's output. For a mixed x86 loop you can compare the two
 instruction orders and inspect the full C unit.</p>
 <h2 id="the-browser-compiler">The browser compiler</h2>
-<p><code>rakec</code> is written in OCaml, and <code>js_of_ocaml</code> compiles its front end,
+<p><code>kambrc</code> is written in OCaml, and <code>js_of_ocaml</code> compiles its front end,
 interpreter and emitters for the browser, so the playground runs the same code
-as <code>rakec --interpret</code>, <code>rakec --emit-c</code> and <code>rakec --emit-asm</code>. Compilation
+as <code>kambrc --interpret</code>, <code>kambrc --emit-c</code> and <code>kambrc --emit-asm</code>. Compilation
 and execution happen in a worker, so a program that runs for more than three
 seconds is stopped without freezing the editor. Object verification needs clang and a disassembler, so it stays on the
 command line.</p>
 <h2 id="1-a-program">1. A program</h2>
-<p>A Rake file is a list of definitions. <code>slow main() -&gt; i32:</code> defines the
+<p>A Kambr file is a list of definitions. <code>slow main() -&gt; i32:</code> defines the
 program's entry point, a function with no parameters that returns a 32-bit
 integer. A line ending in a colon opens the indented body below it, <code>let</code>
 binds a name to a value, and <code>~~</code> starts a comment.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-comment">~~ The program's result is what main returns.</span>
+<pre class="code code-kambr"><code><span class="tok-comment">~~ The program's result is what main returns.</span>
 <span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">answer</span> <span class="tok-operator">=</span> <span class="tok-number">6</span> <span class="tok-operator">*</span> <span class="tok-number">7</span>
   <span class="tok-keyword">return</span> <span class="tok-variable">answer</span>
@@ -156,7 +155,7 @@ changes to <code>main returned 81</code>.</p>
 <h2 id="2-changing-values">2. Changing values</h2>
 <p>One let binding is permanent. A changing name is a place, created by <code>:=</code> and altered by <code>&lt;-</code>. <code>for i from 0 up to 10:</code> loops over numbers 0..9, and % is modulo.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">total</span> <span class="tok-operator">:=</span> <span class="tok-number">0</span>
   <span class="tok-keyword">for</span> <span class="tok-variable">i</span> <span class="tok-keyword">from</span> <span class="tok-number">0</span> <span class="tok-keyword">up</span> <span class="tok-keyword">to</span> <span class="tok-number">10</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-keyword">if</span> <span class="tok-variable">i</span> <span class="tok-operator">%</span> <span class="tok-number">2</span> <span class="tok-operator">=</span> <span class="tok-number">0</span><span class="tok-punctuation-delimiter">:</span>
@@ -170,7 +169,7 @@ reads from <code>x: []f32</code> and writes to <code>out: mut []f32</code>. The 
 <code>x[&lt;0&gt;]</code> reads four floats starting at position 0. Multiplying by
 <code>&lt;2.0&gt;</code> doubles every lane. <code>out[&lt;0&gt;] &lt;- ...</code> writes all four results.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">twice</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">run</span> <span class="tok-function">twice</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">x</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">2.0</span><span class="tok-operator">&gt;</span></span>
 
 <span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
@@ -183,7 +182,7 @@ reads from <code>x: []f32</code> and writes to <code>out: mut []f32</code>. The 
 <h2 id="4-marking-uniforms">4. Marking uniforms</h2>
 <p>Scratch is a function of racks. <code>&lt;factor: f32&gt;</code> declares a uniform, shared by all the lanes; <code>&lt;factor&gt;</code> uses it. The brackets occur in both places to show where the transition from scalar to rack happens.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scale</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scale</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">values</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">factor</span><span class="tok-operator">&gt;</span></span>
 
 <span class="tok-keyword">run</span> <span class="tok-function">scale_all</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
@@ -197,17 +196,17 @@ reads from <code>x: []f32</code> and writes to <code>out: mut []f32</code>. The 
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">scaled</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <p>Result: <code>main returned 40</code>. Slow code writes factor naked where it is just a number, <code>&lt;factor&gt;</code> at the call site where it enters vector code. Lose the brackets in factor in the scratch and run:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scale</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scale</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">values</span> <span class="tok-operator">*</span> <span class="tok-variable">factor</span>
 </code></pre>
-<p>The message tells you what to write, and tells you that you're doing it on factor. Broadcasting a scalar costs an instruction, which Rake never does in the dark.</p>
+<p>The message tells you what to write, and tells you that you're doing it on factor. Broadcasting a scalar costs an instruction, which Kambr never does in the dark.</p>
 <h2 id="5-loops-and-reductions">5. Loops and reductions</h2>
 <p>In a run, <code>for &lt;i: i32&gt; from &lt;0&gt; up to &lt;n&gt; by &lt;4&gt;:</code> counts in steps of four,
 with a uniform index. <code>sums := &lt;0.0&gt;</code> is a location holding a rack of four
 running sums, <code>sum(sums)</code> adds a rack's lanes into one scalar, and
 <code>let &lt;whole: f32&gt; = ...</code> binds that scalar as a uniform.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">n</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">run</span> <span class="tok-function">total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">n</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">sums</span> <span class="tok-operator">:=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
   <span class="tok-keyword">for</span> <span class="tok-operator">&lt;</span><span class="tok-variable">i</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span> <span class="tok-keyword">from</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span> <span class="tok-keyword">up</span> <span class="tok-keyword">to</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">n</span><span class="tok-operator">&gt;</span></span> <span class="tok-keyword">by</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">4</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-variable">sums</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">sums</span> <span class="tok-operator">+</span> <span class="tok-variable">x</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">i</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span>
@@ -231,7 +230,7 @@ right to left: the expression flows into <code>step</code>. Consecutive stages f
 region of pure arithmetic, and their identifiers are for the reader, so the
 compiler sees <code>positions + velocities * &lt;dt&gt;</code>.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">advance</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">positions</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">velocities</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">dt</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">advance</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">positions</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">velocities</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">dt</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-operator-flow">|</span> <span class="tok-variable">step</span>  <span class="tok-operator-flow">&lt;|</span> <span class="tok-variable">velocities</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">dt</span><span class="tok-operator">&gt;</span></span>
   <span class="tok-operator-flow">|</span> <span class="tok-variable">moved</span> <span class="tok-operator-flow">&lt;|</span> <span class="tok-variable">positions</span> <span class="tok-operator">+</span> <span class="tok-variable">step</span>
   <span class="tok-variable">moved</span>
@@ -250,7 +249,7 @@ tab shows a splat, a multiply and an add.</p>
 <p>A comparison of racks gives a mask, one true or false for each lane, and
 <code>if v &gt; w then v - w else w - v</code> with a mask condition chooses lane by lane.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">distance</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">v</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">w</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">distance</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">v</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">w</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">if</span> <span class="tok-variable">v</span> <span class="tok-operator">&gt;</span> <span class="tok-variable">w</span> <span class="tok-keyword">then</span> <span class="tok-variable">v</span> <span class="tok-operator">-</span> <span class="tok-variable">w</span> <span class="tok-keyword">else</span> <span class="tok-variable">w</span> <span class="tok-operator">-</span> <span class="tok-variable">v</span>
 
 <span class="tok-keyword">run</span> <span class="tok-function">distances</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">a</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">b</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
@@ -270,7 +269,7 @@ takes the other subtraction for that lane. Both subtractions still run on all
 four lanes, because there's only one instruction stream.</p>
 <h2 id="8-tines-and-sweeps">8. Tines and sweeps</h2>
 <p>Taking the square root of a negative value is NaN.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">run</span> <span class="tok-function">all_roots</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
@@ -288,9 +287,9 @@ shows <code>4 NaN 3 1</code> and the sum won't fit in an <code>i32</code>.</p>
 nonnegative inputs. The <code>through</code> block defines <code>rooted</code> only in those
 lanes. The sweep takes the roots there and fills the gaps with zero.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
+<pre class="code code-kambr"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 
-<span class="tok-keyword">rake</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<span class="tok-keyword">comb</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">into</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
@@ -318,7 +317,7 @@ the sum is now 1007. Reset the lesson to restore the original program.</p>
 <h2 id="9-columns">9. Columns</h2>
 <p>One particle is represented in a pack, and many are in a stack, where all particles of one field are in one column, and the number of records in the column is also counted. In a run the whole position column is represented as <code>particles.position</code>, which the compiler iterates rack-wise, plus a final partial rack. The age column of bytes is one byte per record, which is then widened to unsigned 32-bit lanes, which is then converted to floats to do the computation with <code>to_f32</code>.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particles</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particles</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">position</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-property">velocity</span><span class="tok-punctuation-delimiter">;</span>
   <span class="tok-type-builtin">u8</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">age</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
@@ -350,7 +349,7 @@ program, and a <code>mut</code> parameter lets the function write to it. Inside 
 Rust's <code>unsafe { ... }</code> safety boundary, and at <code>}</code> the run resumes vector
 mode.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">record</span> <span class="tok-type">Score</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">record</span> <span class="tok-type">Score</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">best</span><span class="tok-punctuation-delimiter">;</span>
   <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">rounds</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
@@ -390,26 +389,26 @@ the <code>maximum</code> into it as <code>let top = maximum(x[&lt;0&gt;])</code>
 Then restore the reduction outside the block. A reduction or extraction is the
 explicit boundary from a rack to a scalar.</p>
 <p>Slow code can't hold a rack at all, so this separate example is rejected:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">slow</span> <span class="tok-function">total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">slow</span> <span class="tok-function">total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">return</span> <span class="tok-number">0.0</span>
 
 <span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">return</span> <span class="tok-number">0</span>
 </code></pre>
 <h2 id="11-proved-or-refused">11. Proved or refused</h2>
-<p>The target menu selects a profile, and each profile has different rules for compiled programs. Physical profiles keep each rack in one register without calls or spills, and WebAssembly keeps each rack as a single <code>v128</code> and only executes the virtual instructions listed by the profile. Note that Rake doesn't yet have a vector sine:</p>
+<p>The target menu selects a profile, and each profile has different rules for compiled programs. Physical profiles keep each rack in one register without calls or spills, and WebAssembly keeps each rack as a single <code>v128</code> and only executes the virtual instructions listed by the profile. Note that Kambr doesn't yet have a vector sine:</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">wave</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">wave</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">sin</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
-<p>Run this and see the message about unsupported operations, then edit and replace <code>sin(values)</code> with <code>abs(values)</code> and run. Now it compiles and Code shows the vector instruction. A C compiler with a sine of every lane might just call scalar sinf once for each lane and continue, more slowly, but Rake stops and tells you what it can't compile.</p>
+<p>Run this and see the message about unsupported operations, then edit and replace <code>sin(values)</code> with <code>abs(values)</code> and run. Now it compiles and Code shows the vector instruction. A C compiler with a sine of every lane might just call scalar sinf once for each lane and continue, more slowly, but Kambr stops and tells you what it can't compile.</p>
 <h2 id="12-bits">12. Bits</h2>
 <p>Racks hold integers too. A <code>u8s</code> rack holds sixteen bytes, and here each byte
 is one row of an 8 by 8 board, with its bits as the row's cells.
 <code>shift_bits_left</code> and <code>shift_bits_right</code> move every row's bits one cell east
 or west at once, and <code>repeat</code> runs its body a fixed number of times.</p>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-comment">~~ One step of a flood fill on an 8 by 8 board, a row to each byte lane:</span>
+<pre class="code code-kambr"><code><span class="tok-comment">~~ One step of a flood fill on an 8 by 8 board, a row to each byte lane:</span>
 <span class="tok-comment">~~ every reached cell spreads to its east and west neighbours that are open.</span>
 <span class="tok-keyword">scratch</span> <span class="tok-function">spread</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">reached</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">open</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u8s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">east</span> <span class="tok-operator">=</span> <span class="tok-function">shift_bits_left</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">reached</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">1</span><span class="tok-punctuation-bracket">)</span>
@@ -441,7 +440,7 @@ the second word to update a separate total. Neither calculation
 needs the other's result, so the CPU can work on both at once.</p>
 <span data-playground-target="x86-sse2" hidden></span>
 <span data-playground-starter hidden></span>
-<pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">mix</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">input</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">n</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">run</span> <span class="tok-function">mix</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">input</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">n</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">v</span> <span class="tok-operator">:=</span> <span class="tok-variable">out</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span>
   <span class="tok-keyword">for</span> <span class="tok-operator">&lt;</span><span class="tok-variable">i</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span> <span class="tok-keyword">from</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span> <span class="tok-keyword">up</span> <span class="tok-keyword">to</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">n</span><span class="tok-operator">&gt;</span></span> <span class="tok-keyword">by</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">4</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-keyword">let</span> <span class="tok-variable">x</span> <span class="tok-operator">=</span> <span class="tok-variable">input</span><span class="tok-punctuation-bracket">[</span><span class="tok-keyword">unchecked</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">i</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span>
@@ -466,8 +465,8 @@ update before the scalar add. Interleaving puts the scalar rotate
 <p>Change the rotation from 3 to 2 and run again. The result falls to 66,
 but the rows under <strong>Lanes</strong> stay the same. A <code>slow</code> block can read
 the input directly. It can't read individual lanes from <code>v</code>.</p>
-<h2 id="reading-rake">Reading Rake</h2>
-<p>Rake takes much of its look from functional languages such as OCaml, Haskell,
+<h2 id="reading-kambr">Reading Kambr</h2>
+<p>Kambr takes much of its look from functional languages such as OCaml, Haskell,
 Elm and Erlang, and its layout from Python.</p>
 <h3 id="layout">Layout</h3>
 <p>A line ending in <code>:</code> opens the lines indented below it, as in Python, for
@@ -492,12 +491,12 @@ a comparison, so <code>if i % 2 = 0:</code> tests equality where C would write <
 statement <code>if</code> with a colon and a body is the ordinary kind.</p>
 <h3 id="the-marks">The marks</h3>
 <div class="table-scroll"><table><thead><tr><th>Mark</th><th>Read it as</th><th>Familiar from</th></tr></thead><tbody>
-<tr><td><code>&lt;x&gt;</code>, <code>&lt;x: f32&gt;</code></td><td>"the uniform <code>x</code>", the same in every lane</td><td>Rake's own: angle brackets around a scalar</td></tr>
-<tr><td><code>#valid</code></td><td>"the tine <code>valid</code>", a mask of lanes</td><td>Rake's own: the <code>#</code> is drawn like a mask with open lanes</td></tr>
+<tr><td><code>&lt;x&gt;</code>, <code>&lt;x: f32&gt;</code></td><td>"the uniform <code>x</code>", the same in every lane</td><td>Kambr's own: angle brackets around a scalar</td></tr>
+<tr><td><code>#valid</code></td><td>"the tine <code>valid</code>", a mask of lanes</td><td>Kambr's own: the <code>#</code> is drawn like a mask with open lanes</td></tr>
 <tr><td><code>| moved &lt;| e</code></td><td>"<code>e</code> flows into <code>moved</code>"</td><td><code>&lt;|</code> is backward application in Elm and F#, the mirror of <code>|&gt;</code></td></tr>
 <tr><td><code>| #valid =&gt; rooted</code></td><td>"where <code>#valid</code>, take <code>rooted</code>"</td><td>the cases of OCaml's and Haskell's <code>match</code> and <code>case</code>, and the arms of Rust's <code>match</code></td></tr>
 <tr><td><code>_</code></td><td>"every other lane"</td><td>the wildcard pattern of OCaml, Haskell, Rust and Erlang</td></tr>
-<tr><td><code>~~</code></td><td>"a comment to the end of the line"</td><td>Rake's own, like <code>//</code> in C. <code>(* ... *)</code> is a block comment, as in OCaml and Pascal</td></tr>
+<tr><td><code>~~</code></td><td>"a comment to the end of the line"</td><td>Kambr's own, like <code>//</code> in C. <code>(* ... *)</code> is a block comment, as in OCaml and Pascal</td></tr>
 </tbody></table>
 </div><h3 id="brackets">Brackets</h3>
 <p><code>[4]f32</code> is an array of four floats, written before the element type as in
@@ -513,7 +512,8 @@ reads one.</p>
 
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

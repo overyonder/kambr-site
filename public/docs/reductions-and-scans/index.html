@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reductions and scans | Rake</title>
-  <meta name="description" content="Rake's float and integer reductions and inclusive scans: lane order, wrapping arithmetic, strict minimum and maximum, and supported SIMD profiles.">
-  <link rel="canonical" href="https://rake-lang.org/docs/reductions-and-scans/">
-  <meta property="og:title" content="Reductions and scans | Rake">
-  <meta property="og:description" content="Rake's float and integer reductions and inclusive scans: lane order, wrapping arithmetic, strict minimum and maximum, and supported SIMD profiles.">
-  <meta property="og:url" content="https://rake-lang.org/docs/reductions-and-scans/">
+  <title>Reductions and scans | Kambr</title>
+  <meta name="description" content="Kambr's float and integer reductions and inclusive scans: lane order, wrapping arithmetic, strict minimum and maximum, and supported SIMD profiles.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/reductions-and-scans/">
+  <meta property="og:title" content="Reductions and scans | Kambr">
+  <meta property="og:description" content="Kambr's float and integer reductions and inclusive scans: lane order, wrapping arithmetic, strict minimum and maximum, and supported SIMD profiles.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/reductions-and-scans/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Reductions and scans | Rake","name":"Reductions and scans | Rake","description":"Rake's float and integer reductions and inclusive scans: lane order, wrapping arithmetic, strict minimum and maximum, and supported SIMD profiles.","url":"https://rake-lang.org/docs/reductions-and-scans/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Reductions and scans | Kambr","name":"Reductions and scans | Kambr","description":"Kambr's float and integer reductions and inclusive scans: lane order, wrapping arithmetic, strict minimum and maximum, and supported SIMD profiles.","url":"https://kambr.over-yonder.tech/docs/reductions-and-scans/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,7 +68,7 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
@@ -98,7 +97,7 @@
 </div>
 <p>Nothing converts an operand to fit. <code>extract(x, lane)</code> in <a href="/docs/primitives-operations-and-targets/">primitives, operations, and targets</a> also turns a rack into a scalar.</p>
 <p>A scratch can produce the scalar from a reduction, and a run can bind that as a uniform with <code>let &lt;x: T&gt; = ...</code>. This WebAssembly run computes the spread once, and then broadcasts it to all lanes of the output rack:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">top</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">top</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">maximum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">run</span> <span class="tok-function">prefix_sums</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
@@ -117,7 +116,7 @@
   <span class="tok-keyword">return</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">sums</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">3</span><span class="tok-punctuation-bracket">]</span> <span class="tok-operator">*</span> <span class="tok-number">10.0</span> <span class="tok-operator">+</span> <span class="tok-variable">width</span><span class="tok-punctuation-bracket">[</span><span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <p>Register kernels can also perform arithmetic on uniform results, so you can produce a single <code>f32</code> value by subtracting the minimum value in a rack from its maximum:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">spread</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">spread</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">maximum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-</span> <span class="tok-function">minimum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">adjusted_counts</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">counts</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-delimiter">:</span>
@@ -136,7 +135,7 @@ p[i] = step(p[i - 1], x[i])    for i from 1 to N - 1
 <p>A reduction produces <code>p[N - 1]</code> and a scan produces <code>p[0]</code> to <code>p[N - 1]</code> (each scan is inclusive). The fold is always from lane 0 to higher. No implementation is allowed to use a tree or reassociate, contract, or store a larger intermediate value (each addition and multiplication are rounded to binary32, in that order). Racks always have lanes (no empty case, no identity value).</p>
 <p>For mask reductions, the associative bitwise operations allow a tree combination of lane groups in an implementation. <code>all</code> and <code>any</code> give the same truth value regardless of order, and <code>bitmask</code> preserves the bit position of each lane.</p>
 <p>For integer add and mult, wrapping is modulo 2³² (even for signed values), and extrema preserve the ordering of the input (signed or unsigned). These operations are also associative, allowing tree combination of lane groups in an implementation without changing the result. A reduction will include all lanes (values from divisions in an AVX register). For <code>[2, 3, 1, 4]</code>, <code>scan_sum</code> will give <code>[2, 5, 6, 10]</code>. Each invocation begins a new prefix from lane 0; carrying forward the running prefix is separate work (in a general run's loop).</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">total_counts</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">counts</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">total_counts</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">counts</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">u32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">u32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">sum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">counts</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">scratch</span> <span class="tok-function">lowest_score</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">scores</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
@@ -159,7 +158,7 @@ p[i] = step(p[i - 1], x[i])    for i from 1 to N - 1
 <h2 id="restrictions-and-profiles">Restrictions and profiles</h2>
 <p>All lanes of a scan or reduction are dependent and therefore can't be executed under a mask. This means they fail a through block and a stack run, since the mask of the tail would apply to them, and they fall outside fused bindings, since a reduction exits the rack and a scan determines its lanes.</p>
 <p>All profiles implement scans, reductions and mask reductions on <code>f32s</code>, <code>i32s</code>, <code>u32s</code> and float masks. Other integer widths for scans and reductions are WIP.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">running_total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">running_total</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">scan_sum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <div class="table-scroll"><table><thead><tr><th>Profile</th><th>Float reduction or scan</th><th>Mask reductions</th></tr></thead><tbody>
@@ -185,7 +184,8 @@ p[i] = step(p[i - 1], x[i])    for i from 1 to N - 1
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

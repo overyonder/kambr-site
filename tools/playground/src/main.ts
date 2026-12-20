@@ -116,7 +116,7 @@ async function start(root: HTMLElement): Promise<void> {
     lanesPanel.replaceChildren();
     messagesPanel.replaceChildren();
     if (!output.ok) {
-      const location = output.message.match(/playground\.rk:(\d+):(\d+):/);
+      const location = output.message.match(/playground\.kambr:(\d+):(\d+):/);
       if (location) errorAt = { line: Number(location[1]), column: Number(location[2]) };
       messagesPanel.append(message("error", output.message));
       resultPanel.textContent = "The program did not run.";
@@ -159,8 +159,8 @@ async function start(root: HTMLElement): Promise<void> {
     }
     schedule.value = "balanced";
     required<HTMLElement>(root, "[data-target-note]").textContent = wholeProgram
-      ? "WebAssembly supports general runs. On x86 you can also compare instruction order in integer view runs. Results come from Rake’s interpreter."
-      : "Inspect vector code for SSE2, AVX2, AVX-512, NEON or WebAssembly. Results come from Rake's interpreter.";
+      ? "WebAssembly supports general runs. On x86 you can also compare instruction order in integer view runs. Results come from Kambr’s interpreter."
+      : "Inspect vector code for SSE2, AVX2, AVX-512, NEON or WebAssembly. Results come from Kambr's interpreter.";
     history.replaceState(null, "", `#lesson-${lessonIndex + 1}`);
     highlight();
     if (ready) void compile();
@@ -229,10 +229,10 @@ async function start(root: HTMLElement): Promise<void> {
     Parser.init({ locateFile: () => root.dataset.treeSitter! }),
     compiler.ready(),
   ]);
-  const language = await Language.load(root.dataset.rakeLanguage!);
+  const language = await Language.load(root.dataset.kambrLanguage!);
   parser = new Parser();
   parser.setLanguage(language);
-  const querySource = await fetch(root.dataset.rakeHighlights!).then((response) => {
+  const querySource = await fetch(root.dataset.kambrHighlights!).then((response) => {
     if (!response.ok) throw new Error(`Could not load the highlighting query (${response.status})`);
     return response.text();
   });
@@ -330,7 +330,7 @@ function collectLessons(): Lesson[] {
           sibling = sibling.nextSibling;
           continue;
         }
-        const code = sibling.matches("pre.code-rake") ? sibling.querySelector("code") : null;
+        const code = sibling.matches("pre.code-kambr") ? sibling.querySelector("code") : null;
         if (code) {
           if (firstSource === "") firstSource = code.textContent ?? "";
           if (markedStarter && markedSource === "") markedSource = code.textContent ?? "";
@@ -462,7 +462,7 @@ function escapeHtml(text: string): string {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
-const root = document.querySelector<HTMLElement>("[data-rake-playground]");
+const root = document.querySelector<HTMLElement>("[data-kambr-playground]");
 if (root) {
   void start(root).catch((error: unknown) => {
     const detail = error instanceof Error ? error.message : String(error);

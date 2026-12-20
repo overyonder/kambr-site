@@ -4048,7 +4048,7 @@ async function start2(root2) {
     lanesPanel.replaceChildren();
     messagesPanel.replaceChildren();
     if (!output.ok) {
-      const location2 = output.message.match(/playground\.rk:(\d+):(\d+):/);
+      const location2 = output.message.match(/playground\.kambr:(\d+):(\d+):/);
       if (location2) errorAt = { line: Number(location2[1]), column: Number(location2[2]) };
       messagesPanel.append(message("error", output.message));
       resultPanel.textContent = "The program did not run.";
@@ -4086,7 +4086,7 @@ async function start2(root2) {
       target.value = "wasm-simd128";
     }
     schedule.value = "balanced";
-    required(root2, "[data-target-note]").textContent = wholeProgram ? "WebAssembly supports general runs. On x86 you can also compare instruction order in integer view runs. Results come from Rake\u2019s interpreter." : "Inspect vector code for SSE2, AVX2, AVX-512, NEON or WebAssembly. Results come from Rake's interpreter.";
+    required(root2, "[data-target-note]").textContent = wholeProgram ? "WebAssembly supports general runs. On x86 you can also compare instruction order in integer view runs. Results come from Kambr\u2019s interpreter." : "Inspect vector code for SSE2, AVX2, AVX-512, NEON or WebAssembly. Results come from Kambr's interpreter.";
     history.replaceState(null, "", `#lesson-${lessonIndex + 1}`);
     highlight();
     if (ready) void compile();
@@ -4149,10 +4149,10 @@ async function start2(root2) {
     Parser.init({ locateFile: () => root2.dataset.treeSitter }),
     compiler.ready()
   ]);
-  const language = await Language.load(root2.dataset.rakeLanguage);
+  const language = await Language.load(root2.dataset.kambrLanguage);
   parser = new Parser();
   parser.setLanguage(language);
-  const querySource = await fetch(root2.dataset.rakeHighlights).then((response) => {
+  const querySource = await fetch(root2.dataset.kambrHighlights).then((response) => {
     if (!response.ok) throw new Error(`Could not load the highlighting query (${response.status})`);
     return response.text();
   });
@@ -4245,7 +4245,7 @@ function collectLessons() {
           sibling = sibling.nextSibling;
           continue;
         }
-        const code = sibling.matches("pre.code-rake") ? sibling.querySelector("code") : null;
+        const code = sibling.matches("pre.code-kambr") ? sibling.querySelector("code") : null;
         if (code) {
           if (firstSource === "") firstSource = code.textContent ?? "";
           if (markedStarter && markedSource === "") markedSource = code.textContent ?? "";
@@ -4362,7 +4362,7 @@ function required(root2, selector) {
 function escapeHtml(text) {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
-var root = document.querySelector("[data-rake-playground]");
+var root = document.querySelector("[data-kambr-playground]");
 if (root) {
   void start2(root).catch((error) => {
     const detail = error instanceof Error ? error.message : String(error);

@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The slow tier | Rake</title>
-  <meta name="description" content="Rake's slow tier: scalar programs, records, state, embedded data and calls to C, with explicit boundaries between scalar work and vector kernels.">
-  <link rel="canonical" href="https://rake-lang.org/docs/slow-tier/">
-  <meta property="og:title" content="The slow tier | Rake">
-  <meta property="og:description" content="Rake's slow tier: scalar programs, records, state, embedded data and calls to C, with explicit boundaries between scalar work and vector kernels.">
-  <meta property="og:url" content="https://rake-lang.org/docs/slow-tier/">
+  <title>The slow tier | Kambr</title>
+  <meta name="description" content="Kambr's slow tier: scalar programs, records, state, embedded data and calls to C, with explicit boundaries between scalar work and vector kernels.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/slow-tier/">
+  <meta property="og:title" content="The slow tier | Kambr">
+  <meta property="og:description" content="Kambr's slow tier: scalar programs, records, state, embedded data and calls to C, with explicit boundaries between scalar work and vector kernels.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/slow-tier/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The slow tier | Rake","name":"The slow tier | Rake","description":"Rake's slow tier: scalar programs, records, state, embedded data and calls to C, with explicit boundaries between scalar work and vector kernels.","url":"https://rake-lang.org/docs/slow-tier/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The slow tier | Kambr","name":"The slow tier | Kambr","description":"Kambr's slow tier: scalar programs, records, state, embedded data and calls to C, with explicit boundaries between scalar work and vector kernels.","url":"https://kambr.over-yonder.tech/docs/slow-tier/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,13 +68,13 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
     <main class="content">
 <h1 id="the-slow-tier-and-whole-programs">The slow tier and whole programs</h1>
-<p>Slow code is a Rake program's scalar orchestration: records, arrays, module
+<p>Slow code is a Kambr program's scalar orchestration: records, arrays, module
 state, embedded data, control flow and calls to C. It's marked <code>slow</code> so that
 nobody mistakes it for vector code. A whole scalar function is declared
 <code>slow name(...)</code>, and a <code>slow { ... }</code> block is a lexical escape inside a run,
@@ -83,17 +82,17 @@ like Rust's <code>unsafe { ... }</code>, while the rack work around it stays vec
 <p>A program with any slow, run, record, union, state, embed, const or extern
 definition is a whole program. On <code>wasm-simd128</code> and <code>wasm-simd128-relaxed</code> it
 compiles to one C translation unit with a C entry point, the form required
-by a C-only judge. On x86-64 and AArch64, Rake emits native C and objects
+by a C-only judge. On x86-64 and AArch64, Kambr emits native C and objects
 that combine slow orchestration with register kernels, and SSE2, AVX2,
 AVX-512 and NEON also compile <a href="/docs/packs-and-runs/#stack-runs">stack runs</a>.
 The x86 profiles also compile <a href="/docs/packs-and-runs/#x86-view-runs">integer view runs</a>.</p>
 <h2 id="native-kernel-calls">Native kernel calls</h2>
 <p>A native register kernel called from slow code takes uniform <code>f32</code>, <code>bool</code>,
-<code>i32</code> or <code>u32</code> parameters and returns one of those types. Rake selects the
+<code>i32</code> or <code>u32</code> parameters and returns one of those types. Kambr selects the
 kernel's instructions and checks them in the final object, while the platform
 C compiler lowers the slow caller. Other native scalar kernel boundaries
 remain work in progress.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">carry</span><span class="tok-punctuation-bracket">(</span><span class="tok-operator">&lt;</span><span class="tok-variable-parameter">value</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">carry</span><span class="tok-punctuation-bracket">(</span><span class="tok-operator">&lt;</span><span class="tok-variable-parameter">value</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">value</span><span class="tok-operator">&gt;</span></span>
 
 <span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
@@ -102,7 +101,7 @@ remain work in progress.</p>
 <p>Where the selected profile supports it, a kernel may also broadcast its
 uniforms and reduce a rack, including to a Boolean, which reaches slow code as
 C <code>bool</code>:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">all_positive</span><span class="tok-punctuation-bracket">(</span><span class="tok-operator">&lt;</span><span class="tok-variable-parameter">value</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">bool</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">all_positive</span><span class="tok-punctuation-bracket">(</span><span class="tok-operator">&lt;</span><span class="tok-variable-parameter">value</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">bool</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">all</span><span class="tok-punctuation-bracket">(</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">value</span><span class="tok-operator">&gt;</span></span> <span class="tok-operator">&gt;</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
@@ -112,15 +111,15 @@ C <code>bool</code>:</p>
 </code></pre>
 <h2 id="process-arguments">Process arguments</h2>
 <p><code>slow main</code> accepts either no arguments or an argument count and a pointer to byte strings:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">argc</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">argv</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">ptr</span> <span class="tok-keyword">ptr</span> <span class="tok-type-builtin">u8</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">argc</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">argv</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">ptr</span> <span class="tok-keyword">ptr</span> <span class="tok-type-builtin">u8</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">if</span> <span class="tok-function">is_null</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">argv</span><span class="tok-punctuation-bracket">[</span><span class="tok-keyword">unchecked</span> <span class="tok-variable">argc</span><span class="tok-punctuation-bracket">]</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-keyword">return</span> <span class="tok-variable">argc</span>
   <span class="tok-keyword">return</span> <span class="tok-number">255</span>
 </code></pre>
 <p><code>argv[argc]</code> is a null pointer. The strings are zero-terminated byte strings. The strings may have multi-byte characters, encoded as UTF-8. The program must not exceed the array bounds or the string bounds. argc includes the program name at <code>argv[0]</code>.</p>
-<p>This produces C's <code>int main(int argc, char **argv)</code>, which requires the C runtime library on the platform (or WASI libc on WebAssembly). It passes <code>argc</code> and <code>argv</code> as a copied array to <code>main</code>, and frees this when <code>main</code> exits, so don't use the pointer to this array beyond the <code>main</code> call. For <code>rakec --interpret</code> <code>argv[0]</code> is the name of the input file, and for the browser interpreter, it passes only the program and no other arguments.</p>
+<p>This produces C's <code>int main(int argc, char **argv)</code>, which requires the C runtime library on the platform (or WASI libc on WebAssembly). It passes <code>argc</code> and <code>argv</code> as a copied array to <code>main</code>, and frees this when <code>main</code> exits, so don't use the pointer to this array beyond the <code>main</code> call. For <code>kambrc --interpret</code> <code>argv[0]</code> is the name of the input file, and for the browser interpreter, it passes only the program and no other arguments.</p>
 <h2 id="an-example">An example</h2>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Samples</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Samples</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">value</span><span class="tok-punctuation-delimiter">;</span>
   <span class="tok-type-builtin">u8</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">quality</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
@@ -148,7 +147,7 @@ C <code>bool</code>:</p>
 </code></pre>
 <h2 id="slow-blocks">Slow blocks</h2>
 <p><code>slow {</code> enters scalar code and <code>}</code> returns to the surrounding mode. The block may contain scalar loops, calls, records and arrays, and access to module state. The last expression in the block determines the scalar result, or there is no result if the block ends in a semicolon or no expression.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">shift</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">steps</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">run</span> <span class="tok-function">shift</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">steps</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">rack</span> <span class="tok-operator">=</span> <span class="tok-variable">values</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span>
   <span class="tok-keyword">let</span> <span class="tok-operator">&lt;</span><span class="tok-variable">offset</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span> <span class="tok-operator">=</span> <span class="tok-keyword">slow</span> <span class="tok-punctuation-bracket">{</span>
     <span class="tok-variable">total</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span> <span class="tok-operator">:=</span> <span class="tok-number">0</span>
@@ -166,8 +165,8 @@ C <code>bool</code>:</p>
 </code></pre>
 <p>Inside the block, steps is simply a scalar name. Outside the block, <code>&lt;offset&gt;</code> explicitly broadcasts the result.</p>
 <p>A block has lexical scope and can be nested. Its locals are terminated by } and cannot shadow any binding from a surrounding block; sibling blocks can re-use a name. A block within a slow function can use the same mutable locations. A block within a run can use the run's uniforms and scalar-element views, and can write to a mutable view. It cannot access a rack, mask, rack array or stack column. Because a block's result is always scalar or void, it cannot escape any local array, record or borrowed view.</p>
-<p>Statements within the same line are separated by semicolons, as in <code>slow { let x = 2; x + 1 }</code> which gives 3. For multiline bodies, indentation is the same as other Rake bodies. <code>slow {}</code> is an empty block. Inside a slow function's block, a return statement returns from the slow function. There is no early return from a run. Inside a run, break and continue statements within a block only apply to scalar loops within that block.</p>
-<p>A slow block can't appear in a scratch, rake or fused region.
+<p>Statements within the same line are separated by semicolons, as in <code>slow { let x = 2; x + 1 }</code> which gives 3. For multiline bodies, indentation is the same as other Kambr bodies. <code>slow {}</code> is an empty block. Inside a slow function's block, a return statement returns from the slow function. There is no early return from a run. Inside a run, break and continue statements within a block only apply to scalar loops within that block.</p>
+<p>A slow block can't appear in a scratch, comb or fused region.
 In an x86 view run the compiler can place independent rack instructions
 between the instructions of a straight-line scalar block. Stores and
 checks that can trap still happen in order. Try both schedules in
@@ -176,7 +175,7 @@ checks that can trap still happen in order. Try both schedules in
 <div class="table-scroll"><table><thead><tr><th>Definition</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>slow name(parameters) -&gt; T:</code></td><td>a scalar function, with or without <code>-&gt; T</code></td></tr>
 <tr><td><code>extern slow name(parameters) -&gt; T from "header.h"</code></td><td>a C function</td></tr>
-<tr><td><code>record Name { T: field, field; }</code></td><td>a record with Rake's layout</td></tr>
+<tr><td><code>record Name { T: field, field; }</code></td><td>a record with Kambr's layout</td></tr>
 <tr><td><code>record Name from "header.h" { T: field; }</code></td><td>a C struct</td></tr>
 <tr><td><code>union Name from "header.h" { T: field; }</code></td><td>a C union</td></tr>
 <tr><td><code>state name: T := constant</code>, <code>state name: T</code></td><td>module state</td></tr>
@@ -190,7 +189,7 @@ any order and recurse.</p>
 <p>A record declared with a header is a C struct with C's layout. The unit
 includes the header, and each declared scalar, pointer or scalar-array field
 gets a <code>_Static_assert</code> that its C size matches. Function-pointer fields are
-also checked. Other records have Rake's layout. A record can't contain
+also checked. Other records have Kambr's layout. A record can't contain
 itself, directly or through other records.</p>
 <p><code>state</code> is a C static that keeps its value for the life of the process,
 starting from a constant or zero. <code>embed</code> makes a file's bytes a read-only
@@ -201,20 +200,20 @@ integer or float constant as a literal.</p>
 scalars, pointers, records passed by value and typed function pointers.</p>
 <h3 id="opaque-c-pointer-types">Opaque C pointer types</h3>
 <p>An empty header-backed declaration preserves a C API's opaque typedef:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">record</span> <span class="tok-type">wasm_trap_t</span> <span class="tok-keyword">from</span> <span class="tok-string">&quot;wasmtime.h&quot;</span> <span class="tok-punctuation-bracket">{</span><span class="tok-punctuation-bracket">}</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">record</span> <span class="tok-type">wasm_trap_t</span> <span class="tok-keyword">from</span> <span class="tok-string">&quot;wasmtime.h&quot;</span> <span class="tok-punctuation-bracket">{</span><span class="tok-punctuation-bracket">}</span>
 <span class="tok-keyword">record</span> <span class="tok-type">wasmtime_caller_t</span> <span class="tok-keyword">from</span> <span class="tok-string">&quot;wasmtime.h&quot;</span> <span class="tok-punctuation-bracket">{</span><span class="tok-punctuation-bracket">}</span>
 
 <span class="tok-keyword">extern</span> <span class="tok-keyword">slow</span> <span class="tok-function">inspect</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">caller</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">ptr</span> <span class="tok-type">wasmtime_caller_t</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-keyword">ptr</span> <span class="tok-type">wasm_trap_t</span> <span class="tok-keyword">from</span> <span class="tok-string">&quot;wasmtime.h&quot;</span>
 </code></pre>
 <p>The header alone defines the type's layout. These types are used through
 pointers, including exact pointee types in callback signatures, and by-value
-use, record construction and empty Rake-owned records are rejected.</p>
+use, record construction and empty Kambr-owned records are rejected.</p>
 <h3 id="c-unions">C unions</h3>
 <p>A header-backed union's members all overlap the same storage, and C
 determines its size, alignment and ABI. An ordinary slow parameter borrows a
 union as it borrows a record, while an imported C parameter passes it by
 value.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">union</span> <span class="tok-type">foreign_value_t</span> <span class="tok-keyword">from</span> <span class="tok-string">&quot;values.h&quot;</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">union</span> <span class="tok-type">foreign_value_t</span> <span class="tok-keyword">from</span> <span class="tok-string">&quot;values.h&quot;</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">i32</span><span class="tok-punctuation-delimiter">;</span>
   <span class="tok-type-builtin">i64</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">i64</span><span class="tok-punctuation-delimiter">;</span>
   <span class="tok-type-builtin">f64</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">f64</span><span class="tok-punctuation-delimiter">;</span>
@@ -225,7 +224,7 @@ value.</p>
   <span class="tok-keyword">return</span> <span class="tok-type">foreign_value_t</span> <span class="tok-punctuation-bracket">{</span> <span class="tok-property">i64</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-variable">value</span> <span class="tok-punctuation-bracket">}</span>
 </code></pre>
 <p>A union literal selects exactly one member, and a field assignment changes the
-active member. Rake adds no hidden tag and doesn't define reading an inactive
+active member. Kambr adds no hidden tag and doesn't define reading an inactive
 member, so read the member selected by the C API's protocol, such as a
 neighbouring tag, and use a numeric <code>bitcast</code> for an equal-width bit
 conversion. Reading
@@ -235,7 +234,7 @@ caller's responsibility.</p>
 may use primitive spellings such as <code>i32</code>, as in <code>value.i32</code>. The generated C
 checks that the header declares a union whose declared members overlap at
 offset zero with matching sizes. The interpreter rejects C union storage,
-which has no platform C layout, and Rake-owned union layouts remain work in
+which has no platform C layout, and Kambr-owned union layouts remain work in
 progress.</p>
 <h2 id="types">Types</h2>
 <div class="table-scroll"><table><thead><tr><th>Type</th><th>Meaning</th></tr></thead><tbody>
@@ -332,7 +331,7 @@ pointers.</p>
 pointer's access, so a view formed from <code>ptr const T</code> is <code>[]T</code>. A writable
 view may be borrowed as <code>[]T</code>. The caller is responsible for a pointer's
 lifetime, bounds and alignment.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">slow</span> <span class="tok-function">read</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">value</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">ptr</span> <span class="tok-keyword">const</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">slow</span> <span class="tok-function">read</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">value</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">ptr</span> <span class="tok-keyword">const</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">return</span> <span class="tok-variable">value</span><span class="tok-punctuation-bracket">[</span><span class="tok-keyword">unchecked</span> <span class="tok-number">0</span><span class="tok-punctuation-bracket">]</span>
 
 <span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
@@ -355,7 +354,7 @@ qualifiers in imported and exported C declarations.
 <code>bitcast(ptr (), pointer)</code> erases a data pointer's type, and
 <code>bitcast(ptr Context, opaque)</code> restores it. When accessed, the context needs
 to remain alive and have the restored type and alignment.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">record</span> <span class="tok-type">Context</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">record</span> <span class="tok-type">Context</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">total</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
 
@@ -372,19 +371,19 @@ to remain alive and have the restored type and alignment.</p>
   <span class="tok-keyword">return</span> <span class="tok-function">apply</span><span class="tok-punctuation-bracket">(</span><span class="tok-function">addr</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">add</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-function-builtin">bitcast</span><span class="tok-punctuation-bracket">(</span><span class="tok-keyword">ptr</span> <span class="tok-type-builtin"><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span></span><span class="tok-punctuation-delimiter">,</span> <span class="tok-function">addr</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">context</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-bracket">)</span>
 </code></pre>
 <p>Function pointers can be stored in records, arrays and module state, returned
-from functions and passed between C and Rake. A binding is called as
+from functions and passed between C and Kambr. A binding is called as
 <code>callback(arguments)</code>, and a record field is bound first, as in
 <code>let callback = hooks.callback</code>. A zero-initialised function pointer is null,
 so <code>is_null(callback)</code> detects it, and calling it traps.</p>
-<p>Ordinary slow aggregate parameters borrow through Rake's own convention, so a
+<p>Ordinary slow aggregate parameters borrow through Kambr's own convention, so a
 slow callback that accepts a record or array needs an explicit <code>ptr T</code>
 parameter. <code>addr(main)</code> is rejected because the process entry has a
 compiler-generated startup adapter. Function pointers can't be converted to
 data pointers, and slow code has no closures or lambdas.</p>
 <h2 id="calling-vector-code">Calling vector code</h2>
 <p>Slow code calls a stack run as an expression returning its result's stack, a
-general run as a statement, and a scratch or rake as an expression:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">score</span><span class="tok-punctuation-bracket">(</span><span class="tok-operator">&lt;</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">y</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
+general run as a statement, and a scratch or comb as an expression:</p>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">score</span><span class="tok-punctuation-bracket">(</span><span class="tok-operator">&lt;</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">y</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-function">extract</span><span class="tok-punctuation-bracket">(</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">x</span><span class="tok-operator">&gt;</span></span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">y</span><span class="tok-operator">&gt;</span></span> <span class="tok-operator">+</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">1.0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-delimiter">,</span> <span class="tok-number">0</span><span class="tok-punctuation-bracket">)</span>
 
 <span class="tok-keyword">slow</span> <span class="tok-function">main</span><span class="tok-punctuation-bracket">(</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">:</span>
@@ -396,21 +395,21 @@ general run as a statement, and a scratch or rake as an expression:</p>
 <p>Views and stacks are passed bare, and an array passed where a view is
 expected lends all its elements. Every scalar argument is marked <code>&lt;...&gt;</code>, as
 in <code>&lt;name&gt;</code>, <code>&lt;3&gt;</code>, <code>&lt;record.field&gt;</code> or <code>&lt;view[index]&gt;</code>, because it becomes a
-rack in the callee. Slow code can call a scratch or rake only when all its
+rack in the callee. Slow code can call a scratch or comb only when all its
 parameters are uniform and its result is a scalar.</p>
 <h2 id="the-explicitness-rules">The explicitness rules</h2>
 <ul>
 <li>Slow code can not name, hold, pass or return a rack, mask or rack array.</li>
-<li>Slow code can only get at vector work by calling a run, or a scratch or rake with uniform parameters, and all scalar that gets converted to a rack is tagged <code>&lt;...&gt;</code> at the call. A <code>&lt;...&gt;</code> tag anywhere else in slow code is an error.</li>
+<li>Slow code can only get at vector work by calling a run, or a scratch or comb with uniform parameters, and all scalar that gets converted to a rack is tagged <code>&lt;...&gt;</code> at the call. A <code>&lt;...&gt;</code> tag anywhere else in slow code is an error.</li>
 <li>Outside a slow block, vector code cannot call slow code or an extern, or access module state.</li>
 <li>Inside vector code, uniform scalars are tagged at declaration and use, broadcasts are explicit, and a computation that cannot fit in the target's racks is rejected.</li>
 <li>A run can hold a rack alive across a slow block, but it cannot be captured or converted to scalar lanes in the block.</li>
 <li>Slow code cannot appear in a fused binding.</li>
 <li>Slow code's if is scalar control flow around vector calls, and never lane selection, which is still the province of tines, through, sweeps and mask ifs.</li>
 </ul>
-<p>Scratches, rakes and runs in an entire program are subject to the same selection, C emission, checking and object verification as they would be in any other program, and slow code is just plain C around them.</p>
+<p>Scratches, combs and runs in an entire program are subject to the same selection, C emission, checking and object verification as they would be in any other program, and slow code is just plain C around them.</p>
 <h2 id="executable-semantics">Executable semantics</h2>
-<p><code>rakec --interpret</code> defines what a whole program means, independently of its
+<p><code>kambrc --interpret</code> defines what a whole program means, independently of its
 C. It runs slow code over values, copying records and arrays and aliasing
 views and pointers. It traps where the C traps: checked arithmetic,
 conversions, indexing, slices and the counts at run calls, and only the frame
@@ -424,14 +423,14 @@ implementation there, so programs that call C are tested through C.</p>
 block. The helper receives uniforms by value and views as pointer and
 count pairs. In an x86 view run the compiler selects the instructions
 for the block directly. Ordinary slow functions still use the C ABI.</p>
-<p>All aggregate local variables of a slow function together constitute a single stack frame. Frames of up to 256 bytes are allocated on the host stack; larger ones are allocated in Rake's bounded arena, which on WebAssembly is linear memory; on native targets the arena is thread-local. On WebAssembly this avoids large locals on the C stack; wasm-ld places the stack (default size 64 KiB) after static data, so an overflow would write over that static data, without trapping. <code>RAKE_FRAME_BYTES</code> sets the size of the arena (4 MiB by default if not overridden when compiling the C), including alignment padding. Each frame is released on normal return from the call, copying back any returned value. Exceeding the capacity of the arena or not being able to allocate one for the current thread causes a trap. Non-local exits like C longjmp do not clean up frames; such exits are not supported between active Rake frames.</p>
+<p>All aggregate local variables of a slow function together constitute a single stack frame. Frames of up to 256 bytes are allocated on the host stack; larger ones are allocated in Kambr's bounded arena, which on WebAssembly is linear memory; on native targets the arena is thread-local. On WebAssembly this avoids large locals on the C stack; wasm-ld places the stack (default size 64 KiB) after static data, so an overflow would write over that static data, without trapping. <code>KAMBR_FRAME_BYTES</code> sets the size of the arena (4 MiB by default if not overridden when compiling the C), including alignment padding. Each frame is released on normal return from the call, copying back any returned value. Exceeding the capacity of the arena or not being able to allocate one for the current thread causes a trap. Non-local exits like C longjmp do not clean up frames; such exits are not supported between active Kambr frames.</p>
 <h2 id="verification">Verification</h2>
 <p>For a native mixed program, <code>--emit-obj</code> and <code>--verify-native</code> both check each
 embedded register kernel, stack run and x86 view run in the final object. The
 ordinary slow functions keep the platform compiler's C semantics and aren't
 held to these instruction checks. A slow-only unit uses <code>--emit-obj</code>.</p>
-<p>On WebAssembly, <code>rakec --verify-native</code> compiles and disassembles the unit.
-Every scratch and rake needs to use only locals, constants and register SIMD.
+<p>On WebAssembly, <code>kambrc --verify-native</code> compiles and disassembles the unit.
+Every scratch and comb needs to use only locals, constants and register SIMD.
 A run may call only the scalar helpers for its explicit slow blocks, matched
 by each call's relocation, and the verifier rejects every other call,
 indirect or tail calls, and <code>global.get</code> or <code>global.set</code>. A run therefore has
@@ -473,7 +472,8 @@ rules, so Clang may use SIMD moves to copy its aggregates.</p>
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-; Rake canonical syntax highlighting
+; Kambr canonical syntax highlighting
 
 (identifier) @variable
 
@@ -12,7 +12,7 @@
   "record"
   "union"
   "scratch"
-  "rake"
+  "comb"
   "run"
   "slow"
   "extern"
@@ -67,7 +67,7 @@
 
 (pack_definition name: (type_identifier) @type)
 (scratch_definition name: (identifier) @function)
-(rake_definition name: (identifier) @function)
+(comb_definition name: (identifier) @function)
 (run_definition name: (identifier) @function)
 (slow_definition name: (identifier) @function)
 (extern_definition name: (identifier) @function)
@@ -94,7 +94,7 @@
 (through_statement name: (identifier) @variable)
 (stack_result stack: (identifier) @variable)
 
-; Rake marks one idea with each symbol: a tine is a mask, angle brackets a
+; Kambr marks one idea with each symbol: a tine is a mask, angle brackets a
 ; uniform, and the bars and arrows of a fused binding or sweep a data flow.
 (tine "#" @tag (tine_name) @tag)
 (scalar_parameter "<" @constant ">" @constant)

@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vectors cheat sheet | Rake</title>
+  <title>Vectors cheat sheet | Kambr</title>
   <meta name="description" content="CPU and GPU vector terminology explained with diagrams: lanes, masks, gather, shuffle, splat, reductions, warps, memory access and execution costs.">
-  <link rel="canonical" href="https://rake-lang.org/docs/vectors/">
-  <meta property="og:title" content="Vectors cheat sheet | Rake">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/vectors/">
+  <meta property="og:title" content="Vectors cheat sheet | Kambr">
   <meta property="og:description" content="CPU and GPU vector terminology explained with diagrams: lanes, masks, gather, shuffle, splat, reductions, warps, memory access and execution costs.">
-  <meta property="og:url" content="https://rake-lang.org/docs/vectors/">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/vectors/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Vectors cheat sheet | Rake","name":"Vectors cheat sheet | Rake","description":"CPU and GPU vector terminology explained with diagrams: lanes, masks, gather, shuffle, splat, reductions, warps, memory access and execution costs.","url":"https://rake-lang.org/docs/vectors/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Vectors cheat sheet | Kambr","name":"Vectors cheat sheet | Kambr","description":"CPU and GPU vector terminology explained with diagrams: lanes, masks, gather, shuffle, splat, reductions, warps, memory access and execution costs.","url":"https://kambr.over-yonder.tech/docs/vectors/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,13 +68,13 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
     <main class="content">
 <h1 id="vectors-cheat-sheet">Vectors cheat sheet</h1>
-<p>Vector operations are operations which work on multiple values at once. This page describes the terminology for such operations, first as applied to CPU registers and then to GPU threads. (See the <a href="/docs/glossary/">language glossary</a> for Rake's terminology, and see <a href="/docs/primitives-operations-and-targets/">primitives, operations, and targets</a> for what Rake implements. Rake's <a href="/docs/gpu/">GPU profiles</a> are currently a design.) Examples are given using 4-lane vectors, so that you can follow the values. A vector operation is a function which performs the same operation on multiple values. For example, on the CPU, an operation of adding two 4-byte values together might be performed by adding each byte together to produce a 4-byte result</p>
+<p>Vector operations are operations which work on multiple values at once. This page describes the terminology for such operations, first as applied to CPU registers and then to GPU threads. (See the <a href="/docs/glossary/">language glossary</a> for Kambr's terminology, and see <a href="/docs/primitives-operations-and-targets/">primitives, operations, and targets</a> for what Kambr implements. Kambr's <a href="/docs/gpu/">GPU profiles</a> are currently a design.) Examples are given using 4-lane vectors, so that you can follow the values. A vector operation is a function which performs the same operation on multiple values. For example, on the CPU, an operation of adding two 4-byte values together might be performed by adding each byte together to produce a 4-byte result</p>
 <p><a href="#cpu">CPU</a> · <a href="#gpu">GPU</a></p>
 <h2 id="cpu">CPU</h2>
 <h3 id="values-lanes-and-registers">Values, lanes and registers</h3>
@@ -110,7 +109,7 @@
 <div class="table-scroll"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
 <tr><td>Scalar</td><td>One value, such as a single float.</td></tr>
 <tr><td>f32 / FP32 / binary32</td><td>A 32-bit IEEE 754 float, C's <code>float</code>. <code>f64</code> / FP64 uses 64 bits.</td></tr>
-<tr><td>Vector / packed value</td><td>Several elements held together in a register. In Rake, <code>pack</code> declares a record instead.</td></tr>
+<tr><td>Vector / packed value</td><td>Several elements held together in a register. In Kambr, <code>pack</code> declares a record instead.</td></tr>
 <tr><td>Element / lane</td><td>An element is a stored value, and a lane is its position within a vector operation.</td></tr>
 <tr><td>SIMD</td><td>Single instruction, multiple data: one instruction operates on several elements.</td></tr>
 <tr><td>Uniform / varying</td><td>A uniform has the same value in every lane, while a varying value can differ by lane.</td></tr>
@@ -220,7 +219,7 @@
 <tr><td>Gather / scatter</td><td>Load or store through one index per lane: <code>out[i] = memory[index[i]]</code> and <code>memory[index[i]] = value[i]</code>. A scatter needs a rule for duplicate destinations.</td></tr>
 <tr><td>Alignment</td><td>An address that's a multiple of a byte boundary. Unaligned access support and cost vary by instruction.</td></tr>
 <tr><td>Cache line / locality</td><td>A cache's unit of transfer, a block of nearby bytes. Good locality means reusing data or using nearby data.</td></tr>
-<tr><td>AoS / SoA / AoSoA</td><td>Records stored whole (<code>x0,y0,x1,y1,…</code>), as separate field columns (<code>x0,x1,…</code> and <code>y0,y1,…</code>), or as small SoA tiles. Rake's stack uses SoA.</td></tr>
+<tr><td>AoS / SoA / AoSoA</td><td>Records stored whole (<code>x0,y0,x1,y1,…</code>), as separate field columns (<code>x0,x1,…</code> and <code>y0,y1,…</code>), or as small SoA tiles. Kambr's stack uses SoA.</td></tr>
 <tr><td>Aliasing / overlap</td><td>Different pointers referring to the same memory, so a vectorised loop needs rules for overlapping reads and writes.</td></tr>
 <tr><td>Strip mining / tail</td><td>Dividing a loop into vector-sized chunks, and the incomplete final chunk, handled by masking or separate cleanup.</td></tr>
 </tbody></table>
@@ -256,7 +255,7 @@
 </div>
 <figcaption>The underscore marks an inactive lane. Loop control advances from rack to rack, and the arithmetic works across each rack's lanes, including the tail's active lanes.</figcaption>
 </figure>
-<p>A stream update is a traversal where the result is written - either to a separate output (out of place), or back into the input (in place). In-place updates require rules for overlap so stores don't clobber inputs before they are used. In Rake this is called a <a href="/docs/packs-and-runs/#stack-runs">stack run</a> and is described on whole columns, but the compiler does the traversal. Uniform loop control and address calculation progress through memory, the arithmetic is vectorised.</p>
+<p>A stream update is a traversal where the result is written - either to a separate output (out of place), or back into the input (in place). In-place updates require rules for overlap so stores don't clobber inputs before they are used. In Kambr this is called a <a href="/docs/packs-and-runs/#stack-runs">stack run</a> and is described on whole columns, but the compiler does the traversal. Uniform loop control and address calculation progress through memory, the arithmetic is vectorised.</p>
 <h3 id="compilation-and-cost">Compilation and cost</h3>
 <div class="table-scroll"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
 <tr><td>Intrinsic</td><td>A compiler-provided function that requests a specific instruction's semantics.</td></tr>
@@ -270,7 +269,7 @@
 <tr><td>ABI / calling convention</td><td>Rules for data layout, argument and result locations, and register preservation across calls.</td></tr>
 </tbody></table>
 </div>
-<p>SIMD execution and layout costs are covered in <a href="https://ispc.github.io/perfguide.html">ISPC's performance guide</a>. Rake's <a href="/docs/backend/">backend</a> has the checked lowering.</p>
+<p>SIMD execution and layout costs are covered in <a href="https://ispc.github.io/perfguide.html">ISPC's performance guide</a>. Kambr's <a href="/docs/backend/">backend</a> has the checked lowering.</p>
 <h2 id="gpu">GPU</h2>
 <h3 id="threads-warps-and-workgroups">Threads, warps and workgroups</h3>
 <p>In a GPU, each thread has its own set of values and there is a set of threads performing lane-parallel work, so the above arithmetic notions of the CPU also apply to the GPU in terms of the values in each lane. A GPU shuffle is the operation of exchanging values among the threads, similar to a CPU register shuffle but with additional restrictions on participation.</p>
@@ -380,7 +379,7 @@
 <tr><td>Artifact verification</td><td>Checking properties of exact executable bytes for one architecture and toolchain, which don't carry over to a rebuild.</td></tr>
 </tbody></table>
 </div>
-<p><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html#registers">CUDA's resource discussion</a> and <a href="https://docs.nvidia.com/cuda/cuda-binary-utilities/">binary utilities</a> cover registers, occupancy, and artifact inspection. The proposed GPU profiles in Rake allow for the verification of the mapping of lanes and the required properties of the allocated registers and memory.</p>
+<p><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html#registers">CUDA's resource discussion</a> and <a href="https://docs.nvidia.com/cuda/cuda-binary-utilities/">binary utilities</a> cover registers, occupancy, and artifact inspection. The proposed GPU profiles in Kambr allow for the verification of the mapping of lanes and the required properties of the allocated registers and memory.</p>
 
     </main>
 <nav class="page-contents" aria-label="On this page">
@@ -392,7 +391,8 @@
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

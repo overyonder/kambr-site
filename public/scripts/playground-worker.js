@@ -9,7 +9,7 @@
       return;
     }
     try {
-      const result = rakePlaygroundCompile(request.source, request.target);
+      const result = kambrPlaygroundCompile(request.source, request.target);
       self.postMessage({ type: "result", id: request.id, result });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);

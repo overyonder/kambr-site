@@ -3,64 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rake: a programming language for SIMD kernels</title>
-  <meta name="description" content="Rake is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.">
-  <link rel="canonical" href="https://rake-lang.org/">
-  <meta property="og:title" content="Rake: a programming language for SIMD kernels">
-  <meta property="og:description" content="Rake is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.">
-  <meta property="og:url" content="https://rake-lang.org/">
+  <title>Kambr: a programming language for SIMD kernels</title>
+  <meta name="description" content="Kambr is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/">
+  <meta property="og:title" content="Kambr: a programming language for SIMD kernels">
+  <meta property="og:description" content="Kambr is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Rake","url":"https://rake-lang.org/","description":"Rake is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.","codeRepository":"https://github.com/rakelang/rake","programmingLanguage":"Rake","version":"0.7.0","license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
-
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Kambr","url":"https://kambr.over-yonder.tech/","description":"Kambr is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.","codeRepository":"https://github.com/rakelang/kambr","programmingLanguage":"Kambr","version":"0.8.0","license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+<script type="module" src="/scripts/lanes.js?v=7c5e9ebf"></script>
 </head>
 <body class="layout-home">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 
     <main class="content">
-<div class="home-intro">
-<img class="home-intro-image" src="/images/wallpaper.webp" alt="The Rake mark, a rake's head drawn as a grid of tines, above furrows of raked sand" width="1024" height="1536">
-<div>
-<h1>Rake</h1>
-<p>Rust handles safety with <code>unsafe {}</code>, and Rake handles speed with <code>slow {}</code>.</p>
-<p>In Rust the type system and the borrow checker ensure memory safety in safe code, and within an <code>unsafe</code> block it's your responsibility. In Rake the compiler enforces that vector calculations become vector instructions (checking the generated assembly for you, and failing to compile if it can't keep your calculations vectorised). A <code>slow { ... }</code> block tells Rake exactly which work can use scalar instructions.</p>
-<p>Rake is a SIMD (vector) programming language for calculations where you do the same thing to lots of numbers at once. Currently there are profiles for CPUs and WebAssembly, and in the future there will be profiles for GPUs that keep parallel work across warp lanes, put matrix products on the tensor cores in their declared formats, and compile each fused region to a single kernel (or fail to compile).</p>
+<section class="home-intro">
+<div class="home-copy">
+<a class="family" href="https://archivist.over-yonder.tech/">Built for Archivist</a>
+<h1>Kambr checks your SIMD code at compile time.</h1>
+<p>Kambr is a language for SIMD kernels. The compiler emits vector instructions or points to the operation it can’t vectorise. Mark scalar work with <code>slow</code>.</p>
 <ul class="link-row">
-<li><a class="link-button" href="/docs/">Documentation</a></li>
-<li><a class="link-button" href="/docs/playground/">Tutorial</a></li>
-<li><a class="link-button" href="https://github.com/rakelang/rake">Compiler on GitHub</a></li>
+<li><a class="link-button primary" href="/docs/playground/">Try the playground</a></li>
+<li><a class="link-button" href="/docs/">Read the docs</a></li>
 </ul>
 </div>
+<figure class="root-demo">
+<figcaption><strong>safe_root</strong> <span>AVX2 · 8 × f32</span></figcaption>
+<p>Take each square root. Return zero for negative inputs.</p>
+<div class="lanes">
+<div class="lane"><button type="button" aria-label="Lane 1, input 16" disabled>16</button><span aria-hidden="true">√</span><output aria-label="Lane 1 result">4</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 2, input -9" disabled>−9</button><span aria-hidden="true">–</span><output aria-label="Lane 2 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 3, input 25" disabled>25</button><span aria-hidden="true">√</span><output aria-label="Lane 3 result">5</output></div>
+<div class="lane"><button type="button" aria-label="Lane 4, input 0" disabled>0</button><span aria-hidden="true">√</span><output aria-label="Lane 4 result">0</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 5, input -4" disabled>−4</button><span aria-hidden="true">–</span><output aria-label="Lane 5 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 6, input 36" disabled>36</button><span aria-hidden="true">√</span><output aria-label="Lane 6 result">6</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 7, input -1" disabled>−1</button><span aria-hidden="true">–</span><output aria-label="Lane 7 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 8, input 49" disabled>49</button><span aria-hidden="true">√</span><output aria-label="Lane 8 result">7</output></div>
 </div>
-<h2 id="scalar-and-vector-instructions-in-one-loop">Scalar and vector instructions in one loop</h2>
-<p>Hashr calculates four checksums for each file. While MD5 waits for the
-result of one addition, the CPU can work on SHA-1 or SHA-256. Rake's x86
-scheduler interleaves the scalar instructions in a <code>slow</code> block with
-independent vector instructions.</p>
-<p>On a Ryzen 7 5800X3D, changing just the instruction order cut the CPU
-time for 64 MiB from <strong>97.1 ms to 76.0 ms</strong>. The hand-scheduled assembly
-took 78.9 ms and Hashr in Odin took 90.5 ms.</p>
-<p><a href="/docs/playground/#lesson-13">Compare the two instruction orders in lesson 13</a>
-or <a href="/docs/comparisons/#four-checksums-in-one-pass">see the benchmarks</a>.</p>
+<div class="lane-controls" hidden><span>Tap a number to toggle its mask.</span><button type="button">Reset</button></div>
+</figure>
+</section>
+<section class="home-proof" aria-labelledby="scalar-and-vector-instructions-in-one-loop">
+<div>
+<h2 id="scalar-and-vector-instructions-in-one-loop">Four checksums in one pass</h2>
+<p>We built <a href="https://archivist.over-yonder.tech/hashing">Hashr</a> to identify game files as Archivist unpacks them. While MD5 waits for one addition, the CPU can work on SHA-1 or SHA-256.</p>
+<p>Kambr’s x86 scheduler cut CPU time by <strong>22%</strong> just by reordering the instructions.</p>
+<p><a href="/docs/playground/#lesson-13">Try both schedules in lesson 13</a> · <a href="/docs/comparisons/#four-checksums-in-one-pass">See the benchmark</a></p>
+</div>
+<figure class="checksum-chart">
+<figcaption>CPU time for 64 MiB <span>Lower is better</span></figcaption>
+<div><span>Kambr, source order</span><b>97.1 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="971" height="7" rx="2"/></svg></div>
+<div><span>Hashr in Odin</span><b>90.5 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="905" height="7" rx="2"/></svg></div>
+<div><span>Hand-scheduled assembly</span><b>78.9 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="789" height="7" rx="2"/></svg></div>
+<div><span>Kambr, interleaved</span><b>76.0 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="760" height="7" rx="2"/></svg></div>
+<p>Ryzen 7 5800X3D · one thread · median of 21 runs</p>
+</figure>
+</section>
 <h2 id="checked-vectorisation">Checked vectorisation</h2>
 <p>Suppose we need square roots of a column of numbers, with zero for the negative cases. Using the normal C looping constructs, this is very readable:</p>
 <pre class="code code-c"><code><span class="tok-keyword">#include</span> <span class="tok-string">&lt;math.h&gt;</span>
@@ -84,12 +101,12 @@ or <a href="/docs/comparisons/#four-checksums-in-one-pass">see the benchmarks</a
 }
 </code></pre>
 <p>The C compiler can still produce a binary from this, but in this case the loop ends up using the scalar sinf library function once for each element. The build succeeds nonetheless, so you'd need to check the vectorisation diagnostics or the assembly output to see the work had degenerated to scalar.</p>
-<p>The Rake build system enforces the vector requirement in the compilation step:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">reject_sin</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<p>The Kambr build system enforces the vector requirement in the compilation step:</p>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">reject_sin</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-operator-flow">|</span> <span class="tok-variable">result</span> <span class="tok-operator-flow">&lt;|</span> <span class="tok-function">sin</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-variable">result</span>
 </code></pre>
-<pre class="code code-text"><code>$ rakec --verify-native --target x86-avx2 demo/soa-proof/rake/reject_sin.rk
+<pre class="code code-text"><code>$ kambrc --verify-native --target x86-avx2 demo/soa-proof/kambr/reject_sin.kambr
 native lowering: call to 'sin' is not supported by native scratch lowering
 </code></pre>
 <p>In this case the profile doesn't have any vector lowering for the operation, so it stops at the offending line before the scalar loop makes it into the application.</p>
@@ -133,14 +150,14 @@ native lowering: call to 'sin' is not supported by native scratch lowering
     }
 }
 </code></pre>
-<p>In Rake we specify which lanes are valid and how to compute them. The profile will figure out the width, and the compiler will take care of the loads, stores and tail:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Samples</span> <span class="tok-punctuation-bracket">{</span>
+<p>In Kambr we specify which lanes are valid and how to compute them. The profile will figure out the width, and the compiler will take care of the loads, stores and tail:</p>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Samples</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">value</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
 
 <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 
-<span class="tok-keyword">rake</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<span class="tok-keyword">comb</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">into</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">sweep</span><span class="tok-punctuation-delimiter">:</span>
@@ -153,8 +170,8 @@ native lowering: call to 'sin' is not supported by native scratch lowering
 <h3 id="a-polynomial-sine">A polynomial sine</h3>
 <p>If our angles stay between −0.5 and 0.5 radians, we can approximate sine
 with a ninth-degree polynomial. It uses only multiplies and adds, so
-Rake can check every vector operation.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">bounded_sine</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+Kambr can check every vector operation.</p>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">bounded_sine</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">square</span> <span class="tok-operator">=</span> <span class="tok-variable">values</span> <span class="tok-operator">*</span> <span class="tok-variable">values</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">fifth</span> <span class="tok-operator">=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0000027557319223985893</span><span class="tok-operator">&gt;</span></span> <span class="tok-operator">*</span> <span class="tok-variable">square</span> <span class="tok-operator">-</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0001984126984126984</span><span class="tok-operator">&gt;</span></span>
   <span class="tok-keyword">let</span> <span class="tok-variable">fourth</span> <span class="tok-operator">=</span> <span class="tok-variable">fifth</span> <span class="tok-operator">*</span> <span class="tok-variable">square</span> <span class="tok-operator">+</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.008333333333333333</span><span class="tok-operator">&gt;</span></span>
@@ -163,14 +180,14 @@ Rake can check every vector operation.</p>
   <span class="tok-variable">values</span> <span class="tok-operator">*</span> <span class="tok-variable">second</span>
 </code></pre>
 <h3 id="measured-execution">Measured execution</h3>
-<p>These bars go back to the square root example. All four of these versions run on the same million-element input. The GCC automatic vectoriser can cope with this loop, so the two vectorised versions and Rake finish about the same time.</p>
+<p>These bars go back to the square root example. All four of these versions run on the same million-element input. The GCC automatic vectoriser can cope with this loop, so the two vectorised versions and Kambr finish about the same time.</p>
 <figure class="diagram diagram-benchmark">
 <div class="diagram-panels">
 <div class="diagram-panel">
 <h4>All four versions</h4>
 <svg viewBox="0 0 320 260" role="img" aria-labelledby="benchmark-all-title benchmark-all-desc">
 <title id="benchmark-all-title">Square roots over a million floats</title>
-<desc id="benchmark-all-desc">Median time in milliseconds: scalar C 4.003, autovectorized C 0.147, C intrinsics 0.146 and Rake 0.147. All bars start at zero on the same scale.</desc>
+<desc id="benchmark-all-desc">Median time in milliseconds: scalar C 4.003, autovectorized C 0.147, C intrinsics 0.146 and Kambr 0.147. All bars start at zero on the same scale.</desc>
 <text class="diagram-label" x="112" y="22">Time (ms), smaller is faster</text>
 <text class="diagram-label" x="8" y="65">Scalar C</text>
 <rect class="diagram-operation" x="112" y="42" width="180.12" height="24" rx="3"/>
@@ -181,7 +198,7 @@ Rake can check every vector operation.</p>
 <text class="diagram-label" x="8" y="165">C intrinsics</text>
 <rect class="diagram-operation" x="112" y="142" width="6.59" height="24" rx="3"/>
 <text class="diagram-label" x="128" y="161">0.146 ms</text>
-<text class="diagram-label" x="8" y="215">Rake</text>
+<text class="diagram-label" x="8" y="215">Kambr</text>
 <rect class="diagram-operation" x="112" y="192" width="6.61" height="24" rx="3"/>
 <text class="diagram-label" x="128" y="211">0.147 ms</text>
 <path class="diagram-flow" d="M112 226 H292"/>
@@ -193,7 +210,7 @@ Rake can check every vector operation.</p>
 <h4>Vector versions, enlarged</h4>
 <svg viewBox="0 0 320 260" role="img" aria-labelledby="benchmark-vector-title benchmark-vector-desc">
 <title id="benchmark-vector-title">Enlarged view of the three vector timings</title>
-<desc id="benchmark-vector-desc">On a separate zero-to-0.16 millisecond scale, autovectorized C takes 0.147 milliseconds, C intrinsics 0.146 and Rake 0.147.</desc>
+<desc id="benchmark-vector-desc">On a separate zero-to-0.16 millisecond scale, autovectorized C takes 0.147 milliseconds, C intrinsics 0.146 and Kambr 0.147.</desc>
 <text class="diagram-label" x="112" y="22">Time (ms), smaller is faster</text>
 <text class="diagram-label" x="8" y="90">C auto</text>
 <rect class="diagram-operation" x="112" y="65" width="164.95" height="24" rx="3"/>
@@ -201,7 +218,7 @@ Rake can check every vector operation.</p>
 <text class="diagram-label" x="8" y="145">C intrinsics</text>
 <rect class="diagram-operation" x="112" y="120" width="164.76" height="24" rx="3"/>
 <text class="diagram-label" x="112" y="165">0.146 ms</text>
-<text class="diagram-label" x="8" y="200">Rake</text>
+<text class="diagram-label" x="8" y="200">Kambr</text>
 <rect class="diagram-operation" x="112" y="175" width="165.30" height="24" rx="3"/>
 <text class="diagram-label" x="112" y="220">0.147 ms</text>
 <path class="diagram-flow" d="M112 226 H292"/>
@@ -212,10 +229,10 @@ Rake can check every vector operation.</p>
 </div>
 <figcaption>Ryzen 7 5800X3D, AVX2, GCC 14.3, 5 October 2026, while other work kept its 16 threads busy. Medians of 31 samples, each averaging four passes, with execution order rotated. The scalar row disables C's vectoriser.</figcaption>
 </figure>
-<p><a href="https://github.com/rakelang/rake/tree/main/demo/safe-root">Source code, flags and raw samples of the benchmark</a> contain bitwise result checks, guard-page tail checks and disassemblies.</p>
+<p><a href="https://github.com/rakelang/kambr/tree/main/demo/safe-root">Source code, flags and raw samples of the benchmark</a> contain bitwise result checks, guard-page tail checks and disassemblies.</p>
 <h2 id="the-programming-model">The programming model</h2>
-<p>Rake has no branches inside a rack. Its execution model has three steps:
-define the <code>tine</code>s, <code>rake</code> data <code>through</code> them, then <code>sweep</code> the results.</p>
+<p>Kambr has no branches inside a rack. Its execution model has three steps:
+define the <code>tine</code>s, <code>comb</code> data <code>through</code> them, then <code>sweep</code> the results.</p>
 <h3 id="one-instruction-several-numbers">One instruction, several numbers</h3>
 <figure class="diagram">
 <div class="diagram-panels">
@@ -288,16 +305,16 @@ by side, and linked pens apply the one instruction to all of them at once.
 This is SIMD, <em>single instruction, multiple data</em>, and each position is a
 <em>lane</em>. A processor holds the values in a vector register, and its width sets
 how many fit: a 128-bit register holds four 32-bit numbers, and a 256-bit
-register holds eight. Rake
+register holds eight. Kambr
 calls the row of values held together a <em>rack</em>.</p>
 <h3 id="tines">Tines</h3>
-<p>This rake takes the square root of each nonnegative number, and for a
+<p>This comb takes the square root of each nonnegative number, and for a
 negative number it takes the root of the magnitude and keeps the sign, so 16
 becomes 4 and −4 becomes −2:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">nonnegative</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
+<pre class="code code-kambr"><code><span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">nonnegative</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">negative</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&lt;</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 
-<span class="tok-keyword">rake</span> <span class="tok-function">signed_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<span class="tok-keyword">comb</span> <span class="tok-function">signed_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">nonnegative</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">into</span> <span class="tok-variable">positive_roots</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
@@ -309,7 +326,7 @@ becomes 4 and −4 becomes −2:</p>
     <span class="tok-operator-flow">|</span> <span class="tok-tag">#</span><span class="tok-tag">negative</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator-flow">=&gt;</span> <span class="tok-variable">negative_roots</span>
     <span class="tok-operator-flow">|</span> <span class="tok-punctuation-bracket">(</span><span class="tok-tag">#</span><span class="tok-tag">nonnegative</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">or</span> <span class="tok-tag">#</span><span class="tok-tag">negative</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">gaps</span> <span class="tok-operator-flow">=&gt;</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 </code></pre>
-<p>A <code>tine</code>, named after the prongs of a garden rake, is a labelled <em>mask</em>: a
+<p>A <code>tine</code>, named after the prongs of a comb, is a labelled <em>mask</em>: a
 true-or-false choice for each lane. Read the first line as “the nonnegative
 tine catches numbers that are greater than or equal to zero”. <code>&lt;0.0&gt;</code> is a
 <em>uniform</em>, one scalar value shared by every lane, and the angle brackets mark
@@ -319,11 +336,11 @@ always visible:</p>
 #nonnegative: [true, false,  true, false]
 #negative:    [false, true, false,  true]
 </code></pre>
-<p>Tines are defined outside the rake, so another rake can reuse them with
+<p>Tines are defined outside the comb, so another comb can reuse them with
 different data. They store no global mask: applying <code>#nonnegative(values)</code>
 computes the mask for that particular input.</p>
-<h3 id="rakes-and-through-blocks">Rakes and through blocks</h3>
-<p>The <code>rake</code> keyword tells the compiler that <code>signed_root</code> chooses work for
+<h3 id="combs-and-through-blocks">Combs and through blocks</h3>
+<p>The <code>comb</code> keyword tells the compiler that <code>signed_root</code> chooses work for
 individual lanes. Its through blocks supply that work, and its sweep chooses
 the result. Read <code>through #nonnegative(values) into positive_roots:</code> as
 “calculate the nonnegative lanes using the body below, and bind those results
@@ -332,11 +349,11 @@ to <code>positive_roots</code>”:</p>
 positive_roots: [ 4,  ·, 3,  ·]
 negative_roots: [ ·, -2, ·, -1]
 </code></pre>
-<p>The dots mark undefined lanes. At each use of <code>positive_roots</code>, Rake
+<p>The dots mark undefined lanes. At each use of <code>positive_roots</code>, Kambr
 checks that the mask selects only defined lanes. The roots can stay
 in a vector register.</p>
 <h3 id="sweeps">Sweeps</h3>
-<p>A sweep operation selects the values which escape the function, in order, trying all its arms. The first two arms get the root for each lane from the through block where it was computed. The last arm assigns zero to lanes which were in neither mask, determined by gaps; this is a perfect complement of the two masks, so that a NaN which failed both comparisons can still get a value. The result is <code>[4, -2, 3, -1]</code> with the same values in the same lanes. Since <code>sweep:</code> is the result form of the rake, it doesn't require the return keyword.</p>
+<p>A sweep operation selects the values which escape the function, in order, trying all its arms. The first two arms get the root for each lane from the through block where it was computed. The last arm assigns zero to lanes which were in neither mask, determined by gaps; this is a perfect complement of the two masks, so that a NaN which failed both comparisons can still get a value. The result is <code>[4, -2, 3, -1]</code> with the same values in the same lanes. Since <code>sweep:</code> is the result form of the comb, it doesn't require the return keyword.</p>
 <p>Trying to read <code>positive_roots</code> in a negative lane would be an error at compile time. If you want a full intermediate rack for some subsequent computation, a through fallback like <code>else &lt;0.0&gt;</code> will define all the lanes. An optional _ final arm collects the unmatched lanes, which is omitted when the masks are guaranteed to cover all the lanes (as is the case here for tines and their gaps). Undefined lanes cannot trap or raise an FPE; in hardware CPU profiles they get benign operands, and WebAssembly SIMD has no FPE flags.</p>
 <p><a href="/docs/playground/#lesson-8">Lesson 8</a> will let you experiment with reading an undefined lane, and inserting a fallback to examine the results. <a href="/docs/tines-and-through/">Tines, through and sweeps</a> define scope and masking.</p>
 <h2 id="characteristics">Characteristics</h2>
@@ -347,7 +364,7 @@ to left into its name. It's still a binding, but the leading <code>|</code> mark
 fused stage, and the compiler keeps consecutive stages together as one
 contiguous sequence of vector instructions. Here a <code>scratch</code>, a function of
 racks that doesn't need tines, calculates a new position in two stages:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">advance</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">positions</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">velocities</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">dt</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">advance</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">positions</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">velocities</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">dt</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-operator-flow">|</span> <span class="tok-variable">step</span>  <span class="tok-operator-flow">&lt;|</span> <span class="tok-variable">velocities</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">dt</span><span class="tok-operator">&gt;</span></span>
   <span class="tok-operator-flow">|</span> <span class="tok-variable">moved</span> <span class="tok-operator-flow">&lt;|</span> <span class="tok-variable">positions</span> <span class="tok-operator">+</span> <span class="tok-variable">step</span>
   <span class="tok-variable">moved</span>
@@ -356,12 +373,12 @@ racks that doesn't need tines, calculates a new position in two stages:</p>
 <code>vbroadcastss</code> to share <code>dt</code> across the lanes and one <code>vfmadd231ps</code>, a fused
 multiply-add that rounds the combined calculation once. Strict WebAssembly
 SIMD has no such instruction, so that target keeps the multiply and add
-separate. <a href="/docs/fused-bindings/">Fused bindings</a> defines which rewrites Rake
+separate. <a href="/docs/fused-bindings/">Fused bindings</a> defines which rewrites Kambr
 permits.</p>
 <h3 id="packs-racks-and-stacks">Packs, racks and stacks</h3>
 <p>A <code>pack</code> describes one record, here a particle with a position, velocity and
 age:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particles</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particles</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">position</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-property">velocity</span><span class="tok-punctuation-delimiter">;</span>
   <span class="tok-type-builtin">u8</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">age</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
@@ -398,9 +415,9 @@ splits into racks at the target's SIMD width. Remember the hierarchy as
 </div>
 <figcaption>The highlighted slice is one eight-lane AVX2 rack in a stack's column layout. The caller supplies a separate column for each field.</figcaption>
 </figure>
-<p>A <code>run</code> applies scratches and rakes to whole stacks. This one feeds a column
+<p>A <code>run</code> applies scratches and combs to whole stacks. This one feeds a column
 of positions into <code>signed_root</code> and returns the stack with the results:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Positions</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Positions</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">value</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
 
@@ -413,7 +430,7 @@ run moves the stack into it, so the run updates the column in place. A run can
 also choose which records to touch: <code>where #young</code> after its result would
 update only the young particles, while <code>compact</code> keeps only them, moved to the
 front of each column, and shrinks the count to match:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particles</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particles</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">position</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-property">velocity</span><span class="tok-punctuation-delimiter">;</span>
   <span class="tok-type-builtin">u8</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">age</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
@@ -428,7 +445,7 @@ front of each column, and shrinks the count to match:</p>
 <p>Use <code>slow</code> for setup, bookkeeping, state and calls to C. A <a href="/docs/slow-tier/#slow-blocks">slow block</a>
 inside a run can return a scalar. In this WebAssembly example the block
 sums the integers from zero up to <code>steps</code>, excluding <code>steps</code> itself.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">shift</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">steps</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">run</span> <span class="tok-function">shift</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">i32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">steps</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">let</span> <span class="tok-variable">rack</span> <span class="tok-operator">=</span> <span class="tok-variable">values</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span>
   <span class="tok-keyword">let</span> <span class="tok-operator">&lt;</span><span class="tok-variable">offset</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span> <span class="tok-operator">=</span> <span class="tok-keyword">slow</span> <span class="tok-punctuation-bracket">{</span>
     <span class="tok-variable">total</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span> <span class="tok-operator">:=</span> <span class="tok-number">0</span>
@@ -440,15 +457,15 @@ sums the integers from zero up to <code>steps</code>, excluding <code>steps</cod
 </code></pre>
 <p>The angle brackets in <code>rack + &lt;offset&gt;</code> broadcast the sum to every lane.
 That addition needs the result of the scalar loop. When two calculations
-are independent, Rake can <a href="/docs/playground/#lesson-13">interleave their instructions on x86</a>.</p>
+are independent, Kambr can <a href="/docs/playground/#lesson-13">interleave their instructions on x86</a>.</p>
 <h3 id="verified-output">Verified output</h3>
-<p><code>rakec --verify-native</code> disassembles the object and checks the vector
+<p><code>kambrc --verify-native</code> disassembles the object and checks the vector
 code against the selected profile. In a native register kernel, each
 rack fits in one physical register. Calls and spills fail verification.
-For a native run, Rake also checks the loop, memory accesses and
+For a native run, Kambr also checks the loop, memory accesses and
 register saves. WebAssembly has its own <a href="/docs/slow-tier/#verification">instruction checks</a>.</p>
 <h2 id="notation">Notation</h2>
-<p>Most of Rake reads like any expression language. These marks are its own:</p>
+<p>Most of Kambr reads like any expression language. These marks are its own:</p>
 <div class="table-scroll"><table><thead><tr><th>Mark</th><th>Example</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>&lt;...&gt;</code></td><td><code>&lt;dt&gt;</code>, <code>&lt;0.5&gt;</code></td><td>a uniform: one value shared by every lane</td></tr>
 <tr><td><code>#name</code></td><td><code>#valid</code></td><td>a tine: a named mask of lanes</td></tr>
@@ -458,10 +475,10 @@ register saves. WebAssembly has its own <a href="/docs/slow-tier/#verification">
 <tr><td><code>~~</code></td><td><code>~~ a comment</code></td><td>a comment to the end of the line</td></tr>
 </tbody></table>
 </div>
-<p><code>~~</code> evokes furrows in raked sand. Rake borrows <code>let</code> bindings,
+<p><code>~~</code> evokes furrows in combed sand. Kambr borrows <code>let</code> bindings,
 expression-based conditionals and <code>(* ... *)</code> block comments from OCaml, and
 indentation from Python, with a line ending in <code>:</code> opening a body.
-<a href="/docs/playground/#reading-rake">The tutorial</a> explains each mark for readers
+<a href="/docs/playground/#reading-kambr">The tutorial</a> explains each mark for readers
 who come from C or Python.</p>
 <h2 id="targets">Targets</h2>
 <div class="table-scroll"><table><thead><tr><th>Profile</th><th>Rack</th><th>Compiles</th></tr></thead><tbody>
@@ -480,20 +497,20 @@ operations</a>
 for CPUs with the corresponding extensions.</p>
 <p><a href="/docs/primitives-operations-and-targets/">Primitives, operations, and targets</a> lists what each profile
 compiles, <a href="/docs/backend/#whole-programs">the backend</a> explains which parts
-of a program come from Rake and which use a platform C compiler, and
+of a program come from Kambr and which use a platform C compiler, and
 <a href="/docs/roadmap/">the roadmap</a> covers what comes next.</p>
-<p><code>rakec --emit-c</code> writes C for your own toolchain, embedding the kernel
-assembly on native targets and using SIMD intrinsics on WebAssembly. Rake can
+<p><code>kambrc --emit-c</code> writes C for your own toolchain, embedding the kernel
+assembly on native targets and using SIMD intrinsics on WebAssembly. Kambr can
 call C functions and exchange records, unions and typed callbacks across the C
-ABI, as <a href="/docs/rakec/#c-output-and-c-interoperation">the compiler command</a>
+ABI, as <a href="/docs/kambrc/#c-output-and-c-interoperation">the compiler command</a>
 explains.</p>
 <h2 id="gpu-execution-the-design">GPU execution: the design</h2>
-<p>On an NVIDIA GPU, the new rack is sized for a warp of 32 threads, each containing a value for one lane, and Rake will ensure no sneaky loop runs the rack sequentially within a thread.</p>
+<p>On an NVIDIA GPU, the new rack is sized for a warp of 32 threads, each containing a value for one lane, and Kambr will ensure no sneaky loop runs the rack sequentially within a thread.</p>
 <figure class="diagram diagram-gpu-rack">
 <div class="diagram-scroll" tabindex="0" role="region" aria-label="GPU rack diagram, scroll horizontally on a narrow screen">
 <svg viewBox="0 0 680 228" role="img" aria-labelledby="home-gpu-title home-gpu-description">
 <title id="home-gpu-title">A proposed GPU rack maps values across a warp</title>
-<desc id="home-gpu-description">32 values map to 32 thread lanes. Lanes zero, one, two, thirty and thirty-one are illustrated, with the intervening lanes omitted. Each participating thread applies plus one to its own value, and Rake checks that mapping while hardware schedules the warp.</desc>
+<desc id="home-gpu-description">32 values map to 32 thread lanes. Lanes zero, one, two, thirty and thirty-one are illustrated, with the intervening lanes omitted. Each participating thread applies plus one to its own value, and Kambr checks that mapping while hardware schedules the warp.</desc>
 <text class="diagram-label" x="18" y="24">Column in memory: 32 values</text>
 <rect class="diagram-cell diagram-cell-active" x="18" y="38" width="644" height="32" rx="4"/>
 <text class="diagram-value" x="340" y="54">One value per thread lane</text>
@@ -510,13 +527,13 @@ explains.</p>
 <text class="diagram-value" x="392" y="125">…</text>
 <text class="diagram-value" x="500" y="125">30: +1</text>
 <text class="diagram-value" x="610" y="125">31: +1</text>
-<text class="diagram-label" x="18" y="181">Rake checks lane mapping and permitted costs.</text>
+<text class="diagram-label" x="18" y="181">Kambr checks lane mapping and permitted costs.</text>
 <text class="diagram-label" x="18" y="213">Hardware schedules the warp.</text>
 </svg>
 </div>
 <figcaption>GPU design: each thread performs one lane's arithmetic in parallel with the other threads of its warp.</figcaption>
 </figure>
-<p>The first suggested profile, <code>nvidia-ptx-sm120a</code>, will generate inspectable PTX and pre-compile a cubin with a fixed NVIDIA toolchain. Rake will ensure the device object is loaded, exactly these bytes, not some other PTX JIT-compiled if you're feeling lucky.</p>
+<p>The first suggested profile, <code>nvidia-ptx-sm120a</code>, will generate inspectable PTX and pre-compile a cubin with a fixed NVIDIA toolchain. Kambr will ensure the device object is loaded, exactly these bytes, not some other PTX JIT-compiled if you're feeling lucky.</p>
 <p>The vectorization restriction applies to the GPU's tensor cores, which perform nothing but multiply entire tiles of two matrices. You get tensor-core code for a matrix product, or the compilation fails; <code>slow { ... }</code> means a fall-back to the regular CUDA cores. You get the declared number format (from 4-bit NVFP4 up to TF32), or no such instruction is present in the profile and the compilation fails (no silent widening). A fused sequence compiles to a single kernel, whose intermediates all stay on chip; there's no point paying the price of a device-memory round-trip for each norm/activation/softmax.</p>
 <p>Some of these can be verified in the artifact, and some only at runtime:</p>
 <div class="table-scroll"><table><thead><tr><th>Checkable contract</th><th>Needs execution evidence</th></tr></thead><tbody>
@@ -528,39 +545,41 @@ explains.</p>
 <tr><td>declared numerical and synchronisation rules</td><td>elapsed time and application throughput</td></tr>
 </tbody></table>
 </div>
-<p><a href="/docs/gpu/">The GPU design</a> defines the suggested contract, extending to later SPIR-V/Vulkan and direct physical backends, and <a href="/docs/comparisons/#gpu-execution-rake-ispc-and-bend">the comparison with ISPC and Bend 2</a> makes the distinction between lane-parallel kernels and parallel fork–join tasks.</p>
-<h2 id="projects-using-rake">Projects using Rake</h2>
+<p><a href="/docs/gpu/">The GPU design</a> defines the suggested contract, extending to later SPIR-V/Vulkan and direct physical backends, and <a href="/docs/comparisons/#gpu-execution-kambr-ispc-and-bend">the comparison with ISPC and Bend 2</a> makes the distinction between lane-parallel kernels and parallel fork–join tasks.</p>
+<h2 id="projects-using-kambr">Projects using Kambr</h2>
+<p>We built Kambr while optimising <a href="https://archivist.over-yonder.tech/">Archivist</a>, our game launcher. <a href="https://skjar.dev/">Skjár</a> draws the collection. <a href="https://archivist.over-yonder.tech/hashing">Hashr</a> identifies files. Its four checksums gave us a way to measure how well Kambr schedules scalar and vector work together.</p>
 <div class="project">
 <img src="/images/the-loong-game.svg" alt="" width="1440" height="960" loading="lazy">
 <div>
 <h3>The Loong Game</h3>
-<p>An open source bot and toolkit for the 2026 UNSW Battlecode tournament. The Loong Game uses Rake to compile room-counting kernels to WebAssembly through C, at 437 points a turn against 435 for hand-written intrinsics.</p>
+<p>An open source bot and toolkit for the 2026 UNSW Battlecode tournament. The Loong Game uses Kambr to compile room-counting kernels to WebAssembly through C, at 437 points a turn against 435 for hand-written intrinsics.</p>
 <ul>
-<li><a href="https://over-yonder.tech/games/loong/the-choice/#rake-for-vector-kernels">The choice: Rake for vector kernels</a></li>
+<li><a href="https://over-yonder.tech/games/loong/the-choice/#kambr-for-vector-kernels">The choice: Kambr for vector kernels</a></li>
 <li><a href="https://over-yonder.tech/games/loong/counting-room-faster/#keeping-it-vectorised">Counting room faster: keeping it vectorised</a></li>
 </ul>
 </div>
 </div>
-<h2 id="getting-rake">Getting Rake</h2>
-<p>The compiler, <code>rakec</code>, is written in OCaml, and
-<a href="https://github.com/rakelang/rake">its repository</a> explains how to build it
-in a pinned Nix development shell. <a href="/docs/rakec/">The rakec command</a> lists its
-modes and options. Rake is released under the MIT-SLOP licence, and it's pre-1.0,
+<h2 id="getting-kambr">Getting Kambr</h2>
+<p>The compiler, <code>kambrc</code>, is written in OCaml, and
+<a href="https://github.com/rakelang/kambr">its repository</a> explains how to build it
+in a pinned Nix development shell. <a href="/docs/kambrc/">The kambrc command</a> lists its
+modes and options. Kambr is released under the MIT-SLOP licence, and it's pre-1.0,
 so the language and its binary boundaries may still change between versions.</p>
 <h3 id="syntax-highlighting">Syntax highlighting</h3>
 <p>These Tree-sitter grammar packages provide parsing and highlighting for editor
 integrations. They don't include the compiler:</p>
 <ul class="link-row">
-<li><a class="link-button" href="https://pypi.org/project/tree-sitter-rake/">PyPI · tree-sitter-rake</a></li>
-<li><a class="link-button" href="https://www.npmjs.com/package/tree-sitter-rake">npm · tree-sitter-rake</a></li>
-<li><a class="link-button" href="https://crates.io/crates/tree-sitter-rake">Cargo · tree-sitter-rake</a></li>
+<li><a class="link-button" href="https://pypi.org/project/tree-sitter-kambr/">PyPI · tree-sitter-kambr</a></li>
+<li><a class="link-button" href="https://www.npmjs.com/package/tree-sitter-kambr">npm · tree-sitter-kambr</a></li>
+<li><a class="link-button" href="https://crates.io/crates/tree-sitter-kambr">Cargo · tree-sitter-kambr</a></li>
 </ul>
 
     </main>
 
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

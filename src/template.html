@@ -10,14 +10,13 @@
   <meta property="og:description" content="{{description}}">
   <meta property="og:url" content="{{canonical}}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
   <link rel="icon" href="{{asset:images/icon-32.png}}" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="{{asset:images/icon-180.png}}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="icon" href="{{asset:images/icon.svg}}" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{asset:styles/tokens.css}}">
   <link rel="stylesheet" href="{{asset:styles/components.css}}">
   {{schema}}
@@ -25,13 +24,13 @@
 </head>
 <body class="{{layout}}">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="{{asset:images/icon-32.png}}" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="{{asset:images/logo.svg}}" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
+      <a href="/docs/vectors/">Vectors</a>
       <a href="{{github}}">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
@@ -42,7 +41,8 @@
 {{contents}}
   </div>
   <footer class="site-footer">
-    <p>Rake {{version}}. MIT-SLOP licence. Source on <a href="{{github}}">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr {{version}}. <a href="{{github}}">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

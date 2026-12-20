@@ -1,31 +1,46 @@
-<div class="home-intro">
-<img class="home-intro-image" src="/images/wallpaper.webp" alt="The Rake mark, a rake's head drawn as a grid of tines, above furrows of raked sand" width="1024" height="1536">
-<div>
-<h1>Rake</h1>
-<p>Rust handles safety with <code>unsafe {}</code>, and Rake handles speed with <code>slow {}</code>.</p>
-<p>In Rust the type system and the borrow checker ensure memory safety in safe code, and within an <code>unsafe</code> block it's your responsibility. In Rake the compiler enforces that vector calculations become vector instructions (checking the generated assembly for you, and failing to compile if it can't keep your calculations vectorised). A <code>slow { ... }</code> block tells Rake exactly which work can use scalar instructions.</p>
-<p>Rake is a SIMD (vector) programming language for calculations where you do the same thing to lots of numbers at once. Currently there are profiles for CPUs and WebAssembly, and in the future there will be profiles for GPUs that keep parallel work across warp lanes, put matrix products on the tensor cores in their declared formats, and compile each fused region to a single kernel (or fail to compile).</p>
+<section class="home-intro">
+<div class="home-copy">
+<a class="family" href="https://archivist.over-yonder.tech/">Built for Archivist</a>
+<h1>Kambr checks your SIMD code at compile time.</h1>
+<p>Kambr is a language for SIMD kernels. The compiler emits vector instructions or points to the operation it can’t vectorise. Mark scalar work with <code>slow</code>.</p>
 <ul class="link-row">
-<li><a class="link-button" href="/docs/">Documentation</a></li>
-<li><a class="link-button" href="/docs/playground/">Tutorial</a></li>
-<li><a class="link-button" href="https://github.com/rakelang/rake">Compiler on GitHub</a></li>
+<li><a class="link-button primary" href="/docs/playground/">Try the playground</a></li>
+<li><a class="link-button" href="/docs/">Read the docs</a></li>
 </ul>
 </div>
+<figure class="root-demo">
+<figcaption><strong>safe_root</strong> <span>AVX2 · 8 × f32</span></figcaption>
+<p>Take each square root. Return zero for negative inputs.</p>
+<div class="lanes">
+<div class="lane"><button type="button" aria-label="Lane 1, input 16" disabled>16</button><span aria-hidden="true">√</span><output aria-label="Lane 1 result">4</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 2, input -9" disabled>−9</button><span aria-hidden="true">–</span><output aria-label="Lane 2 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 3, input 25" disabled>25</button><span aria-hidden="true">√</span><output aria-label="Lane 3 result">5</output></div>
+<div class="lane"><button type="button" aria-label="Lane 4, input 0" disabled>0</button><span aria-hidden="true">√</span><output aria-label="Lane 4 result">0</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 5, input -4" disabled>−4</button><span aria-hidden="true">–</span><output aria-label="Lane 5 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 6, input 36" disabled>36</button><span aria-hidden="true">√</span><output aria-label="Lane 6 result">6</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 7, input -1" disabled>−1</button><span aria-hidden="true">–</span><output aria-label="Lane 7 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 8, input 49" disabled>49</button><span aria-hidden="true">√</span><output aria-label="Lane 8 result">7</output></div>
 </div>
+<div class="lane-controls" hidden><span>Tap a number to toggle its mask.</span><button type="button">Reset</button></div>
+</figure>
+</section>
 
-## Scalar and vector instructions in one loop
-
-Hashr calculates four checksums for each file. While MD5 waits for the
-result of one addition, the CPU can work on SHA-1 or SHA-256. Rake's x86
-scheduler interleaves the scalar instructions in a `slow` block with
-independent vector instructions.
-
-On a Ryzen 7 5800X3D, changing just the instruction order cut the CPU
-time for 64 MiB from **97.1 ms to 76.0 ms**. The hand-scheduled assembly
-took 78.9 ms and Hashr in Odin took 90.5 ms.
-
-[Compare the two instruction orders in lesson 13](/docs/playground/#lesson-13)
-or [see the benchmarks](/docs/comparisons/#four-checksums-in-one-pass).
+<section class="home-proof" aria-labelledby="scalar-and-vector-instructions-in-one-loop">
+<div>
+<h2 id="scalar-and-vector-instructions-in-one-loop">Four checksums in one pass</h2>
+<p>We built <a href="https://archivist.over-yonder.tech/hashing">Hashr</a> to identify game files as Archivist unpacks them. While MD5 waits for one addition, the CPU can work on SHA-1 or SHA-256.</p>
+<p>Kambr’s x86 scheduler cut CPU time by <strong>22%</strong> just by reordering the instructions.</p>
+<p><a href="/docs/playground/#lesson-13">Try both schedules in lesson 13</a> · <a href="/docs/comparisons/#four-checksums-in-one-pass">See the benchmark</a></p>
+</div>
+<figure class="checksum-chart">
+<figcaption>CPU time for 64 MiB <span>Lower is better</span></figcaption>
+<div><span>Kambr, source order</span><b>97.1 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="971" height="7" rx="2"/></svg></div>
+<div><span>Hashr in Odin</span><b>90.5 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="905" height="7" rx="2"/></svg></div>
+<div><span>Hand-scheduled assembly</span><b>78.9 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="789" height="7" rx="2"/></svg></div>
+<div><span>Kambr, interleaved</span><b>76.0 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="760" height="7" rx="2"/></svg></div>
+<p>Ryzen 7 5800X3D · one thread · median of 21 runs</p>
+</figure>
+</section>
 
 ## Checked vectorisation
 
@@ -58,17 +73,17 @@ void sin_array_scalar(const float *input, float *output, size_t count)
 
 The C compiler can still produce a binary from this, but in this case the loop ends up using the scalar sinf library function once for each element. The build succeeds nonetheless, so you'd need to check the vectorisation diagnostics or the assembly output to see the work had degenerated to scalar.
 
-The Rake build system enforces the vector requirement in the compilation step:
+The Kambr build system enforces the vector requirement in the compilation step:
 
-<!-- rake-check: reject "call to 'sin' is not supported by native scratch lowering" -->
-```rake
+<!-- kambr-check: reject "call to 'sin' is not supported by native scratch lowering" -->
+```kambr
 scratch reject_sin(values: f32s) -> f32s:
   | result <| sin(values)
   result
 ```
 
 ```text
-$ rakec --verify-native --target x86-avx2 demo/soa-proof/rake/reject_sin.rk
+$ kambrc --verify-native --target x86-avx2 demo/soa-proof/kambr/reject_sin.kambr
 native lowering: call to 'sin' is not supported by native scratch lowering
 ```
 
@@ -121,17 +136,17 @@ export void safe_roots(uniform float values[],
 }
 ```
 
-In Rake we specify which lanes are valid and how to compute them. The profile will figure out the width, and the compiler will take care of the loads, stores and tail:
+In Kambr we specify which lanes are valid and how to compute them. The profile will figure out the width, and the compiler will take care of the loads, stores and tail:
 
-<!-- rake-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 -->
-```rake
+<!-- kambr-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 -->
+```kambr
 pack Samples {
   f32: value;
 }
 
 tine #valid(values: f32s) means values >= <0.0>
 
-rake safe_root(values: f32s) -> f32s:
+comb safe_root(values: f32s) -> f32s:
   through #valid(values) into rooted:
     sqrt(values)
   sweep:
@@ -146,10 +161,10 @@ run roots(input: stack Samples, output: stack Samples) -> stack Samples:
 
 If our angles stay between −0.5 and 0.5 radians, we can approximate sine
 with a ninth-degree polynomial. It uses only multiplies and adds, so
-Rake can check every vector operation.
+Kambr can check every vector operation.
 
-<!-- rake-check: verify x86-avx2 -->
-```rake
+<!-- kambr-check: verify x86-avx2 -->
+```kambr
 scratch bounded_sine(values: f32s) -> f32s:
   let square = values * values
   let fifth = <0.0000027557319223985893> * square - <0.0001984126984126984>
@@ -161,7 +176,7 @@ scratch bounded_sine(values: f32s) -> f32s:
 
 ### Measured execution
 
-These bars go back to the square root example. All four of these versions run on the same million-element input. The GCC automatic vectoriser can cope with this loop, so the two vectorised versions and Rake finish about the same time.
+These bars go back to the square root example. All four of these versions run on the same million-element input. The GCC automatic vectoriser can cope with this loop, so the two vectorised versions and Kambr finish about the same time.
 
 <figure class="diagram diagram-benchmark">
 <div class="diagram-panels">
@@ -169,7 +184,7 @@ These bars go back to the square root example. All four of these versions run on
 <h4>All four versions</h4>
 <svg viewBox="0 0 320 260" role="img" aria-labelledby="benchmark-all-title benchmark-all-desc">
 <title id="benchmark-all-title">Square roots over a million floats</title>
-<desc id="benchmark-all-desc">Median time in milliseconds: scalar C 4.003, autovectorized C 0.147, C intrinsics 0.146 and Rake 0.147. All bars start at zero on the same scale.</desc>
+<desc id="benchmark-all-desc">Median time in milliseconds: scalar C 4.003, autovectorized C 0.147, C intrinsics 0.146 and Kambr 0.147. All bars start at zero on the same scale.</desc>
 <text class="diagram-label" x="112" y="22">Time (ms), smaller is faster</text>
 <text class="diagram-label" x="8" y="65">Scalar C</text>
 <rect class="diagram-operation" x="112" y="42" width="180.12" height="24" rx="3"/>
@@ -180,7 +195,7 @@ These bars go back to the square root example. All four of these versions run on
 <text class="diagram-label" x="8" y="165">C intrinsics</text>
 <rect class="diagram-operation" x="112" y="142" width="6.59" height="24" rx="3"/>
 <text class="diagram-label" x="128" y="161">0.146 ms</text>
-<text class="diagram-label" x="8" y="215">Rake</text>
+<text class="diagram-label" x="8" y="215">Kambr</text>
 <rect class="diagram-operation" x="112" y="192" width="6.61" height="24" rx="3"/>
 <text class="diagram-label" x="128" y="211">0.147 ms</text>
 <path class="diagram-flow" d="M112 226 H292"/>
@@ -192,7 +207,7 @@ These bars go back to the square root example. All four of these versions run on
 <h4>Vector versions, enlarged</h4>
 <svg viewBox="0 0 320 260" role="img" aria-labelledby="benchmark-vector-title benchmark-vector-desc">
 <title id="benchmark-vector-title">Enlarged view of the three vector timings</title>
-<desc id="benchmark-vector-desc">On a separate zero-to-0.16 millisecond scale, autovectorized C takes 0.147 milliseconds, C intrinsics 0.146 and Rake 0.147.</desc>
+<desc id="benchmark-vector-desc">On a separate zero-to-0.16 millisecond scale, autovectorized C takes 0.147 milliseconds, C intrinsics 0.146 and Kambr 0.147.</desc>
 <text class="diagram-label" x="112" y="22">Time (ms), smaller is faster</text>
 <text class="diagram-label" x="8" y="90">C auto</text>
 <rect class="diagram-operation" x="112" y="65" width="164.95" height="24" rx="3"/>
@@ -200,7 +215,7 @@ These bars go back to the square root example. All four of these versions run on
 <text class="diagram-label" x="8" y="145">C intrinsics</text>
 <rect class="diagram-operation" x="112" y="120" width="164.76" height="24" rx="3"/>
 <text class="diagram-label" x="112" y="165">0.146 ms</text>
-<text class="diagram-label" x="8" y="200">Rake</text>
+<text class="diagram-label" x="8" y="200">Kambr</text>
 <rect class="diagram-operation" x="112" y="175" width="165.30" height="24" rx="3"/>
 <text class="diagram-label" x="112" y="220">0.147 ms</text>
 <path class="diagram-flow" d="M112 226 H292"/>
@@ -212,12 +227,12 @@ These bars go back to the square root example. All four of these versions run on
 <figcaption>Ryzen 7 5800X3D, AVX2, GCC 14.3, 5 October 2026, while other work kept its 16 threads busy. Medians of 31 samples, each averaging four passes, with execution order rotated. The scalar row disables C's vectoriser.</figcaption>
 </figure>
 
-[Source code, flags and raw samples of the benchmark](https://github.com/rakelang/rake/tree/main/demo/safe-root) contain bitwise result checks, guard-page tail checks and disassemblies.
+[Source code, flags and raw samples of the benchmark](https://github.com/rakelang/kambr/tree/main/demo/safe-root) contain bitwise result checks, guard-page tail checks and disassemblies.
 
 ## The programming model
 
-Rake has no branches inside a rack. Its execution model has three steps:
-define the `tine`s, `rake` data `through` them, then `sweep` the results.
+Kambr has no branches inside a rack. Its execution model has three steps:
+define the `tine`s, `comb` data `through` them, then `sweep` the results.
 
 ### One instruction, several numbers
 
@@ -293,21 +308,21 @@ by side, and linked pens apply the one instruction to all of them at once.
 This is SIMD, *single instruction, multiple data*, and each position is a
 *lane*. A processor holds the values in a vector register, and its width sets
 how many fit: a 128-bit register holds four 32-bit numbers, and a 256-bit
-register holds eight. Rake
+register holds eight. Kambr
 calls the row of values held together a *rack*.
 
 ### Tines
 
-This rake takes the square root of each nonnegative number, and for a
+This comb takes the square root of each nonnegative number, and for a
 negative number it takes the root of the magnitude and keeps the sign, so 16
 becomes 4 and −4 becomes −2:
 
-<!-- rake-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 -->
-```rake
+<!-- kambr-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 -->
+```kambr
 tine #nonnegative(values: f32s) means values >= <0.0>
 tine #negative(values: f32s) means values < <0.0>
 
-rake signed_root(values: f32s) -> f32s:
+comb signed_root(values: f32s) -> f32s:
   through #nonnegative(values) into positive_roots:
     sqrt(values)
 
@@ -320,7 +335,7 @@ rake signed_root(values: f32s) -> f32s:
     | (#nonnegative(values) or #negative(values)) gaps => <0.0>
 ```
 
-A `tine`, named after the prongs of a garden rake, is a labelled *mask*: a
+A `tine`, named after the prongs of a comb, is a labelled *mask*: a
 true-or-false choice for each lane. Read the first line as “the nonnegative
 tine catches numbers that are greater than or equal to zero”. `<0.0>` is a
 *uniform*, one scalar value shared by every lane, and the angle brackets mark
@@ -333,13 +348,13 @@ values:        [16,    -4,     9,    -1]
 #negative:    [false, true, false,  true]
 ```
 
-Tines are defined outside the rake, so another rake can reuse them with
+Tines are defined outside the comb, so another comb can reuse them with
 different data. They store no global mask: applying `#nonnegative(values)`
 computes the mask for that particular input.
 
-### Rakes and through blocks
+### Combs and through blocks
 
-The `rake` keyword tells the compiler that `signed_root` chooses work for
+The `comb` keyword tells the compiler that `signed_root` chooses work for
 individual lanes. Its through blocks supply that work, and its sweep chooses
 the result. Read `through #nonnegative(values) into positive_roots:` as
 “calculate the nonnegative lanes using the body below, and bind those results
@@ -351,13 +366,13 @@ positive_roots: [ 4,  ·, 3,  ·]
 negative_roots: [ ·, -2, ·, -1]
 ```
 
-The dots mark undefined lanes. At each use of `positive_roots`, Rake
+The dots mark undefined lanes. At each use of `positive_roots`, Kambr
 checks that the mask selects only defined lanes. The roots can stay
 in a vector register.
 
 ### Sweeps
 
-A sweep operation selects the values which escape the function, in order, trying all its arms. The first two arms get the root for each lane from the through block where it was computed. The last arm assigns zero to lanes which were in neither mask, determined by gaps; this is a perfect complement of the two masks, so that a NaN which failed both comparisons can still get a value. The result is `[4, -2, 3, -1]` with the same values in the same lanes. Since `sweep:` is the result form of the rake, it doesn't require the return keyword.
+A sweep operation selects the values which escape the function, in order, trying all its arms. The first two arms get the root for each lane from the through block where it was computed. The last arm assigns zero to lanes which were in neither mask, determined by gaps; this is a perfect complement of the two masks, so that a NaN which failed both comparisons can still get a value. The result is `[4, -2, 3, -1]` with the same values in the same lanes. Since `sweep:` is the result form of the comb, it doesn't require the return keyword.
 
 Trying to read `positive_roots` in a negative lane would be an error at compile time. If you want a full intermediate rack for some subsequent computation, a through fallback like `else <0.0>` will define all the lanes. An optional _ final arm collects the unmatched lanes, which is omitted when the masks are guaranteed to cover all the lanes (as is the case here for tines and their gaps). Undefined lanes cannot trap or raise an FPE; in hardware CPU profiles they get benign operands, and WebAssembly SIMD has no FPE flags.
 
@@ -374,7 +389,7 @@ fused stage, and the compiler keeps consecutive stages together as one
 contiguous sequence of vector instructions. Here a `scratch`, a function of
 racks that doesn't need tines, calculates a new position in two stages:
 
-```rake
+```kambr
 scratch advance(positions: f32s, velocities: f32s, <dt: f32>) -> f32s:
   | step  <| velocities * <dt>
   | moved <| positions + step
@@ -385,7 +400,7 @@ The names keep the calculation legible, while on AVX2 the code becomes one
 `vbroadcastss` to share `dt` across the lanes and one `vfmadd231ps`, a fused
 multiply-add that rounds the combined calculation once. Strict WebAssembly
 SIMD has no such instruction, so that target keeps the multiply and add
-separate. [Fused bindings](/docs/fused-bindings/) defines which rewrites Rake
+separate. [Fused bindings](/docs/fused-bindings/) defines which rewrites Kambr
 permits.
 
 ### Packs, racks and stacks
@@ -393,7 +408,7 @@ permits.
 A `pack` describes one record, here a particle with a position, velocity and
 age:
 
-```rake
+```kambr
 pack Particles {
   f32: position, velocity;
   u8: age;
@@ -434,11 +449,11 @@ splits into racks at the target's SIMD width. Remember the hierarchy as
 <figcaption>The highlighted slice is one eight-lane AVX2 rack in a stack's column layout. The caller supplies a separate column for each field.</figcaption>
 </figure>
 
-A `run` applies scratches and rakes to whole stacks. This one feeds a column
+A `run` applies scratches and combs to whole stacks. This one feeds a column
 of positions into `signed_root` and returns the stack with the results:
 
-<!-- rake-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 with 4 -->
-```rake
+<!-- kambr-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 with 4 -->
+```kambr
 pack Positions {
   f32: value;
 }
@@ -454,8 +469,8 @@ also choose which records to touch: `where #young` after its result would
 update only the young particles, while `compact` keeps only them, moved to the
 front of each column, and shrinks the count to match:
 
-<!-- rake-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 -->
-```rake
+<!-- kambr-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 -->
+```kambr
 pack Particles {
   f32: position, velocity;
   u8: age;
@@ -475,7 +490,7 @@ Use `slow` for setup, bookkeeping, state and calls to C. A [slow block](/docs/sl
 inside a run can return a scalar. In this WebAssembly example the block
 sums the integers from zero up to `steps`, excluding `steps` itself.
 
-```rake
+```kambr
 run shift(values: []i32, out: mut []i32, <steps: i32>):
   let rack = values[<0>]
   let <offset: i32> = slow {
@@ -489,19 +504,19 @@ run shift(values: []i32, out: mut []i32, <steps: i32>):
 
 The angle brackets in `rack + <offset>` broadcast the sum to every lane.
 That addition needs the result of the scalar loop. When two calculations
-are independent, Rake can [interleave their instructions on x86](/docs/playground/#lesson-13).
+are independent, Kambr can [interleave their instructions on x86](/docs/playground/#lesson-13).
 
 ### Verified output
 
-`rakec --verify-native` disassembles the object and checks the vector
+`kambrc --verify-native` disassembles the object and checks the vector
 code against the selected profile. In a native register kernel, each
 rack fits in one physical register. Calls and spills fail verification.
-For a native run, Rake also checks the loop, memory accesses and
+For a native run, Kambr also checks the loop, memory accesses and
 register saves. WebAssembly has its own [instruction checks](/docs/slow-tier/#verification).
 
 ## Notation
 
-Most of Rake reads like any expression language. These marks are its own:
+Most of Kambr reads like any expression language. These marks are its own:
 
 | Mark | Example | Meaning |
 | --- | --- | --- |
@@ -512,10 +527,10 @@ Most of Rake reads like any expression language. These marks are its own:
 | `:=` and `<-` | `total := <0.0>`, `total <- total + x` | a mutable location, and assigning to it |
 | `~~` | `~~ a comment` | a comment to the end of the line |
 
-`~~` evokes furrows in raked sand. Rake borrows `let` bindings,
+`~~` evokes furrows in combed sand. Kambr borrows `let` bindings,
 expression-based conditionals and `(* ... *)` block comments from OCaml, and
 indentation from Python, with a line ending in `:` opening a body.
-[The tutorial](/docs/playground/#reading-rake) explains each mark for readers
+[The tutorial](/docs/playground/#reading-kambr) explains each mark for readers
 who come from C or Python.
 
 ## Targets
@@ -537,24 +552,24 @@ for CPUs with the corresponding extensions.
 
 [Primitives, operations, and targets](/docs/primitives-operations-and-targets/) lists what each profile
 compiles, [the backend](/docs/backend/#whole-programs) explains which parts
-of a program come from Rake and which use a platform C compiler, and
+of a program come from Kambr and which use a platform C compiler, and
 [the roadmap](/docs/roadmap/) covers what comes next.
 
-`rakec --emit-c` writes C for your own toolchain, embedding the kernel
-assembly on native targets and using SIMD intrinsics on WebAssembly. Rake can
+`kambrc --emit-c` writes C for your own toolchain, embedding the kernel
+assembly on native targets and using SIMD intrinsics on WebAssembly. Kambr can
 call C functions and exchange records, unions and typed callbacks across the C
-ABI, as [the compiler command](/docs/rakec/#c-output-and-c-interoperation)
+ABI, as [the compiler command](/docs/kambrc/#c-output-and-c-interoperation)
 explains.
 
 ## GPU execution: the design
 
-On an NVIDIA GPU, the new rack is sized for a warp of 32 threads, each containing a value for one lane, and Rake will ensure no sneaky loop runs the rack sequentially within a thread.
+On an NVIDIA GPU, the new rack is sized for a warp of 32 threads, each containing a value for one lane, and Kambr will ensure no sneaky loop runs the rack sequentially within a thread.
 
 <figure class="diagram diagram-gpu-rack">
 <div class="diagram-scroll" tabindex="0" role="region" aria-label="GPU rack diagram, scroll horizontally on a narrow screen">
 <svg viewBox="0 0 680 228" role="img" aria-labelledby="home-gpu-title home-gpu-description">
 <title id="home-gpu-title">A proposed GPU rack maps values across a warp</title>
-<desc id="home-gpu-description">32 values map to 32 thread lanes. Lanes zero, one, two, thirty and thirty-one are illustrated, with the intervening lanes omitted. Each participating thread applies plus one to its own value, and Rake checks that mapping while hardware schedules the warp.</desc>
+<desc id="home-gpu-description">32 values map to 32 thread lanes. Lanes zero, one, two, thirty and thirty-one are illustrated, with the intervening lanes omitted. Each participating thread applies plus one to its own value, and Kambr checks that mapping while hardware schedules the warp.</desc>
 <text class="diagram-label" x="18" y="24">Column in memory: 32 values</text>
 <rect class="diagram-cell diagram-cell-active" x="18" y="38" width="644" height="32" rx="4"/>
 <text class="diagram-value" x="340" y="54">One value per thread lane</text>
@@ -571,14 +586,14 @@ On an NVIDIA GPU, the new rack is sized for a warp of 32 threads, each containin
 <text class="diagram-value" x="392" y="125">…</text>
 <text class="diagram-value" x="500" y="125">30: +1</text>
 <text class="diagram-value" x="610" y="125">31: +1</text>
-<text class="diagram-label" x="18" y="181">Rake checks lane mapping and permitted costs.</text>
+<text class="diagram-label" x="18" y="181">Kambr checks lane mapping and permitted costs.</text>
 <text class="diagram-label" x="18" y="213">Hardware schedules the warp.</text>
 </svg>
 </div>
 <figcaption>GPU design: each thread performs one lane's arithmetic in parallel with the other threads of its warp.</figcaption>
 </figure>
 
-The first suggested profile, `nvidia-ptx-sm120a`, will generate inspectable PTX and pre-compile a cubin with a fixed NVIDIA toolchain. Rake will ensure the device object is loaded, exactly these bytes, not some other PTX JIT-compiled if you're feeling lucky.
+The first suggested profile, `nvidia-ptx-sm120a`, will generate inspectable PTX and pre-compile a cubin with a fixed NVIDIA toolchain. Kambr will ensure the device object is loaded, exactly these bytes, not some other PTX JIT-compiled if you're feeling lucky.
 
 The vectorization restriction applies to the GPU's tensor cores, which perform nothing but multiply entire tiles of two matrices. You get tensor-core code for a matrix product, or the compilation fails; `slow { ... }` means a fall-back to the regular CUDA cores. You get the declared number format (from 4-bit NVFP4 up to TF32), or no such instruction is present in the profile and the compilation fails (no silent widening). A fused sequence compiles to a single kernel, whose intermediates all stay on chip; there's no point paying the price of a device-memory round-trip for each norm/activation/softmax.
 
@@ -593,28 +608,30 @@ Some of these can be verified in the artifact, and some only at runtime:
 | explicit lane-to-address patterns | memory transactions, caches and transfer costs |
 | declared numerical and synchronisation rules | elapsed time and application throughput |
 
-[The GPU design](/docs/gpu/) defines the suggested contract, extending to later SPIR-V/Vulkan and direct physical backends, and [the comparison with ISPC and Bend 2](/docs/comparisons/#gpu-execution-rake-ispc-and-bend) makes the distinction between lane-parallel kernels and parallel fork–join tasks.
+[The GPU design](/docs/gpu/) defines the suggested contract, extending to later SPIR-V/Vulkan and direct physical backends, and [the comparison with ISPC and Bend 2](/docs/comparisons/#gpu-execution-kambr-ispc-and-bend) makes the distinction between lane-parallel kernels and parallel fork–join tasks.
 
-## Projects using Rake
+## Projects using Kambr
+
+We built Kambr while optimising [Archivist](https://archivist.over-yonder.tech/), our game launcher. [Skjár](https://skjar.dev/) draws the collection. [Hashr](https://archivist.over-yonder.tech/hashing) identifies files. Its four checksums gave us a way to measure how well Kambr schedules scalar and vector work together.
 
 <div class="project">
 <img src="/images/the-loong-game.svg" alt="" width="1440" height="960" loading="lazy">
 <div>
 <h3>The Loong Game</h3>
-<p>An open source bot and toolkit for the 2026 UNSW Battlecode tournament. The Loong Game uses Rake to compile room-counting kernels to WebAssembly through C, at 437 points a turn against 435 for hand-written intrinsics.</p>
+<p>An open source bot and toolkit for the 2026 UNSW Battlecode tournament. The Loong Game uses Kambr to compile room-counting kernels to WebAssembly through C, at 437 points a turn against 435 for hand-written intrinsics.</p>
 <ul>
-<li><a href="https://over-yonder.tech/games/loong/the-choice/#rake-for-vector-kernels">The choice: Rake for vector kernels</a></li>
+<li><a href="https://over-yonder.tech/games/loong/the-choice/#kambr-for-vector-kernels">The choice: Kambr for vector kernels</a></li>
 <li><a href="https://over-yonder.tech/games/loong/counting-room-faster/#keeping-it-vectorised">Counting room faster: keeping it vectorised</a></li>
 </ul>
 </div>
 </div>
 
-## Getting Rake
+## Getting Kambr
 
-The compiler, `rakec`, is written in OCaml, and
-[its repository](https://github.com/rakelang/rake) explains how to build it
-in a pinned Nix development shell. [The rakec command](/docs/rakec/) lists its
-modes and options. Rake is released under the MIT-SLOP licence, and it's pre-1.0,
+The compiler, `kambrc`, is written in OCaml, and
+[its repository](https://github.com/rakelang/kambr) explains how to build it
+in a pinned Nix development shell. [The kambrc command](/docs/kambrc/) lists its
+modes and options. Kambr is released under the MIT-SLOP licence, and it's pre-1.0,
 so the language and its binary boundaries may still change between versions.
 
 ### Syntax highlighting
@@ -623,7 +640,7 @@ These Tree-sitter grammar packages provide parsing and highlighting for editor
 integrations. They don't include the compiler:
 
 <ul class="link-row">
-<li><a class="link-button" href="https://pypi.org/project/tree-sitter-rake/">PyPI · tree-sitter-rake</a></li>
-<li><a class="link-button" href="https://www.npmjs.com/package/tree-sitter-rake">npm · tree-sitter-rake</a></li>
-<li><a class="link-button" href="https://crates.io/crates/tree-sitter-rake">Cargo · tree-sitter-rake</a></li>
+<li><a class="link-button" href="https://pypi.org/project/tree-sitter-kambr/">PyPI · tree-sitter-kambr</a></li>
+<li><a class="link-button" href="https://www.npmjs.com/package/tree-sitter-kambr">npm · tree-sitter-kambr</a></li>
+<li><a class="link-button" href="https://crates.io/crates/tree-sitter-kambr">Cargo · tree-sitter-kambr</a></li>
 </ul>

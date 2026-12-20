@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rake and other languages | Rake</title>
-  <meta name="description" content="Compare how Rake, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.">
-  <link rel="canonical" href="https://rake-lang.org/docs/comparisons/">
-  <meta property="og:title" content="Rake and other languages | Rake">
-  <meta property="og:description" content="Compare how Rake, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.">
-  <meta property="og:url" content="https://rake-lang.org/docs/comparisons/">
+  <title>Kambr and other languages | Kambr</title>
+  <meta name="description" content="Compare how Kambr, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/comparisons/">
+  <meta property="og:title" content="Kambr and other languages | Kambr">
+  <meta property="og:description" content="Compare how Kambr, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/comparisons/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Rake and other languages | Rake","name":"Rake and other languages | Rake","description":"Compare how Rake, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.","url":"https://rake-lang.org/docs/comparisons/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Kambr and other languages | Kambr","name":"Kambr and other languages | Kambr","description":"Compare how Kambr, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.","url":"https://kambr.over-yonder.tech/docs/comparisons/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,24 +68,24 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/" aria-current="page">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/" aria-current="page">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
     <main class="content">
-<h1 id="rake-and-other-languages">Rake and other languages</h1>
-<p>Rake's closest relative in existing languages is Intel's ISPC, since both allow the programmer to directly describe parallel lanes, while Bend 2 allows the programmer to describe parallel tasks.</p>
+<h1 id="kambr-and-other-languages">Kambr and other languages</h1>
+<p>Kambr's closest relative in existing languages is Intel's ISPC, since both allow the programmer to directly describe parallel lanes, while Bend 2 allows the programmer to describe parallel tasks.</p>
 <h2 id="ways-to-write-simd-code">Ways to write SIMD code</h2>
 <div class="table-scroll"><table><thead><tr><th>Approach</th><th>Left to the programmer</th></tr></thead><tbody>
 <tr><td>A C or Rust scalar loop</td><td>confirming that autovectorisation happened at the intended width, without helper calls, and still happens after the next change to the source or compiler</td></tr>
 <tr><td>SIMD libraries for C++ and Rust</td><td>portable vector types remove some target-specific syntax, but compiling doesn't require one register per value, no spills, no calls and no scalar replacement</td></tr>
 <tr><td>C or Rust intrinsics</td><td>writing and dispatching an implementation for each width, while the compiler still allocates registers and may spill vectors</td></tr>
-<tr><td>A Rake profile</td><td>choosing the profile. The compiler proves the profile's rules or rejects the program</td></tr>
+<tr><td>A Kambr profile</td><td>choosing the profile. The compiler proves the profile's rules or rejects the program</td></tr>
 </tbody></table>
 </div>
-<p>The <code>demo/soa-proof</code> harness in the compiler repo does <code>output_x[i] = position_x[i] + velocity_x[i] * dt</code> for 400 particles, in Rake, strict C and Rust. Then it does <code>sin()</code> of all lanes. No build has a vector sin so with the strict flags of the harness the C and Rust builds call scalar <code>sinf()</code> for each value, while the Rake build stops because <code>call to 'sin' is not supported by native scratch lowering</code>.</p>
-<h2 id="rake-and-ispc">Rake and ISPC</h2>
-<p>ISPC is a C-like programming language for expressing a single program for multiple CPU vector lanes. It takes a similar approach to Rake, where the source code describes multiple lanes rather than relying on an optimiser to discover SIMD within a scalar loop, and the target controls the number of lanes. Both languages have a distinction between values shared between the lanes and values local to lanes, the ability to execute different code depending on an execution mask, special syntax and types for columnar data layouts, and the ability to target both CPU and GPU architectures.</p>
+<p>The <code>demo/soa-proof</code> harness in the compiler repo does <code>output_x[i] = position_x[i] + velocity_x[i] * dt</code> for 400 particles, in Kambr, strict C and Rust. Then it does <code>sin()</code> of all lanes. No build has a vector sin so with the strict flags of the harness the C and Rust builds call scalar <code>sinf()</code> for each value, while the Kambr build stops because <code>call to 'sin' is not supported by native scratch lowering</code>.</p>
+<h2 id="kambr-and-ispc">Kambr and ISPC</h2>
+<p>ISPC is a C-like programming language for expressing a single program for multiple CPU vector lanes. It takes a similar approach to Kambr, where the source code describes multiple lanes rather than relying on an optimiser to discover SIMD within a scalar loop, and the target controls the number of lanes. Both languages have a distinction between values shared between the lanes and values local to lanes, the ability to execute different code depending on an execution mask, special syntax and types for columnar data layouts, and the ability to target both CPU and GPU architectures.</p>
 <p>The same update-all-particles operation on a structure of arrays in ISPC:</p>
 <pre class="code code-c"><code><span class="tok-type">export</span> <span class="tok-variable">void</span> <span class="tok-function">advance_x</span>(
     <span class="tok-type">uniform</span> <span class="tok-variable">float</span> <span class="tok-variable">position_x</span>[],
@@ -99,30 +98,30 @@
                 <span class="tok-operator">+</span> <span class="tok-variable">velocity_x</span>[<span class="tok-variable">i</span>] <span class="tok-operator">*</span> <span class="tok-variable">dt</span><span class="tok-delimiter">;</span>
 }
 </code></pre>
-<p>and in Rake:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particles</span> <span class="tok-punctuation-bracket">{</span>
+<p>and in Kambr:</p>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particles</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">position_x</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-property">velocity_x</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
 
 <span class="tok-keyword">run</span> <span class="tok-function">advance_x</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">particles</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">stack</span> <span class="tok-type">Particles</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">dt</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-keyword">stack</span> <span class="tok-type">Particles</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">particles</span> <span class="tok-keyword">with</span> <span class="tok-punctuation-bracket">{</span> <span class="tok-property">position_x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-variable">particles</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">position_x</span> <span class="tok-operator">+</span> <span class="tok-variable">particles</span><span class="tok-punctuation-delimiter">.</span><span class="tok-property">velocity_x</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">dt</span><span class="tok-operator">&gt;</span></span> <span class="tok-punctuation-bracket">}</span>
 </code></pre>
-<p>ISPC maintains familiar imperative loop constructs, indices, assignments and pointers. Values held in the gang vary by lane unless marked uniform. Rake uses a pure expression without any explicit loop or index. The program is then executed over entire columns of a stack. These are decomposed into racks by the compiler. Shared values are marked, with angle brackets.</p>
-<div class="table-scroll"><table><thead><tr><th></th><th>ISPC</th><th>Rake</th></tr></thead><tbody>
+<p>ISPC maintains familiar imperative loop constructs, indices, assignments and pointers. Values held in the gang vary by lane unless marked uniform. Kambr uses a pure expression without any explicit loop or index. The program is then executed over entire columns of a stack. These are decomposed into racks by the compiler. Shared values are marked, with angle brackets.</p>
+<div class="table-scroll"><table><thead><tr><th></th><th>ISPC</th><th>Kambr</th></tr></thead><tbody>
 <tr><td>Parallel unit</td><td>a gang of program instances, which may be wider than one CPU vector</td><td>a rack: one physical CPU vector register or one WebAssembly <code>v128</code></td></tr>
 <tr><td>Columns</td><td><code>soa&lt;n&gt;</code> makes an <code>n</code>-wide structure of arrays</td><td>a <code>pack</code> describes a record, and a <code>stack</code> holds its columns</td></tr>
 <tr><td>Divergence</td><td><code>if</code>, loops and calls become uniform or varying from their operands</td><td>tines define masks, through blocks compute under them, and a sweep picks each lane's result</td></tr>
-<tr><td>Back end</td><td>LLVM selects instructions and allocates registers, for CPUs and Intel Xe GPUs</td><td>Rake's own selection and allocation for SSE2, AVX2, AVX-512F and NEON, and C intrinsics for WebAssembly</td></tr>
+<tr><td>Back end</td><td>LLVM selects instructions and allocates registers, for CPUs and Intel Xe GPUs</td><td>Kambr's own selection and allocation for SSE2, AVX2, AVX-512F and NEON, and C intrinsics for WebAssembly</td></tr>
 <tr><td>Machine rules</td><td>gang semantics are preserved</td><td>the compiler also rejects split racks, scalar lane loops, spills and helper calls wherever the profile forbids them</td></tr>
 <tr><td>Maturity</td><td>an established production compiler, used in renderers such as <a href="https://www.ospray.org/index.html">OSPRay</a> and <a href="https://github.com/RenderKit/embree">Embree</a></td><td>stack runs on four CPU profiles and WebAssembly, integer view runs on x86 and general view runs on WebAssembly</td></tr>
 </tbody></table>
 </div>
-<p>The ISPC <a href="https://ispc.github.io/perfguide.html">performance guide</a> and its <a href="https://ispc.github.io/ispc_for_xe.html">Xe guide</a> explain the penalties for irregular accesses which must become gathers, scatters or serialised loads. Or for register pressure which leads to spills. Rake takes these penalties as hard rules, which it will reject your program for violating. It also includes diagnostics identifying the offending operation. The <a href="https://ispc.github.io/ispc.html">ISPC guide</a> describes the language.</p>
-<h2 id="gpu-execution-rake-ispc-and-bend">GPU execution: Rake, ISPC and Bend</h2>
+<p>The ISPC <a href="https://ispc.github.io/perfguide.html">performance guide</a> and its <a href="https://ispc.github.io/ispc_for_xe.html">Xe guide</a> explain the penalties for irregular accesses which must become gathers, scatters or serialised loads. Or for register pressure which leads to spills. Kambr takes these penalties as hard rules, which it will reject your program for violating. It also includes diagnostics identifying the offending operation. The <a href="https://ispc.github.io/ispc.html">ISPC guide</a> describes the language.</p>
+<h2 id="gpu-execution-kambr-ispc-and-bend">GPU execution: Kambr, ISPC and Bend</h2>
 <p>On an NVIDIA GPU, a warp is a set of 32 threads which all share the same values for each lane and all perform the same operation on those values, except in cases of divergence where some lanes may not be used. The program controls which work to do on which lanes, and the hardware controls which warps are scheduled at any given time. (NVIDIA's <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html#simt-execution-model">SIMT description</a>)</p>
-<div class="table-scroll"><table><thead><tr><th></th><th>Rake GPU design</th><th>ISPC</th><th>Bend 2</th></tr></thead><tbody>
+<div class="table-scroll"><table><thead><tr><th></th><th>Kambr GPU design</th><th>ISPC</th><th>Bend 2</th></tr></thead><tbody>
 <tr><td>Parallel work</td><td>rack lanes mapped onto a specified warp or subgroup</td><td>SPMD program instances in a gang</td><td>independent parallel calls, arranged as binary fork–join tasks</td></tr>
-<tr><td>Lowering</td><td>Rake checks the lane mapping, and NVIDIA allocates and schedules</td><td>LLVM and the Intel GPU compiler lower gangs for Xe</td><td>the runtime distributes tasks across CPU or GPU workers</td></tr>
+<tr><td>Lowering</td><td>Kambr checks the lane mapping, and NVIDIA allocates and schedules</td><td>LLVM and the Intel GPU compiler lower gangs for Xe</td><td>the runtime distributes tasks across CPU or GPU workers</td></tr>
 <tr><td>Guarantee</td><td>rejection of hidden serial lane work and forbidden spills or helpers</td><td>defined gang, mask and uniform/varying semantics</td><td>none for balance, which stays the programmer's job</td></tr>
 <tr><td>Still needs measurement</td><td>lane activity, occupancy, memory transactions and elapsed time</td><td>branch coherence, spills, memory costs and elapsed time</td><td>task balance, divergence, scheduling costs and elapsed time</td></tr>
 <tr><td>Availability</td><td><a href="/docs/gpu/">design only</a></td><td>CPU and Intel Xe GPU targets</td><td>CPU and GPU parallel-call paths</td></tr>
@@ -130,12 +129,12 @@
 </div>
 <p>Bend 2's API requires the programmer to provide independent work that all takes approximately the same amount of time. There is a fork/join scheduler that splits this work up once, and a ! operator which allows a call and any nested calls to be submitted to the GPU. This comparison uses the <a href="https://github.com/bendlang/bend/blob/75cc36027d1ead249c6f8a2e6d22dfe75b261c17/guide/GUIDE.md#parallelism">Bend 2 guide as of revision 75cc360</a>, and the ISPC guides as of <a href="https://github.com/ispc/ispc.github.com/tree/c22f07f9f626e32393741ccb5f3c7e145db40bbd">documentation revision c22f07f</a>.</p>
 <h2 id="other-languages-for-parallel-kernels">Other languages for parallel kernels</h2>
-<div class="table-scroll"><table><thead><tr><th>Language</th><th>Provides</th><th>Difference from Rake</th></tr></thead><tbody>
+<div class="table-scroll"><table><thead><tr><th>Language</th><th>Provides</th><th>Difference from Kambr</th></tr></thead><tbody>
 <tr><td><a href="https://halide-lang.org/docs/">Halide</a></td><td>image and stencil pipelines in C++, with the algorithm separate from its schedule</td><td>a programmer or autoscheduler chooses widths, tiling and placement, and nothing checks them as register rules</td></tr>
-<tr><td><a href="https://futhark-lang.org/">Futhark</a></td><td>a purely functional array language for CUDA, OpenCL or multithreaded CPUs</td><td>bulk and nested array parallelism, where Rake keeps each rack one profile-sized vector</td></tr>
-<tr><td>CUDA, HIP, shader languages and <a href="https://docs.shader-slang.org/en/stable/external/slang/docs/user-guide/08-compiling.html">Slang</a></td><td>GPU programming over threads, warps, waves and subgroups</td><td>Rake's proposed GPU profile would also prove its lowering and resource rules or reject the artifact</td></tr>
+<tr><td><a href="https://futhark-lang.org/">Futhark</a></td><td>a purely functional array language for CUDA, OpenCL or multithreaded CPUs</td><td>bulk and nested array parallelism, where Kambr keeps each rack one profile-sized vector</td></tr>
+<tr><td>CUDA, HIP, shader languages and <a href="https://docs.shader-slang.org/en/stable/external/slang/docs/user-guide/08-compiling.html">Slang</a></td><td>GPU programming over threads, warps, waves and subgroups</td><td>Kambr's proposed GPU profile would also prove its lowering and resource rules or reject the artifact</td></tr>
 <tr><td><a href="https://docs.taichi-lang.org/docs/hello_world">Taichi</a></td><td>parallel kernels for CPUs and GPUs, embedded in Python</td><td>portable parallel iteration and data layout, with no proof of a fixed SIMD representation</td></tr>
-<tr><td><a href="https://mojolang.org/docs/manual/types/#simd-and-dtype">Mojo</a></td><td>a systems language with parameterised SIMD values and CPU and GPU facilities</td><td>the width is a <code>SIMD</code> type parameter, whereas a Rake profile fixes it and rejects a rack too wide for one register</td></tr>
+<tr><td><a href="https://mojolang.org/docs/manual/types/#simd-and-dtype">Mojo</a></td><td>a systems language with parameterised SIMD values and CPU and GPU facilities</td><td>the width is a <code>SIMD</code> type parameter, whereas a Kambr profile fixes it and rejects a rack too wide for one register</td></tr>
 <tr><td>Research languages</td><td>Impala and AnyDSL, Lift and Shine, Accelerate and Dex</td><td>staged compilation, rewrite systems and functional data parallelism</td></tr>
 </tbody></table>
 </div><h2 id="four-checksums-in-one-pass">Four checksums in one pass</h2>
@@ -143,21 +142,21 @@
 MD5 step depends on the last. The SHA instructions have their own
 chain of dependencies. While the CPU waits for the next MD5 input,
 it can work on SHA.</p>
-<p>In <a href="https://github.com/rakelang/rake/tree/main/demo/hashr">the Rake implementation</a>,
+<p>In <a href="https://github.com/rakelang/kambr/tree/main/demo/hashr">the Kambr implementation</a>,
 MD5 runs inside a <code>slow</code> block. The <a href="/docs/backend/#scheduling-x86-view-runs">x86 scheduler</a>
 mixes that scalar work with independent SIMD instructions. Switching
 from source order to interleaving cut CPU time by <strong>22%</strong>. The two
 builds used the same instructions in a different order.</p>
 <div class="table-scroll"><table><thead><tr><th>Implementation</th><th class="align-right">CPU time for 64 MiB</th></tr></thead><tbody>
-<tr><td>Rake, interleaved</td><td class="align-right">76.0 ms</td></tr>
+<tr><td>Kambr, interleaved</td><td class="align-right">76.0 ms</td></tr>
 <tr><td>Hand-scheduled assembly</td><td class="align-right">78.9 ms</td></tr>
 <tr><td>Hashr in Odin</td><td class="align-right">90.5 ms</td></tr>
-<tr><td>Rake, source order</td><td class="align-right">97.1 ms</td></tr>
+<tr><td>Kambr, source order</td><td class="align-right">97.1 ms</td></tr>
 <tr><td>RustCrypto with assembly MD5</td><td class="align-right">161.3 ms</td></tr>
 <tr><td>RustCrypto</td><td class="align-right">166.2 ms</td></tr>
 </tbody></table>
 </div>
-<p>The Rake version used <strong>16% less CPU time</strong> than Hashr in Odin.
+<p>The Kambr version used <strong>16% less CPU time</strong> than Hashr in Odin.
 For the assembly comparison we took the loop from the Odin build
 and reordered its instructions by hand. The Rust versions called
 crc32fast and the three RustCrypto hash functions once per chunk.</p>
@@ -170,11 +169,11 @@ order. We rotated the order of the implementations and compared all
 <h2 id="levenshtein-distance">Levenshtein distance</h2>
 <p>The <a href="https://github.com/bddicken/languages/tree/main/levenshtein">edit distance benchmark</a>
 asks how many insertions, deletions and substitutions turn one word
-into another. Rake computes cells along an anti-diagonal of the table.
+into another. Kambr computes cells along an anti-diagonal of the table.
 Each cell on that line depends only on earlier lines. Two AVX2 racks
 of 16-bit scores let one loop iteration update 32 cells.</p>
 <div class="table-scroll"><table><thead><tr><th>Implementation</th><th class="align-right">2,556 pairs</th><th class="align-right">7,656 ordered pairs</th></tr></thead><tbody>
-<tr><td>Rake, AVX2</td><td class="align-right">4.685 ms</td><td class="align-right">38.607 ms</td></tr>
+<tr><td>Kambr, AVX2</td><td class="align-right">4.685 ms</td><td class="align-right">38.607 ms</td></tr>
 <tr><td>Mk, SIMD</td><td class="align-right">11.717 ms</td><td class="align-right">101.585 ms</td></tr>
 <tr><td>Mk, scalar</td><td class="align-right">35.323 ms</td><td class="align-right">385.788 ms</td></tr>
 <tr><td>C</td><td class="align-right">57.083 ms</td><td class="align-right">601.725 ms</td></tr>
@@ -191,15 +190,15 @@ are 554,324 and 2,908,328 respectively.</p>
 including allocation of the results and excluding file I/O and
 validation. We used <a href="https://pastebin.com/8mRh8GDp">Rezo Bolkvadze's Mk code</a>
 and the benchmark's C, Odin, Rust and Zig distance functions.
-<a href="https://github.com/rakelang/rake/tree/main/demo/levenshtein">Run the comparison</a>.</p>
+<a href="https://github.com/rakelang/kambr/tree/main/demo/levenshtein">Run the comparison</a>.</p>
 
     </main>
 <nav class="page-contents" aria-label="On this page">
 <p class="page-contents-title">On this page</p>
 <ul>
 <li><a href="#ways-to-write-simd-code">Ways to write SIMD code</a></li>
-<li><a href="#rake-and-ispc">Rake and ISPC</a></li>
-<li><a href="#gpu-execution-rake-ispc-and-bend">GPU execution: Rake, ISPC and Bend</a></li>
+<li><a href="#kambr-and-ispc">Kambr and ISPC</a></li>
+<li><a href="#gpu-execution-kambr-ispc-and-bend">GPU execution: Kambr, ISPC and Bend</a></li>
 <li><a href="#other-languages-for-parallel-kernels">Other languages for parallel kernels</a></li>
 <li><a href="#four-checksums-in-one-pass">Four checksums in one pass</a></li>
 <li><a href="#levenshtein-distance">Levenshtein distance</a></li>
@@ -207,7 +206,8 @@ and the benchmark's C, Odin, Rust and Zig distance functions.
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

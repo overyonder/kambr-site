@@ -1,4 +1,4 @@
-/* Rake's components. Each is defined once here, and pages use its classes. */
+/* Kambr's components. Each is defined once here, and pages use its classes. */
 
 *,
 *::before,
@@ -426,52 +426,290 @@ pre.code code {
 
 /* Home page */
 
-.home-intro {
-  display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  gap: var(--space-5);
-  align-items: center;
-  margin-bottom: var(--space-5);
+.layout-home .page {
+  container-type: inline-size;
 }
 
-.home-intro-image {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius);
+.home-intro,
+.home-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5cqi, 5rem);
+  align-items: center;
+  width: 100cqi;
+  margin-inline: calc(50% - 50cqi);
+  padding-block: clamp(2rem, 5cqi, 4rem);
+  border-bottom: 1px solid var(--colour-rule);
 }
 
 .home-intro h1 {
-  margin-bottom: var(--space-3);
+  margin: 1rem 0;
+  font-size: clamp(2.5rem, 4.8cqi, 3.65rem);
+  letter-spacing: -0.047em;
+  line-height: 1.04;
+  color: var(--colour-sand-light);
+  text-wrap: balance;
 }
 
-.home-intro p {
-  font-size: 1.15rem;
-  color: var(--colour-text);
+.home-copy p,
+.home-proof p {
+  color: var(--colour-text-dim);
+  text-wrap: pretty;
+}
+
+.home-copy p {
+  font-size: 1.14rem;
+}
+
+.home-copy .link-row {
+  margin-top: 1.5rem;
+}
+
+.home-copy .primary {
+  background: var(--colour-rust);
+  color: var(--colour-ground);
+  border-color: var(--colour-rust);
+}
+
+.home-copy .primary:hover {
+  background: var(--colour-sand);
+  color: var(--colour-ground);
+}
+
+.home-proof {
+  margin-bottom: 4rem;
+}
+
+.home-proof h2 {
+  margin-top: 0;
+  font-size: clamp(1.7rem, 3cqi, 2.15rem);
+  letter-spacing: -0.035em;
+}
+
+.home-proof p:last-child {
+  margin-bottom: 0;
+}
+
+.root-demo,
+.checksum-chart {
+  min-width: 0;
+  margin: 0;
+}
+
+.root-demo {
+  padding: clamp(1rem, 2.4cqi, 1.75rem);
+  border: 1px solid var(--colour-rule);
+  border-radius: 1rem;
+  background-color: #151211;
+  background-image:
+    linear-gradient(#ffd8a809 1px, transparent 1px),
+    linear-gradient(90deg, #ffd8a809 1px, transparent 1px);
+  background-size: 2.4rem 2.4rem;
+}
+
+.root-demo figcaption,
+.lane-controls:not([hidden]),
+.checksum-chart figcaption,
+.checksum-chart div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.root-demo figcaption,
+.family,
+.checksum-chart b {
+  font-family: var(--font-code);
+  font-size: var(--size-small);
+}
+
+.family {
+  color: var(--colour-rust);
+  text-decoration: none;
+}
+
+.family::after {
+  content: "  /  Kambr";
+  color: var(--colour-text-dim);
+}
+
+.root-demo figcaption strong {
+  color: var(--colour-rust);
+  font-size: 1.05rem;
+}
+
+.root-demo p,
+.lane-controls,
+.checksum-chart figcaption span,
+.checksum-chart p {
+  font-size: var(--size-small);
+  color: var(--colour-text-dim);
+}
+
+.root-demo p {
+  margin: .65rem 0 1.4rem;
+}
+
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(.18rem, .66cqi, .65rem);
+}
+
+.lane {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  color: var(--colour-rust);
+  font: bold clamp(.88rem, 1.9cqi, 1.45rem)/1 var(--font-code);
+}
+
+.lane button,
+.lane output {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  height: clamp(2.5rem, 4.5cqi, 3.25rem);
+  border-radius: 5px;
+}
+
+.lane button {
+  color: var(--colour-sand-light);
+  background: var(--colour-ground-code);
+  font: inherit;
+  border: 1px solid #5b4936;
+}
+
+.lane button:enabled,
+.lane-controls button {
+  cursor: pointer;
+}
+
+.lane button:enabled:hover {
+  border-color: var(--colour-rust);
+}
+
+:focus-visible {
+  outline: 2px solid var(--colour-sand-light);
+  outline-offset: 2px;
+}
+
+.lane span {
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  font-size: 1.8em;
+}
+
+.lane span::before,
+.lane span::after {
+  content: "";
+  height: clamp(1rem, 3cqi, 2.5rem);
+  border-left: 2px solid;
+}
+
+.lane output {
+  background: var(--colour-rust);
+  color: var(--colour-ground);
+}
+
+.lane.masked {
+  color: #9d8469;
+}
+
+.lane.masked span::before,
+.lane.masked span::after {
+  border-left-style: dashed;
+}
+
+.lane.masked output {
+  background: #39291d;
+  color: var(--colour-sand-light);
+}
+
+.lane-controls {
+  margin-top: 1rem;
+}
+
+.lane-controls button {
+  border: none;
+  padding: .25rem 0 .25rem .5rem;
+  background: transparent;
+  color: var(--colour-link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.checksum-chart figcaption {
+  font-weight: 600;
+}
+
+.checksum-chart div {
+  flex-wrap: wrap;
+  margin-block: .8rem;
+  gap: .2rem;
+  font-size: var(--size-small);
+}
+
+.checksum-chart svg {
+  width: 100%;
+  height: .45rem;
+  fill: #9f8974;
+}
+
+.checksum-chart div:last-of-type {
+  color: var(--colour-rust);
+}
+
+.checksum-chart div:last-of-type svg {
+  fill: currentColor;
+}
+
+.checksum-chart p {
+  font-size: .81rem;
+}
+
+@container (max-width: 55rem) {
+  .home-intro,
+  .home-proof {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    margin-inline: 0;
+  }
+  .home-intro {
+    padding-top: .6rem;
+  }
+  .home-proof {
+    margin-bottom: 1rem;
+  }
+  .home-intro h1 {
+    font-size: clamp(2.25rem, 8cqi, 3rem);
+  }
 }
 
 @media (max-width: 40rem) {
   .site-nav {
     gap: var(--space-1) var(--space-3);
   }
-  .home-intro {
-    grid-template-columns: 6rem minmax(0, 1fr);
-    gap: var(--space-4);
-    align-items: center;
+  .site-header {
+    padding-inline: var(--space-3);
   }
-  .home-intro > div {
-    display: contents;
+  .home-copy p {
+    font-size: 1rem;
   }
-  .home-intro h1 {
-    margin: 0;
+  .home-copy .link-row {
+    gap: .5rem;
   }
-  .home-intro p {
-    grid-column: 1 / -1;
-    margin-bottom: 0;
-    font-size: var(--size-text);
+  .home-copy .link-button {
+    padding-inline: .65rem;
   }
-  .home-intro .link-row {
-    grid-column: 1 / -1;
-    margin-top: 0;
+  .lane-controls, .root-demo figcaption {
+    font-size: .8rem;
+  }
+  .root-demo {
+    padding-inline: .7rem;
   }
 }
 

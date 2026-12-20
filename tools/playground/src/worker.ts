@@ -1,7 +1,7 @@
 import type { CompileResult, WorkerReply, WorkerRequest } from "./protocol";
 
 declare function importScripts(...urls: string[]): void;
-declare function rakePlaygroundCompile(source: string, target: string): CompileResult;
+declare function kambrPlaygroundCompile(source: string, target: string): CompileResult;
 
 self.addEventListener("message", (event: MessageEvent<WorkerRequest>) => {
   const request = event.data;
@@ -11,7 +11,7 @@ self.addEventListener("message", (event: MessageEvent<WorkerRequest>) => {
     return;
   }
   try {
-    const result = rakePlaygroundCompile(request.source, request.target);
+    const result = kambrPlaygroundCompile(request.source, request.target);
     self.postMessage({ type: "result", id: request.id, result } satisfies WorkerReply);
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : String(error);

@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Packs, stacks and runs | Rake</title>
+  <title>Packs, stacks and runs | Kambr</title>
   <meta name="description" content="Define one record as a pack, collect its fields into a stack of columns, then traverse target-sized racks with a run. Includes tails and the C ABI.">
-  <link rel="canonical" href="https://rake-lang.org/docs/packs-and-runs/">
-  <meta property="og:title" content="Packs, stacks and runs | Rake">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/packs-and-runs/">
+  <meta property="og:title" content="Packs, stacks and runs | Kambr">
   <meta property="og:description" content="Define one record as a pack, collect its fields into a stack of columns, then traverse target-sized racks with a run. Includes tails and the C ABI.">
-  <meta property="og:url" content="https://rake-lang.org/docs/packs-and-runs/">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/packs-and-runs/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Packs, stacks and runs | Rake","name":"Packs, stacks and runs | Rake","description":"Define one record as a pack, collect its fields into a stack of columns, then traverse target-sized racks with a run. Includes tails and the C ABI.","url":"https://rake-lang.org/docs/packs-and-runs/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Packs, stacks and runs | Kambr","name":"Packs, stacks and runs | Kambr","description":"Define one record as a pack, collect its fields into a stack of columns, then traverse target-sized racks with a run. Includes tails and the C ABI.","url":"https://kambr.over-yonder.tech/docs/packs-and-runs/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,13 +68,13 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
     <main class="content">
 <h1 id="packs-stacks-and-runs">Packs, stacks and runs</h1>
-<p>A run applies rakes and scratches to whole stacks. The source chooses the
+<p>A run applies combs and scratches to whole stacks. The source chooses the
 columns and the calculations, and the compiler splits the columns into racks,
 handles the final partial rack, fuses the calculations and stores the results.
 Stack runs compile for SSE2, AVX2, AVX-512, NEON and WebAssembly.
@@ -96,7 +95,7 @@ STACK: count records, one column per field
 <p>Each column's stored type is scalar, such as <code>f32</code> or <code>u8</code>, and the run works
 on its racks, whose plural types such as <code>f32s</code> have the target's lane count.</p>
 <h2 id="stack-runs">Stack runs</h2>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particle</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Particle</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">posx</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-property">posy</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-property">velx</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-property">vely</span><span class="tok-punctuation-delimiter">;</span>
   <span class="tok-type-builtin">u8</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">kill</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
@@ -116,7 +115,7 @@ on its racks, whose plural types such as <code>f32s</code> have the target's lan
 <div class="table-scroll"><table><thead><tr><th>Form</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>let x = e</code>, <code>| x &lt;| e</code></td><td>a value for every record, typed as in a scratch</td></tr>
 <tr><td><code>let &lt;x: T&gt; = e</code></td><td>a uniform: arithmetic of uniforms, <code>bool</code> only on native targets</td></tr>
-<tr><td><code>tine #name means p</code></td><td>a predicate on every record, as in a rake</td></tr>
+<tr><td><code>tine #name means p</code></td><td>a predicate on every record, as in a comb</td></tr>
 <tr><td><code>x := e</code>, <code>x &lt;- e</code>, <code>repeat &lt;i: T&gt; from &lt;a&gt; up to &lt;b&gt;:</code></td><td>rack locations and unrolled loops, as in a <a href="#general-runs">general run</a></td></tr>
 <tr><td><code>s with { field: e, ... }</code></td><td>the run's result: <code>s</code> with those fields replaced</td></tr>
 <tr><td><code>s with { ... } where p</code></td><td>replace them only in the records where <code>p</code> holds</td></tr>
@@ -124,14 +123,14 @@ on its racks, whose plural types such as <code>f32s</code> have the target's lan
 <tr><td><code>compact s with { ... } where p</code></td><td>replace the fields, then keep those records</td></tr>
 </tbody></table>
 </div>
-<p>The last form names a stack parameter, <code>s</code>, with pack the same as the declared result, and any omitted fields are unchanged. The replacement type is the working rack type for the field, so for an <code>f32</code> field the replacement would be <code>f32s</code>. Replacement for byte or 16-bit fields is still a work in progress. <code>p</code> may be any predicate on a rake sweep, including local tines, <code>#alive(kill)</code> or <code>(#alive and #near) gaps</code>.</p>
+<p>The last form names a stack parameter, <code>s</code>, with pack the same as the declared result, and any omitted fields are unchanged. The replacement type is the working rack type for the field, so for an <code>f32</code> field the replacement would be <code>f32s</code>. Replacement for byte or 16-bit fields is still a work in progress. <code>p</code> may be any predicate on a comb sweep, including local tines, <code>#alive(kill)</code> or <code>(#alive and #near) gaps</code>.</p>
 <h3 id="masking-and-compaction">Masking and compaction</h3>
 <p><code>where</code> masks: All the records are updated to the new fields, and those not satisfying the predicate are left with the old values. Count is not changed, so all further operations still see the unselected records.</p>
 <p><code>compact</code> removes: The selected records are moved to the front of each column in order, and count is set to the number selected. Compaction affects all the columns, replaced or otherwise.</p>
 <p>Compaction is roughly the same cost per record, but masking drags along all the unselected records for the whole ride, so which is faster depends on the number that survive, which the compiler doesn't know so it is determined at source level. All targets use vector instructions for compaction, such as <code>vcompressps</code> on AVX-512 and <code>i8x16.swizzle</code> using a table of selection bits on WebAssembly, and the <a href="#kernel-report">kernel report</a> shows which is used for each build. Compacting a run with 8 bits in the widest column is still a work in progress on WebAssembly.</p>
 <h3 id="several-stacks">Several stacks</h3>
 <p>A run can also read other stacks in addition to the result, in the same counts as the result stack:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Samples</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Samples</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">value</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
 <span class="tok-keyword">pack</span> <span class="tok-type">Roots</span> <span class="tok-punctuation-bracket">{</span>
@@ -140,7 +139,7 @@ on its racks, whose plural types such as <code>f32s</code> have the target's lan
 
 <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 
-<span class="tok-keyword">rake</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<span class="tok-keyword">comb</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">into</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
   <span class="tok-keyword">sweep</span><span class="tok-punctuation-delimiter">:</span>
@@ -155,7 +154,7 @@ on its racks, whose plural types such as <code>f32s</code> have the target's lan
 <p>A stack is a value, and calling a run moves the result's stack into it. The
 call returns the updated stack, so the source reads as a function from stack to
 stack while the compiler updates the columns in place:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">Samples</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">Samples</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">value</span><span class="tok-punctuation-delimiter">;</span>
 <span class="tok-punctuation-bracket">}</span>
 
@@ -177,7 +176,7 @@ needs to be assigned again before the next iteration.</p>
 <p><code>copy(samples)</code> creates a stack with its own columns and the same records,
 and leaves <code>samples</code> usable. The copy's columns come from the slow function's
 frame arena, so they last until that function returns, and a copy larger than
-the arena's <code>RAKE_FRAME_BYTES</code> (4 MiB unless defined) traps. A copy is the
+the arena's <code>KAMBR_FRAME_BYTES</code> (4 MiB unless defined) traps. A copy is the
 only way to keep a stack after passing it to a run, because the compiler
 never copies one implicitly.</p>
 <p>Moving gives each run exclusive use of its result's columns, so its stores
@@ -210,7 +209,7 @@ by the stored type's sign:</p>
 implements the domains above.</em></p>
 <p>The unsigned fields of this pack fit in a signed 32-bit lane, so their
 bitcasts preserve their values:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">pack</span> <span class="tok-type">CompactReadings</span> <span class="tok-punctuation-bracket">{</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">pack</span> <span class="tok-type">CompactReadings</span> <span class="tok-punctuation-bracket">{</span>
   <span class="tok-type-builtin">i8</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">adjustment</span><span class="tok-punctuation-delimiter">;</span>
   <span class="tok-type-builtin">i16</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">offset</span><span class="tok-punctuation-delimiter">;</span>
   <span class="tok-type-builtin">u8</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-property">quality</span><span class="tok-punctuation-delimiter">;</span>
@@ -238,7 +237,7 @@ to its endpoints, and for <code>to_u32</code> negative values become zero.</p>
 standard error. The report lists the domain, lane count, column reads
 and writes, in-place updates, selection method and memory transfers
 in the tail. Here is the AVX2 report for the first example.</p>
-<pre class="code code-text"><code>rakec: kernel report for x86-avx2
+<pre class="code code-text"><code>kambrc: kernel report for x86-avx2
   run advance: 32-bit domain, 8 lanes
     reads kill, posx, velx, posy, vely; replaces posx, posy in place
     selection: masked by #alive
@@ -268,12 +267,12 @@ WebAssembly.</p>
 <p>Every view access is checked, and a rack access traps unless all its
 elements are in bounds. <code>view[unchecked &lt;i&gt;]</code> drops the check. A store's index
 is uniform, so a run has no scatter.</p>
-<p>Rack expressions in a run mean what they mean in a scratch. A scratch or rake
+<p>Rack expressions in a run mean what they mean in a scratch. A scratch or comb
 called from a run is inlined, and its tines combine with any mask around the
 call. <code>repeat</code> is unrolled while its trips times its body's statements stay
 within 4096, and otherwise stays a loop. A rack location or rack array stays
 in registers across a loop.</p>
-<pre class="code code-rake"><code><span class="tok-keyword">run</span> <span class="tok-function">running_sum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">n</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">run</span> <span class="tok-function">running_sum</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">x</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-variable-parameter">out</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-keyword">mut</span> <span class="tok-punctuation-bracket">[</span><span class="tok-punctuation-bracket">]</span><span class="tok-type-builtin">f32</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">n</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">total</span> <span class="tok-operator">:=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
   <span class="tok-keyword">for</span> <span class="tok-operator">&lt;</span><span class="tok-variable">i</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">i32</span><span class="tok-operator">&gt;</span> <span class="tok-keyword">from</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0</span><span class="tok-operator">&gt;</span></span> <span class="tok-keyword">up</span> <span class="tok-keyword">to</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">n</span><span class="tok-operator">&gt;</span></span> <span class="tok-keyword">by</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">4</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-variable">total</span> <span class="tok-operator">&lt;-</span> <span class="tok-variable">total</span> <span class="tok-operator">+</span> <span class="tok-variable">x</span><span class="tok-punctuation-bracket">[</span><span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">i</span><span class="tok-operator">&gt;</span></span><span class="tok-punctuation-bracket">]</span>
@@ -321,9 +320,9 @@ shows both instruction orders for one loop.</p>
 <h2 id="the-c-boundary">The C boundary</h2>
 <p>A run is an external C function named as in the source and returning <code>void</code>.
 Its C parameters follow the source order:</p>
-<div class="table-scroll"><table><thead><tr><th>Rake parameter</th><th>C parameters</th></tr></thead><tbody>
-<tr><td>the result's stack, <code>s: stack S</code></td><td><code>struct rake_stack_S_v2 *s</code></td></tr>
-<tr><td>another stack, <code>s: stack S</code></td><td><code>const struct rake_stack_S_v2 *s</code></td></tr>
+<div class="table-scroll"><table><thead><tr><th>Kambr parameter</th><th>C parameters</th></tr></thead><tbody>
+<tr><td>the result's stack, <code>s: stack S</code></td><td><code>struct kambr_stack_S_v2 *s</code></td></tr>
+<tr><td>another stack, <code>s: stack S</code></td><td><code>const struct kambr_stack_S_v2 *s</code></td></tr>
 <tr><td><code>x: []T</code></td><td><code>const T *p_x, int32_t p_x_count</code></td></tr>
 <tr><td><code>x: mut []T</code></td><td><code>T *p_x, int32_t p_x_count</code></td></tr>
 <tr><td><code>&lt;n: T&gt;</code></td><td>the C type of <code>T</code></td></tr>
@@ -333,17 +332,17 @@ Its C parameters follow the source order:</p>
 <p>A stack descriptor holds the count, then one pointer for each column in
 declaration order. The runs in this page's first two examples have these
 declarations:</p>
-<pre class="code code-c"><code><span class="tok-keyword">struct</span> <span class="tok-type">rake_stack_Particle_v2</span> {
+<pre class="code code-c"><code><span class="tok-keyword">struct</span> <span class="tok-type">kambr_stack_Particle_v2</span> {
     <span class="tok-type">int64_t</span> <span class="tok-property">count</span><span class="tok-delimiter">;</span>
     <span class="tok-type">float</span> <span class="tok-operator">*</span><span class="tok-property">posx</span><span class="tok-delimiter">;</span> <span class="tok-type">float</span> <span class="tok-operator">*</span><span class="tok-property">posy</span><span class="tok-delimiter">;</span> <span class="tok-type">float</span> <span class="tok-operator">*</span><span class="tok-property">velx</span><span class="tok-delimiter">;</span> <span class="tok-type">float</span> <span class="tok-operator">*</span><span class="tok-property">vely</span><span class="tok-delimiter">;</span>
     <span class="tok-type">uint8_t</span> <span class="tok-operator">*</span><span class="tok-property">kill</span><span class="tok-delimiter">;</span>
 }<span class="tok-delimiter">;</span>
-<span class="tok-type">void</span> <span class="tok-function">advance</span>(<span class="tok-keyword">struct</span> <span class="tok-type">rake_stack_Particle_v2</span> <span class="tok-operator">*</span><span class="tok-variable">particles</span>, <span class="tok-type">float</span> <span class="tok-variable">dt</span>)<span class="tok-delimiter">;</span>
+<span class="tok-type">void</span> <span class="tok-function">advance</span>(<span class="tok-keyword">struct</span> <span class="tok-type">kambr_stack_Particle_v2</span> <span class="tok-operator">*</span><span class="tok-variable">particles</span>, <span class="tok-type">float</span> <span class="tok-variable">dt</span>)<span class="tok-delimiter">;</span>
 
-<span class="tok-keyword">struct</span> <span class="tok-type">rake_stack_Samples_v2</span> { <span class="tok-type">int64_t</span> <span class="tok-property">count</span><span class="tok-delimiter">;</span> <span class="tok-type">float</span> <span class="tok-operator">*</span><span class="tok-property">value</span><span class="tok-delimiter">;</span> }<span class="tok-delimiter">;</span>
-<span class="tok-keyword">struct</span> <span class="tok-type">rake_stack_Roots_v2</span> { <span class="tok-type">int64_t</span> <span class="tok-property">count</span><span class="tok-delimiter">;</span> <span class="tok-type">float</span> <span class="tok-operator">*</span><span class="tok-property">root</span><span class="tok-delimiter">;</span> }<span class="tok-delimiter">;</span>
-<span class="tok-type">void</span> <span class="tok-function">roots</span>(<span class="tok-keyword">const</span> <span class="tok-keyword">struct</span> <span class="tok-type">rake_stack_Samples_v2</span> <span class="tok-operator">*</span><span class="tok-variable">input</span>,
-    <span class="tok-keyword">struct</span> <span class="tok-type">rake_stack_Roots_v2</span> <span class="tok-operator">*</span><span class="tok-variable">output</span>)<span class="tok-delimiter">;</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">kambr_stack_Samples_v2</span> { <span class="tok-type">int64_t</span> <span class="tok-property">count</span><span class="tok-delimiter">;</span> <span class="tok-type">float</span> <span class="tok-operator">*</span><span class="tok-property">value</span><span class="tok-delimiter">;</span> }<span class="tok-delimiter">;</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">kambr_stack_Roots_v2</span> { <span class="tok-type">int64_t</span> <span class="tok-property">count</span><span class="tok-delimiter">;</span> <span class="tok-type">float</span> <span class="tok-operator">*</span><span class="tok-property">root</span><span class="tok-delimiter">;</span> }<span class="tok-delimiter">;</span>
+<span class="tok-type">void</span> <span class="tok-function">roots</span>(<span class="tok-keyword">const</span> <span class="tok-keyword">struct</span> <span class="tok-type">kambr_stack_Samples_v2</span> <span class="tok-operator">*</span><span class="tok-variable">input</span>,
+    <span class="tok-keyword">struct</span> <span class="tok-type">kambr_stack_Roots_v2</span> <span class="tok-operator">*</span><span class="tok-variable">output</span>)<span class="tok-delimiter">;</span>
 </code></pre>
 <p>The caller owns all the storage, and a run never allocates, keeps or frees
 it. A run reads each column pointer once and writes the result's count, which
@@ -394,7 +393,8 @@ and fail compilation.</p>
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

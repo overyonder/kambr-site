@@ -1,29 +1,29 @@
 #!/usr/bin/env bash
-# Builds rake-lang.org into public/ from src/ and the Rake documentation, or
+# Builds kambr-site into public/ from src/ and the Kambr documentation, or
 # with "check", confirms public/ matches a fresh build and passes the search
-# and link checks. RAKE_DIR is the compiler checkout whose docs are published
-# (default ../rake), RAKE_BRANCH the branch GitHub links point at (default
-# main), and TREE_SITTER_RAKE_DIR the grammar checkout
-# (default ../tree-sitter-rake).
+# and link checks. KAMBR_DIR is the compiler checkout whose docs are published
+# (default ../kambr), KAMBR_BRANCH the branch GitHub links point at (default
+# main), and TREE_SITTER_KAMBR_DIR the grammar checkout
+# (default ../tree-sitter-kambr).
 set -euo pipefail
 
 site_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-export RAKE_SITE_DIR="${site_root}"
-if test "${RAKE_SITE_SHELL:-}" != 1; then
-  exec nix develop "${site_root}" --command env RAKE_SITE_SHELL=1 bash "$0" "$@"
+export KAMBR_SITE_DIR="${site_root}"
+if test "${KAMBR_SITE_SHELL:-}" != 1; then
+  exec nix develop "${site_root}" --command env KAMBR_SITE_SHELL=1 bash "$0" "$@"
 fi
-export RAKE_DIR="${RAKE_DIR:-${site_root}/../rake}"
-export RAKE_BRANCH="${RAKE_BRANCH:-main}"
-tree_sitter_rake="${TREE_SITTER_RAKE_DIR:-${site_root}/../tree-sitter-rake}"
+export KAMBR_DIR="${KAMBR_DIR:-${site_root}/../kambr}"
+export KAMBR_BRANCH="${KAMBR_BRANCH:-main}"
+tree_sitter_kambr="${TREE_SITTER_KAMBR_DIR:-${site_root}/../tree-sitter-kambr}"
 export PLAYGROUND_ASSETS="${site_root}/.build/playground"
 mode="${1:-build}"
 
 rm -rf "${PLAYGROUND_ASSETS}"
 mkdir -p "${PLAYGROUND_ASSETS}/scripts"
 
-(cd "${RAKE_DIR}" && nix develop --command dune build -j "${RAKE_BUILD_JOBS:-1}" --profile release src/browser/playground.bc.js)
-cp "${RAKE_DIR}/_build/default/src/browser/playground.bc.js" \
-  "${PLAYGROUND_ASSETS}/scripts/rake-compiler.js"
+(cd "${KAMBR_DIR}" && nix develop --command dune build -j "${KAMBR_BUILD_JOBS:-1}" --profile release src/browser/playground.bc.js)
+cp "${KAMBR_DIR}/_build/default/src/browser/playground.bc.js" \
+  "${PLAYGROUND_ASSETS}/scripts/kambr-compiler.js"
 
 npm ci --ignore-scripts \
   --prefix "${site_root}/tools/playground"
@@ -36,9 +36,9 @@ cp "${site_root}/tools/playground/dist/playground-worker.js" \
 cp "${site_root}/tools/playground/node_modules/web-tree-sitter/tree-sitter.wasm" \
   "${PLAYGROUND_ASSETS}/scripts/tree-sitter.wasm"
 
-tree-sitter build --wasm -o "${PLAYGROUND_ASSETS}/scripts/tree-sitter-rake.wasm" \
-  "${tree_sitter_rake}"
-cp "${tree_sitter_rake}/queries/highlights.scm" \
-  "${PLAYGROUND_ASSETS}/scripts/rake-highlights.scm"
+tree-sitter build --wasm -o "${PLAYGROUND_ASSETS}/scripts/tree-sitter-kambr.wasm" \
+  "${tree_sitter_kambr}"
+cp "${tree_sitter_kambr}/queries/highlights.scm" \
+  "${PLAYGROUND_ASSETS}/scripts/kambr-highlights.scm"
 
 cargo run --quiet --release --manifest-path "${site_root}/tools/site/Cargo.toml" -- "${mode}"

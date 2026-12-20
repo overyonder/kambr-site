@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Changelog | Rake</title>
-  <meta name="description" content="What changed in each Rake release, starting with 0.4.0-beta: integer racks, runs and whole programs on WebAssembly, and checked documentation examples.">
-  <link rel="canonical" href="https://rake-lang.org/docs/changelog/">
-  <meta property="og:title" content="Changelog | Rake">
-  <meta property="og:description" content="What changed in each Rake release, starting with 0.4.0-beta: integer racks, runs and whole programs on WebAssembly, and checked documentation examples.">
-  <meta property="og:url" content="https://rake-lang.org/docs/changelog/">
+  <title>Changelog | Kambr</title>
+  <meta name="description" content="What changed in each Kambr release, starting with 0.4.0-beta: integer racks, runs and whole programs on WebAssembly, and checked documentation examples.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/changelog/">
+  <meta property="og:title" content="Changelog | Kambr">
+  <meta property="og:description" content="What changed in each Kambr release, starting with 0.4.0-beta: integer racks, runs and whole programs on WebAssembly, and checked documentation examples.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/changelog/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Changelog | Rake","name":"Changelog | Rake","description":"What changed in each Rake release, starting with 0.4.0-beta: integer racks, runs and whole programs on WebAssembly, and checked documentation examples.","url":"https://rake-lang.org/docs/changelog/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Changelog | Kambr","name":"Changelog | Kambr","description":"What changed in each Kambr release, starting with 0.4.0-beta: integer racks, runs and whole programs on WebAssembly, and checked documentation examples.","url":"https://kambr.over-yonder.tech/docs/changelog/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,18 +68,24 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/" aria-current="page">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
     <main class="content">
 <h1 id="changelog">Changelog</h1>
-<p>A Rake version identifies one compiler, Tree-sitter grammar, documentation set and
+<p>A Kambr version identifies one compiler, Tree-sitter grammar, documentation set and
 website. Releases before 1.0 may still change the source language and the binary
 boundaries between versions. A design in the documentation gets a version
 only when the compiler implements it and the tests cover it.</p>
-<h2 id="unreleased">Unreleased</h2>
+<h2 id="080">0.8.0</h2>
 <ul>
+<li>
+<p>Rake is now Kambr. Rename <code>.rk</code> files to <code>.kambr</code>, replace the <code>rake</code>
+declaration keyword with <code>comb</code> and call <code>kambrc</code> instead of <code>rakec</code>.
+Update build scripts from <code>RAKE_*</code> to <code>KAMBR_*</code> and <code>RAKEC</code> to <code>KAMBRC</code>.
+Editors now use <code>tree-sitter-kambr</code> and the <code>kambr</code> file type.</p>
+</li>
 <li>
 <p>Counted x86 view runs keep independent scalar and SIMD instructions
 in the same loop. <code>--schedule source</code> shows the order before merging.</p>
@@ -90,8 +95,8 @@ in the same loop. <code>--schedule source</code> shows the order before merging.
 for four-word operations. Enable these with <code>--x86-features</code>.</p>
 </li>
 <li>
-<p><a href="https://github.com/rakelang/rake/blob/main/demo/hashr/README.md">Hashr</a> compares both schedules on four checksums.
-<a href="https://github.com/rakelang/rake/blob/main/demo/levenshtein/README.md">Levenshtein</a> uses 16-bit racks on AVX2.</p>
+<p><a href="https://github.com/rakelang/kambr/blob/main/demo/hashr/README.md">Hashr</a> compares both schedules on four checksums.
+<a href="https://github.com/rakelang/kambr/blob/main/demo/levenshtein/README.md">Levenshtein</a> uses 16-bit racks on AVX2.</p>
 </li>
 <li>
 <p>Runs apply calculations to whole stacks. <code>run name(...) -&gt; stack P</code> ends with
@@ -123,14 +128,14 @@ run's domain, columns, selection method and tail transfers. <code>--no-report</c
 omits it.</p>
 </li>
 <li>
-<p>Stack descriptors are <code>struct rake_stack_P_v2</code>: an <code>int64_t count</code> followed
+<p>Stack descriptors are <code>struct kambr_stack_P_v2</code>: an <code>int64_t count</code> followed
 by the column pointers. The result's descriptor is writable, and a
 compaction writes its count there.</p>
 </li>
 <li>
-<p><code>rakec --print-capabilities</code> reports each feature on every profile as
+<p><code>kambrc --print-capabilities</code> reports each feature on every profile as
 compiled, compiled in part or unavailable, with the reason
-(<code>rake-capabilities-v3</code>). A profile rejects source using an unsupported
+(<code>kambr-capabilities-v3</code>). A profile rejects source using an unsupported
 feature, such as explicit <code>fma</code> on SSE2 and WebAssembly, in kernels, slow
 code and runs alike.</p>
 </li>
@@ -292,7 +297,7 @@ the generated C or assembly beside diagnostics.</li>
 <nav class="page-contents" aria-label="On this page">
 <p class="page-contents-title">On this page</p>
 <ul>
-<li><a href="#unreleased">Unreleased</a></li>
+<li><a href="#080">0.8.0</a></li>
 <li><a href="#070">0.7.0</a></li>
 <li><a href="#060-beta">0.6.0-beta</a></li>
 <li><a href="#050-beta">0.5.0-beta</a></li>
@@ -301,7 +306,8 @@ the generated C or assembly beside diagnostics.</li>
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

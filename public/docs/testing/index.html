@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Testing the compiler | Rake</title>
-  <meta name="description" content="How the Rake compiler is tested: the fixture manifest, the interpreter and WebAssembly differential, the C boundary tests and the checked documentation.">
-  <link rel="canonical" href="https://rake-lang.org/docs/testing/">
-  <meta property="og:title" content="Testing the compiler | Rake">
-  <meta property="og:description" content="How the Rake compiler is tested: the fixture manifest, the interpreter and WebAssembly differential, the C boundary tests and the checked documentation.">
-  <meta property="og:url" content="https://rake-lang.org/docs/testing/">
+  <title>Testing the compiler | Kambr</title>
+  <meta name="description" content="How the Kambr compiler is tested: the fixture manifest, the interpreter and WebAssembly differential, the C boundary tests and the checked documentation.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/testing/">
+  <meta property="og:title" content="Testing the compiler | Kambr">
+  <meta property="og:description" content="How the Kambr compiler is tested: the fixture manifest, the interpreter and WebAssembly differential, the C boundary tests and the checked documentation.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/testing/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Testing the compiler | Rake","name":"Testing the compiler | Rake","description":"How the Rake compiler is tested: the fixture manifest, the interpreter and WebAssembly differential, the C boundary tests and the checked documentation.","url":"https://rake-lang.org/docs/testing/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Testing the compiler | Kambr","name":"Testing the compiler | Kambr","description":"How the Kambr compiler is tested: the fixture manifest, the interpreter and WebAssembly differential, the C boundary tests and the checked documentation.","url":"https://kambr.over-yonder.tech/docs/testing/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/" aria-current="page">Testing the compiler</a></li>
 </ul>
@@ -69,30 +68,30 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
     <main class="content">
-<h1 id="rakes-tests">Rake's tests</h1>
-<p><code>manifest.tsv</code> lists every <code>.rk</code> file under <code>test/</code> and <code>examples/</code>, once
+<h1 id="kambrs-tests">Kambr's tests</h1>
+<p><code>manifest.tsv</code> lists every <code>.kambr</code> file under <code>test/</code> and <code>examples/</code>, once
 each, with the category implied by its directory:</p>
 <div class="table-scroll"><table><thead><tr><th>Category</th><th>Directory</th><th>Passing means</th></tr></thead><tbody>
 <tr><td><code>frontend</code></td><td><code>test/frontend/</code></td><td>parses and type-checks</td></tr>
 <tr><td><code>native</code></td><td><code>test/native/</code></td><td>emits native IR and a verified object for its targets</td></tr>
 <tr><td><code>reject</code></td><td><code>test/reject/</code></td><td>the checker rejects it with the recorded diagnostic substring</td></tr>
-<tr><td><code>program</code></td><td><code>test/program/</code></td><td><code>main</code> gives the same result in <code>rakec --interpret</code> and as WebAssembly built from the emitted C</td></tr>
+<tr><td><code>program</code></td><td><code>test/program/</code></td><td><code>main</code> gives the same result in <code>kambrc --interpret</code> and as WebAssembly built from the emitted C</td></tr>
 <tr><td><code>trap</code></td><td><code>test/program/trap/</code></td><td>traps in both</td></tr>
 <tr><td><code>abi</code></td><td><code>test/abi/</code></td><td>independently compiled C checks layouts and calls across the C boundary</td></tr>
 <tr><td><code>future</code></td><td><code>examples/future/</code></td><td>a design sketch outside compiler checks</td></tr>
 </tbody></table>
 </div>
-<p>To add a case, put one <code>.rk</code> file in its directory and one row in
+<p>To add a case, put one <code>.kambr</code> file in its directory and one row in
 <code>manifest.tsv</code>. A rejection records a stable substring of the diagnostic,
 without its location.</p>
 <h2 id="running-the-tests">Running the tests</h2>
 <p><code>dune runtest</code> runs the portable compiler tests. It needs only the OCaml
-dependencies declared in <code>rake.opam</code>, and runs during <code>opam install --with-test</code>. Parsing, lowering, executable semantics and assembly-text
+dependencies declared in <code>kambr.opam</code>, and runs during <code>opam install --with-test</code>. Parsing, lowering, executable semantics and assembly-text
 checks don't need an assembler, a disassembler or a target runtime.</p>
 <p>The object integration suites have their own aliases:</p>
 <pre class="code code-sh"><code><span class="tok-function">dune</span> build @runtest-native   <span class="tok-comment"># GNU ELF binutils for x86-64 and AArch64</span>
@@ -102,7 +101,7 @@ checks don't need an assembler, a disassembler or a target runtime.</p>
 becomes a skipped or passing check. The package CI runs the portable tests on
 Linux, macOS and Windows, and object integration in a Linux job with both
 target toolchains. The
-<a href="/docs/rakec/#tools-and-environment">compiler reference</a> lists the
+<a href="/docs/kambrc/#tools-and-environment">compiler reference</a> lists the
 executable overrides and installation commands.</p>
 <p>The remaining suites run from the development shell. <code>test/run_tests.sh</code>
 checks the release identity, the manifest's fixtures and the documentation's
@@ -119,18 +118,18 @@ parser differential and the website.</p>
 <h2 id="target-checks">Target checks</h2>
 <p><code>test/native_runtime_test.sh</code> is the test suite which actually exercises the compiled kernels: it runs them with SSE2, AVX2, AVX-512, NEON, <code>wasm-simd128</code> and <code>wasm-simd128-relaxed</code>. <code>test/reference_harness.ml</code> is the script that generates a C harness for each test profile from the single table of test cases in <code>test/native/reference_cases.tsv</code>. It is able to generate expected bit patterns directly from the native IR of each profile and the reference interpreter's expected bits without any need to hand-write the latter. It also includes a boolean flag for each test case to indicate whether the test should avoid floating point exceptions and another to indicate that bit-for-bit equality is required for NaN results.</p>
 <p>The physical profiles also run <code>test/native_oracle_runtime.c</code> which exercises the set of oracles in <code>test/*_oracle.h</code> which are independent of the compiler and which cover the following areas: ordered reductions and scans against the scalar left fold, masked partial operations, signalling NaNs, and the six comparison operators against the scalar ordered predicates. For the shared C oracles we also include bit-for-bit checks on comparison masks, uniform conditions, Boolean choices and absolute values, including sign bits, infinities and NaN payloads.</p>
-<p>The test host machine executes SSE2 and AVX2, QEMU runs NEON, and wasmtime runs WebAssembly. AVX-512 is executed on a machine with AVX-512F or Intel SDE pinned by the development shell as <code>RAKE_SDE</code>, failing the test suite if neither is available, so verification is never a substitute for running code.</p>
+<p>The test host machine executes SSE2 and AVX2, QEMU runs NEON, and wasmtime runs WebAssembly. AVX-512 is executed on a machine with AVX-512F or Intel SDE pinned by the development shell as <code>KAMBR_SDE</code>, failing the test suite if neither is available, so verification is never a substitute for running code.</p>
 <p>The other native suites use the same approach, with compiled code compared against independent C on the four physical profiles:</p>
 <div class="table-scroll"><table><thead><tr><th>Script</th><th>Checks</th></tr></thead><tbody>
 <tr><td><code>native_program_test.sh</code></td><td>slow code against the interpreter, including recursive frames, pointers, traps and recursive large locals on 128 KiB thread stacks, and the C ABI through imported and exported functions, padded structs and callbacks</td></tr>
-<tr><td><code>native_view_test.sh</code></td><td>both x86 schedules against a scalar C model with overlapping views, checked traps and loop-carried values, <a href="https://github.com/rakelang/rake/blob/main/demo/levenshtein/README.md">AVX2 edit distance</a> against the interpreter and <a href="https://github.com/rakelang/rake/blob/main/demo/hashr/README.md">four checksums</a> against the interpreter and Odin standard library</td></tr>
+<tr><td><code>native_view_test.sh</code></td><td>both x86 schedules against a scalar C model with overlapping views, checked traps and loop-carried values, <a href="https://github.com/rakelang/kambr/blob/main/demo/levenshtein/README.md">AVX2 edit distance</a> against the interpreter and <a href="https://github.com/rakelang/kambr/blob/main/demo/hashr/README.md">four checksums</a> against the interpreter and Odin standard library</td></tr>
 <tr><td><code>native_stream_test.sh</code></td><td>stack runs, with every column ending at a guard page for counts from zero to 65, compact columns, masked updates and compaction</td></tr>
 <tr><td><code>native_conversion_test.sh</code></td><td>integer and float conversions against an integer-only binary32 oracle, covering ties, saturation, infinities and NaNs</td></tr>
 <tr><td><code>native_lane_transfer_test.sh</code></td><td>extraction, insertion and shuffles for every lane, with exact float and integer bits</td></tr>
 <tr><td><code>native_integer_rack_test.sh</code></td><td>32-bit integer arithmetic, extrema, shifts, comparisons and shuffles, using unsigned C arithmetic for exact overflow bits</td></tr>
 </tbody></table>
 </div>
-<p>The assembler in these suites is also independent of the compiler, so that it can check the verification rejection of instructions not selected by Rake, for example scalar arithmetic inside a kernel, narrowed vectors, bad register usage and the lack of normalisation. Composed expressions can also be used to test the survival of still-live operands through register allocation.</p>
+<p>The assembler in these suites is also independent of the compiler, so that it can check the verification rejection of instructions not selected by Kambr, for example scalar arithmetic inside a kernel, narrowed vectors, bad register usage and the lack of normalisation. Composed expressions can also be used to test the survival of still-live operands through register allocation.</p>
 <p><code>wasm_simd128_verify_test.ml</code> compiles C objects with packed comparisons and extending multiplies, and verifies their rejection by the verifier in the absence of operand bounds, and their acceptance in the presence of source-derived bounds which justify the instructions.</p>
 <p>The <code>abi</code> fixtures check callbacks, unions and process arguments against
 independently authored C, on every physical profile and WebAssembly. The
@@ -139,12 +138,12 @@ also runs it with WASI libc and wasmtime. The same script calls WebAssembly
 runs from C for every count from 0 to 20, with misaligned columns, sentinels
 after each column and null columns for empty counts.</p>
 <h2 id="documentation-and-parser-checks">Documentation and parser checks</h2>
-<p><code>tools/check_documentation_examples.sh</code> compiles every <code>```rake</code> block in
+<p><code>tools/check_documentation_examples.sh</code> compiles every <code>```kambr</code> block in
 the README, the documentation and the website's pages. The pages own their
 examples, so a language change that breaks one fails here until the page is
 updated. Its header lists the checks available to a page.</p>
 <p><code>test/parser_differential.sh</code> compares the compiler's parser with the
-Tree-sitter grammar in a sibling <code>tree-sitter-rake</code> checkout. Both parsers
+Tree-sitter grammar in a sibling <code>tree-sitter-kambr</code> checkout. Both parsers
 need to make the same accept and reject decisions on every manifest fixture
 and on the malformed sources in <code>parser/manifest.tsv</code>:</p>
 <pre class="code code-sh"><code><span class="tok-function">nix</span> shell nixpkgs#tree-sitter <span class="tok-constant">--command</span> bash test/parser_differential.sh
@@ -161,7 +160,8 @@ and on the malformed sources in <code>parser/manifest.tsv</code>:</p>
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>

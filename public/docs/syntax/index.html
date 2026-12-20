@@ -3,42 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Syntax reference | Rake</title>
-  <meta name="description" content="Rake's syntax: layout, identifiers, literals, types, statements and expressions, with the marks for uniforms, tines and fused stages explained.">
-  <link rel="canonical" href="https://rake-lang.org/docs/syntax/">
-  <meta property="og:title" content="Syntax reference | Rake">
-  <meta property="og:description" content="Rake's syntax: layout, identifiers, literals, types, statements and expressions, with the marks for uniforms, tines and fused stages explained.">
-  <meta property="og:url" content="https://rake-lang.org/docs/syntax/">
+  <title>Syntax reference | Kambr</title>
+  <meta name="description" content="Kambr's syntax: layout, identifiers, literals, types, statements and expressions, with the marks for uniforms, tines and fused stages explained.">
+  <link rel="canonical" href="https://kambr.over-yonder.tech/docs/syntax/">
+  <meta property="og:title" content="Syntax reference | Kambr">
+  <meta property="og:description" content="Kambr's syntax: layout, identifiers, literals, types, statements and expressions, with the marks for uniforms, tines and fused stages explained.">
+  <meta property="og:url" content="https://kambr.over-yonder.tech/docs/syntax/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://rake-lang.org/images/social-card.png">
+  <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=77c1fb55" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=b256d282">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/styles/tokens.css?v=25f0bee1">
-  <link rel="stylesheet" href="/styles/components.css?v=cd85a5a0">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Syntax reference | Rake","name":"Syntax reference | Rake","description":"Rake's syntax: layout, identifiers, literals, types, statements and expressions, with the marks for uniforms, tines and fused stages explained.","url":"https://rake-lang.org/docs/syntax/","isPartOf":{"@type":"WebSite","name":"Rake","url":"https://rake-lang.org/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
+  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
+  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Syntax reference | Kambr","name":"Syntax reference | Kambr","description":"Kambr's syntax: layout, identifiers, literals, types, statements and expressions, with the marks for uniforms, tines and fused stages explained.","url":"https://kambr.over-yonder.tech/docs/syntax/","isPartOf":{"@type":"WebSite","name":"Kambr","url":"https://kambr.over-yonder.tech/"},"publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 
 </head>
 <body class="layout-docs">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/icon-32.png?v=77c1fb55" alt="" width="24" height="24">Rake</a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="/docs/">Documentation</a>
+      <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
-      <a href="/docs/vectors/">Vectors cheat sheet</a>
-      <a href="https://github.com/rakelang/rake">GitHub</a>
-      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/vectors/">Vectors</a>
+      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
   <div class="page">
 <nav class="docs-nav" aria-label="Documentation">
 <p class="docs-nav-group">Overview</p>
 <ul>
-<li><a href="/docs/">Rake documentation</a></li>
+<li><a href="/docs/">Kambr documentation</a></li>
 </ul>
 <p class="docs-nav-group">Language</p>
 <ul>
@@ -60,7 +59,7 @@
 </ul>
 <p class="docs-nav-group">Compiler</p>
 <ul>
-<li><a href="/docs/rakec/">The rakec command</a></li>
+<li><a href="/docs/kambrc/">The kambrc command</a></li>
 <li><a href="/docs/backend/">The compiler backend</a></li>
 <li><a href="/docs/testing/">Testing the compiler</a></li>
 </ul>
@@ -69,7 +68,7 @@
 <li><a href="/docs/goals/">Language goals</a></li>
 <li><a href="/docs/roadmap/">Compiler roadmap</a></li>
 <li><a href="/docs/changelog/">Changelog</a></li>
-<li><a href="/docs/comparisons/">Rake and other languages</a></li>
+<li><a href="/docs/comparisons/">Kambr and other languages</a></li>
 <li><a href="/docs/gpu/">GPU profiles (design)</a></li>
 </ul>
 </nav>
@@ -102,7 +101,7 @@ the default arm of a sweep. These words are reserved and can't be used as
 identifiers:</p>
 <pre class="code code-text"><code>and bool bools break by compact const continue scratch else embed extern f32 f32s
 f64 f64s false fma for from gaps i16 i16s i32 i32s i64 i64s i8 i8s if into
-lanes let mask means mut not or pack ptr rake record repeat return rotate_left
+lanes let mask means mut not or pack ptr comb record repeat return rotate_left
 rotate_right run shift_left shift_right shuffle slow stack state sweep then
 through tine to true u16 u16s u32 u32s u64 u64s u8 u8s unchecked union up
 where while with
@@ -120,12 +119,12 @@ where while with
 </ul>
 <h2 id="definitions">Definitions</h2>
 <p>A file holds one or more definitions:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scale</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">scratch</span> <span class="tok-function">scale</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">factor</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-variable">values</span> <span class="tok-operator">*</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">factor</span><span class="tok-operator">&gt;</span></span>
 
 <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;=</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-number">0.0</span><span class="tok-operator">&gt;</span></span>
 
-<span class="tok-keyword">rake</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<span class="tok-keyword">comb</span> <span class="tok-function">safe_root</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">through</span> <span class="tok-tag">#</span><span class="tok-tag">valid</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span> <span class="tok-keyword">into</span> <span class="tok-variable">rooted</span><span class="tok-punctuation-delimiter">:</span>
     <span class="tok-function">sqrt</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable">values</span><span class="tok-punctuation-bracket">)</span>
 
@@ -135,7 +134,7 @@ where while with
 </code></pre>
 <div class="table-scroll"><table><thead><tr><th>Definition</th><th>Meaning</th><th>Defined in</th></tr></thead><tbody>
 <tr><td><code>scratch name(parameters) -&gt; T:</code></td><td>straight-line rack computation</td><td><a href="/docs/fused-bindings/">Fused bindings</a></td></tr>
-<tr><td><code>rake name(parameters) -&gt; T:</code></td><td>rack computation with named lane masks</td><td><a href="/docs/tines-and-through/">Tines, through and sweeps</a></td></tr>
+<tr><td><code>comb name(parameters) -&gt; T:</code></td><td>rack computation with named lane masks</td><td><a href="/docs/tines-and-through/">Tines, through and sweeps</a></td></tr>
 <tr><td><code>tine #label(parameters) means predicate</code></td><td>reusable typed lane predicate</td><td><a href="/docs/tines-and-through/">Tines, through and sweeps</a></td></tr>
 <tr><td><code>run name(parameters) -&gt; stack Name:</code></td><td>calculations applied to whole stacks</td><td><a href="/docs/packs-and-runs/">Packs, stacks and runs</a></td></tr>
 <tr><td><code>run name(parameters):</code></td><td>a general run over views</td><td><a href="/docs/packs-and-runs/#general-runs">Packs, stacks and runs</a></td></tr>
@@ -157,12 +156,12 @@ groups, and its literal initialises exactly one field.</p>
 <h2 id="parameters-and-results">Parameters and results</h2>
 <p>Parameters are written <code>name: type</code> and separated by commas. A uniform scalar
 parameter is written <code>&lt;name: type&gt;</code>. A result type follows <code>-&gt;</code>. A scratch's
-last expression supplies its result. A rake ends with its sweep. A stack run
+last expression supplies its result. A comb ends with its sweep. A stack run
 declared <code>-&gt; stack Name</code> ends with its result, such as <code>s with { field: e }</code>,
 and a general run without a result type writes through its <code>mut</code> views. A
 slow function without a result type returns nothing, and <code>return</code> only
 leaves a slow function.</p>
-<p>A scratch, rake or run may call scratches and rakes. The call is inlined, so
+<p>A scratch, comb or run may call scratches and combs. The call is inlined, so
 calls nest at most 32 deep and recursion is rejected.</p>
 <h2 id="types">Types</h2>
 <div class="table-scroll"><table><thead><tr><th>Type</th><th>Meaning</th></tr></thead><tbody>
@@ -190,7 +189,7 @@ integer racks in the table, and the native profiles
 <tr><td><code>place &lt;- e</code></td><td>assignment to a location, field, element or memory</td></tr>
 <tr><td><code>| name &lt;| e</code>, <code>| name: T &lt;| e</code></td><td>a fused binding</td></tr>
 <tr><td><code>return e</code>, <code>return</code></td><td>leaving a slow function</td></tr>
-<tr><td><code>sweep:</code> with arms</td><td>the final, lane-by-lane result of a rake</td></tr>
+<tr><td><code>sweep:</code> with arms</td><td>the final, lane-by-lane result of a comb</td></tr>
 <tr><td><code>tine #name means p</code></td><td>a predicate on every record of a stack run</td></tr>
 <tr><td><code>s with { field: e } where p</code>, <code>compact s where p</code></td><td>a stack run's result</td></tr>
 <tr><td><code>if c:</code> … <code>else if c:</code> … <code>else:</code></td><td>a conditional statement</td></tr>
@@ -208,9 +207,9 @@ integer racks in the table, and the native profiles
 <a href="/docs/slow-tier/">the slow tier</a> the scalar statements.</p>
 <h2 id="tines-through-and-sweeps">Tines, through and sweeps</h2>
 <p>A global tine takes typed inputs, while a local tine can refer directly to
-a rake's inputs. A rake's body holds any setup bindings, then any local
+a comb's inputs. A comb's body holds any setup bindings, then any local
 tines, its through blocks and the sweep:</p>
-<pre class="code code-rake"><code><span class="tok-keyword">rake</span> <span class="tok-function">clamp_band</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">low</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">high</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
+<pre class="code code-kambr"><code><span class="tok-keyword">comb</span> <span class="tok-function">clamp_band</span><span class="tok-punctuation-bracket">(</span><span class="tok-variable-parameter">values</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">low</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-delimiter">,</span> <span class="tok-operator">&lt;</span><span class="tok-variable-parameter">high</span><span class="tok-punctuation-delimiter">:</span> <span class="tok-type-builtin">f32</span><span class="tok-operator">&gt;</span><span class="tok-punctuation-bracket">)</span> <span class="tok-operator">-&gt;</span> <span class="tok-type-builtin">f32s</span><span class="tok-punctuation-delimiter">:</span>
   <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">above</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">low</span><span class="tok-operator">&gt;</span></span>
   <span class="tok-keyword">tine</span> <span class="tok-tag">#</span><span class="tok-tag">over</span> <span class="tok-keyword">means</span> <span class="tok-variable">values</span> <span class="tok-operator">&gt;</span> <span class="tok-constant"><span class="tok-operator">&lt;</span><span class="tok-variable">high</span><span class="tok-operator">&gt;</span></span>
 
@@ -247,7 +246,7 @@ and partial-value rules.</p>
 </tbody></table>
 </div>
 <p>A comparison of floats is false when either operand is NaN, including
-<code>!=</code>, so Rake's <code>!=</code> means "ordered and different". Integer arithmetic in
+<code>!=</code>, so Kambr's <code>!=</code> means "ordered and different". Integer arithmetic in
 slow code traps on overflow unless it uses <code>wrap_add</code>, <code>wrap_sub</code> or
 <code>wrap_mul</code>, while a rack's integer arithmetic wraps.</p>
 <p>Other primary forms are calls <code>f(a, b)</code>, conversions <code>i32(x)</code> (checked),
@@ -301,7 +300,8 @@ brackets hold indices, array types and literals, and shuffle lane lists.
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Rake 0.7.0. MIT-SLOP licence. Source on <a href="https://github.com/rakelang/rake">GitHub</a>. A research project by <a href="https://over-yonder.tech/">over|yonder</a>.</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>
 </html>
