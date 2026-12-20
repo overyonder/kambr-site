@@ -1,40 +1,14 @@
-<section class="home-intro">
-<div class="home-copy">
-<a class="family" href="https://archivist.over-yonder.tech/">Built for Archivist</a>
-<h1>Kambr checks your SIMD code at compile time.</h1>
-<p>Kambr is a language for SIMD kernels. The compiler emits vector instructions or points to the operation it can’t vectorise. Mark scalar work with <code>slow</code>.</p>
-<ul class="link-row">
-<li><a class="link-button primary" href="/docs/playground/">Try the playground</a></li>
-<li><a class="link-button" href="/docs/">Read the docs</a></li>
-</ul>
-</div>
-<img class="fjord" src="{{asset:images/aurora.png}}" alt="A longship under the northern lights with Kambr’s comb on its sail" width="680" height="336">
-</section>
+<h1><img src="{{asset:images/logo.svg}}" alt="Kambr" width="561" height="108"></h1>
+<img class="fjord" src="{{asset:images/aurora.png}}" alt="" width="1700" height="840" fetchpriority="high">
+<p class="home-intro">Write SIMD kernels knowing the compiler checks vectorisation. It emits vector instructions for your target or gives an error naming any unsupported operation.</p>
 
-<section class="home-proof" aria-labelledby="scalar-and-vector-instructions-in-one-loop">
-<div>
-<h2 id="scalar-and-vector-instructions-in-one-loop">Four checksums in one pass</h2>
-<p>We built <a href="https://archivist.over-yonder.tech/hashing">Hashr</a> to identify game files as Archivist unpacks them. While MD5 waits for one addition, the CPU can work on SHA-1 or SHA-256.</p>
-<p>Kambr’s x86 scheduler cut CPU time by <strong>22%</strong> just by reordering the instructions.</p>
-<p><a href="/docs/playground/#lesson-13">Try both schedules in lesson 13</a> · <a href="/docs/comparisons/#four-checksums-in-one-pass">See the benchmark</a></p>
-</div>
-<figure class="checksum-chart">
-<figcaption>CPU time for 64 MiB <span>Lower is better</span></figcaption>
-<div><span>Kambr, source order</span><b>97.1 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="971" height="7" rx="2"/></svg></div>
-<div><span>Hashr in Odin</span><b>90.5 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="905" height="7" rx="2"/></svg></div>
-<div><span>Hand-scheduled assembly</span><b>78.9 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="789" height="7" rx="2"/></svg></div>
-<div><span>Kambr, interleaved</span><b>76.0 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="760" height="7" rx="2"/></svg></div>
-<p>Ryzen 7 5800X3D · one thread · median of 21 runs</p>
-</figure>
-</section>
 
 ## Checked vectorisation
 
-Suppose we need square roots of a column of numbers, with zero for the negative cases. Each button below controls one lane.
+Eight AVX2 f32 lanes take square roots of non-negative numbers and return zero for negatives. Click any input to change it.
 
 <figure class="root-demo">
 <figcaption><strong>safe_root</strong> <span>AVX2 · 8 × f32</span></figcaption>
-<p>Take each square root. Return zero for negative inputs.</p>
 <div class="lanes">
 <div class="lane"><button type="button" aria-label="Lane 1, input 16" disabled>16</button><span aria-hidden="true">√</span><output aria-label="Lane 1 result">4</output></div>
 <div class="lane masked"><button type="button" aria-label="Lane 2, input -9" disabled>−9</button><span aria-hidden="true">–</span><output aria-label="Lane 2 result">0</output></div>
@@ -45,10 +19,45 @@ Suppose we need square roots of a column of numbers, with zero for the negative 
 <div class="lane masked"><button type="button" aria-label="Lane 7, input -1" disabled>−1</button><span aria-hidden="true">–</span><output aria-label="Lane 7 result">0</output></div>
 <div class="lane"><button type="button" aria-label="Lane 8, input 49" disabled>49</button><span aria-hidden="true">√</span><output aria-label="Lane 8 result">7</output></div>
 </div>
-<div class="lane-controls" hidden><span>Tap a number to toggle its mask.</span><button type="button">Reset</button></div>
+<div class="lane-controls" hidden><span><output id="lane-mask" aria-label="Active lanes"></output></span><button type="button">Reset</button></div>
 </figure>
 
-Here’s the loop in C.
+<!-- kambr-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 -->
+```kambr
+pack Samples {
+  f32: value;
+}
+
+tine #valid(values: f32s) means values >= <0.0>
+
+comb safe_root(values: f32s) -> f32s:
+  through #valid(values) into rooted:
+    sqrt(values)
+  sweep:
+    | #valid(values) => rooted
+    | #valid(values) gaps => <0.0>
+
+run roots(input: stack Samples, output: stack Samples) -> stack Samples:
+  output with { value: safe_root(input.value) }
+```
+
+<section class="home-proof" aria-labelledby="scalar-and-vector-instructions-in-one-loop">
+<div>
+<h2 id="scalar-and-vector-instructions-in-one-loop">Four checksums in one pass</h2>
+<p>To test our x86 scheduler on real work, we wrote a separate Kambr version of <a href="https://archivist.over-yonder.tech/hashing">Archivist’s four checksums</a>. Interleaving independent instructions lets one CPU thread do other work while a result is pending, dropping the median from 97.1 to 76.0 ms.</p>
+<p><a href="/docs/playground/#lesson-13">Try both schedules in lesson 13</a> · <a href="/docs/comparisons/#four-checksums-in-one-pass">See the benchmark</a></p>
+</div>
+<figure class="checksum-chart">
+<figcaption>CPU time for 64 MiB <span>Lower is better</span></figcaption>
+<div><span>Kambr, source order</span><b>97.1 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="971" height="7"/></svg></div>
+<div><span>Hashr in Odin</span><b>90.5 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="905" height="7"/></svg></div>
+<div><span>Hand-scheduled assembly</span><b>78.9 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="789" height="7"/></svg></div>
+<div><span>Kambr, interleaved</span><b>76.0 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="760" height="7"/></svg></div>
+<p>Ryzen 7 5800X3D · one thread · median of 21 runs</p>
+</figure>
+</section>
+
+## The same loop in C
 
 ```c
 #include <math.h>
@@ -138,27 +147,6 @@ export void safe_roots(uniform float values[],
         roots[i] = value >= 0.0f ? sqrt(value) : 0.0f;
     }
 }
-```
-
-In Kambr we specify which lanes are valid and how to compute them. The profile will figure out the width, and the compiler will take care of the loads, stores and tail:
-
-<!-- kambr-check: verify x86-sse2 x86-avx2 x86-avx512 aarch64-neon wasm-simd128 -->
-```kambr
-pack Samples {
-  f32: value;
-}
-
-tine #valid(values: f32s) means values >= <0.0>
-
-comb safe_root(values: f32s) -> f32s:
-  through #valid(values) into rooted:
-    sqrt(values)
-  sweep:
-    | #valid(values) => rooted
-    | #valid(values) gaps => <0.0>
-
-run roots(input: stack Samples, output: stack Samples) -> stack Samples:
-  output with { value: safe_root(input.value) }
 ```
 
 ### A polynomial sine

@@ -10,9 +10,9 @@ The [Kambr](https://github.com/overyonder/kambr) web site. Pages are generated f
 | `src/static/styles/tokens.css` | the design tokens: colours, type and spacing |
 | `src/static/styles/components.css` | every component the pages use |
 | `src/static/images/` | the wordmark, icons, social card and project images |
-| `src/static/fonts/` | Inter and DejaVu Sans Mono with their licences |
+| `src/static/fonts/` | Yonder Bold, Inter and DejaVu Sans Mono |
 | `src/static/scripts/lanes.js` | the interactive eight-lane square root on the homepage |
-| `src/social-card.svg` | the source of `images/social-card.png` |
+| `src/social-card.svg` | render with `rsvg-convert src/social-card.svg -o src/static/images/social-card.png` |
 | `tools/site/` | `kambr-site`, which builds and checks the site |
 | `public/` | the built site, which is what gets deployed |
 

@@ -682,7 +682,14 @@ fn fill(
     } else {
         (body, String::new())
     };
+    let (identity, body) = if page.kind == Kind::Home {
+        let first_section = body.find("<h2 ").ok_or("missing homepage example")?;
+        body.split_at(first_section)
+    } else {
+        (r#"<a class="site-name" href="/"><img src="{{asset:images/logo.svg}}" alt="Kambr" width="156" height="30"></a>"#, body.as_str())
+    };
     let mut html = template
+        .replace("{{identity}}", identity)
         .replace("{{title}}", &escape(&page.title))
         .replace("{{description}}", &escape(&page.description))
         .replace("{{canonical}}", &canonical)
@@ -691,7 +698,7 @@ fn fill(
         .replace("{{layout}}", layout)
         .replace("{{sidebar}}", &sidebar)
         .replace("{{contents}}", &contents)
-        .replace("{{body}}", &body)
+        .replace("{{body}}", body)
         .replace("{{version}}", version)
         .replace("{{github}}", GITHUB);
     html = html.replace("{{scripts}}", &scripts);
@@ -727,7 +734,7 @@ fn playground(assets: &BTreeMap<String, String>) -> Result<String, String> {
   <header class="playground-heading">
     <div>
       <p class="playground-progress" data-lesson-number>Lesson 1</p>
-      <p class="playground-lesson-title" data-lesson-title>A program</p>
+      <h2 class="playground-lesson-title" data-lesson-title>A program</h2>
     </div>
     <nav class="playground-steps" aria-label="Tutorial lessons">
       <button type="button" data-previous>Previous</button>

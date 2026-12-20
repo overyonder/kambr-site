@@ -4,6 +4,12 @@ const controls = document.querySelector(".lane-controls");
 const lanes = document.querySelectorAll(".lane");
 const reset = controls.querySelector("button");
 const restore = [];
+const mask = document.getElementById("lane-mask");
+
+function showMask() {
+  const bits = Array.from(lanes, lane => lane.classList.contains("masked") ? "0" : "1");
+  mask.value = "#valid  " + bits.join(" ");
+}
 
 lanes.forEach((lane, index) => {
   const input = lane.querySelector("button");
@@ -28,6 +34,7 @@ lanes.forEach((lane, index) => {
   input.addEventListener("click", () => {
     switched = !switched;
     show(switched ? alternate : initial);
+    showMask();
   });
   restore.push(() => {
     switched = false;
@@ -35,6 +42,10 @@ lanes.forEach((lane, index) => {
   });
 });
 
-reset.addEventListener("click", () => restore.forEach(resetLane => resetLane()));
-restore.forEach(resetLane => resetLane());
+function resetAll() {
+  restore.forEach(resetLane => resetLane());
+  showMask();
+}
+reset.addEventListener("click", resetAll);
+resetAll();
 controls.hidden = false;
