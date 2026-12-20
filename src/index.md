@@ -227,7 +227,7 @@ These bars go back to the square root example. All four of these versions run on
 <figcaption>Ryzen 7 5800X3D, AVX2, GCC 14.3, 5 October 2026, while other work kept its 16 threads busy. Medians of 31 samples, each averaging four passes, with execution order rotated. The scalar row disables C's vectoriser.</figcaption>
 </figure>
 
-[Source code, flags and raw samples of the benchmark](https://github.com/rakelang/kambr/tree/main/demo/safe-root) contain bitwise result checks, guard-page tail checks and disassemblies.
+[Source code, flags and raw samples of the benchmark](https://github.com/overyonder/kambr/tree/main/demo/safe-root) contain bitwise result checks, guard-page tail checks and disassemblies.
 
 ## The programming model
 
@@ -629,7 +629,7 @@ We built Kambr while optimising [Archivist](https://archivist.over-yonder.tech/)
 ## Getting Kambr
 
 The compiler, `kambrc`, is written in OCaml, and
-[its repository](https://github.com/rakelang/kambr) explains how to build it
+[its repository](https://github.com/overyonder/kambr) explains how to build it
 in a pinned Nix development shell. [The kambrc command](/docs/kambrc/) lists its
 modes and options. Kambr is released under the MIT-SLOP licence, and it's pre-1.0,
 so the language and its binary boundaries may still change between versions.

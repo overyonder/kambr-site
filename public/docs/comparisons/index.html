@@ -29,7 +29,7 @@
       <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
       <a href="/docs/vectors/">Vectors</a>
-      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://github.com/overyonder/kambr">GitHub</a>
       <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
@@ -142,7 +142,7 @@
 MD5 step depends on the last. The SHA instructions have their own
 chain of dependencies. While the CPU waits for the next MD5 input,
 it can work on SHA.</p>
-<p>In <a href="https://github.com/rakelang/kambr/tree/main/demo/hashr">the Kambr implementation</a>,
+<p>In <a href="https://github.com/overyonder/kambr/tree/main/demo/hashr">the Kambr implementation</a>,
 MD5 runs inside a <code>slow</code> block. The <a href="/docs/backend/#scheduling-x86-view-runs">x86 scheduler</a>
 mixes that scalar work with independent SIMD instructions. Switching
 from source order to interleaving cut CPU time by <strong>22%</strong>. The two
@@ -190,7 +190,7 @@ are 554,324 and 2,908,328 respectively.</p>
 including allocation of the results and excluding file I/O and
 validation. We used <a href="https://pastebin.com/8mRh8GDp">Rezo Bolkvadze's Mk code</a>
 and the benchmark's C, Odin, Rust and Zig distance functions.
-<a href="https://github.com/rakelang/kambr/tree/main/demo/levenshtein">Run the comparison</a>.</p>
+<a href="https://github.com/overyonder/kambr/tree/main/demo/levenshtein">Run the comparison</a>.</p>
 
     </main>
 <nav class="page-contents" aria-label="On this page">
@@ -206,7 +206,7 @@ and the benchmark's C, Odin, Rust and Zig distance functions.
 </nav>
   </div>
   <footer class="site-footer">
-    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/overyonder/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
     <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>

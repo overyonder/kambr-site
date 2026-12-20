@@ -19,7 +19,7 @@
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
   <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Kambr","url":"https://kambr.over-yonder.tech/","description":"Kambr is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.","codeRepository":"https://github.com/rakelang/kambr","programmingLanguage":"Kambr","version":"0.8.0","license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Kambr","url":"https://kambr.over-yonder.tech/","description":"Kambr is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.","codeRepository":"https://github.com/overyonder/kambr","programmingLanguage":"Kambr","version":"0.8.0","license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 <script type="module" src="/scripts/lanes.js?v=7c5e9ebf"></script>
 </head>
 <body class="layout-home">
@@ -29,7 +29,7 @@
       <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
       <a href="/docs/vectors/">Vectors</a>
-      <a href="https://github.com/rakelang/kambr">GitHub</a>
+      <a href="https://github.com/overyonder/kambr">GitHub</a>
       <a href="https://archivist.over-yonder.tech/">Archivist</a>
     </nav>
   </header>
@@ -229,7 +229,7 @@ Kambr can check every vector operation.</p>
 </div>
 <figcaption>Ryzen 7 5800X3D, AVX2, GCC 14.3, 5 October 2026, while other work kept its 16 threads busy. Medians of 31 samples, each averaging four passes, with execution order rotated. The scalar row disables C's vectoriser.</figcaption>
 </figure>
-<p><a href="https://github.com/rakelang/kambr/tree/main/demo/safe-root">Source code, flags and raw samples of the benchmark</a> contain bitwise result checks, guard-page tail checks and disassemblies.</p>
+<p><a href="https://github.com/overyonder/kambr/tree/main/demo/safe-root">Source code, flags and raw samples of the benchmark</a> contain bitwise result checks, guard-page tail checks and disassemblies.</p>
 <h2 id="the-programming-model">The programming model</h2>
 <p>Kambr has no branches inside a rack. Its execution model has three steps:
 define the <code>tine</code>s, <code>comb</code> data <code>through</code> them, then <code>sweep</code> the results.</p>
@@ -561,7 +561,7 @@ explains.</p>
 </div>
 <h2 id="getting-kambr">Getting Kambr</h2>
 <p>The compiler, <code>kambrc</code>, is written in OCaml, and
-<a href="https://github.com/rakelang/kambr">its repository</a> explains how to build it
+<a href="https://github.com/overyonder/kambr">its repository</a> explains how to build it
 in a pinned Nix development shell. <a href="/docs/kambrc/">The kambrc command</a> lists its
 modes and options. Kambr is released under the MIT-SLOP licence, and it's pre-1.0,
 so the language and its binary boundaries may still change between versions.</p>
@@ -578,7 +578,7 @@ integrations. They don't include the compiler:</p>
 
   </div>
   <footer class="site-footer">
-    <p>Kambr 0.8.0. <a href="https://github.com/rakelang/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
+    <p>Kambr 0.8.0. <a href="https://github.com/overyonder/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · MIT-SLOP licence</p>
     <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>.</p>
   </footer>
 </body>

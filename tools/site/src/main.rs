@@ -15,7 +15,7 @@ use std::process::ExitCode;
 use tree_sitter_highlight::{HighlightConfiguration, HighlightEvent, Highlighter};
 
 const SITE_URL: &str = "https://kambr.over-yonder.tech";
-const GITHUB: &str = "https://github.com/rakelang/kambr";
+const GITHUB: &str = "https://github.com/overyonder/kambr";
 const KAMBR_HIGHLIGHTS: &str =
     include_str!(concat!(env!("TREE_SITTER_KAMBR_QUERIES"), "/highlights.scm"));
 

@@ -1,6 +1,6 @@
 # kambr-site
 
-The [Kambr](https://github.com/rakelang/kambr) web site. Pages are generated from src/index.md (the home page) and the markdown from the compiler's repository (documented in src/pages.tsv where each page has a title, description, and address).
+The [Kambr](https://github.com/overyonder/kambr) web site. Pages are generated from src/index.md (the home page) and the markdown from the compiler's repository (documented in src/pages.tsv where each page has a title, description, and address).
 
 | Path | Holds |
 | --- | --- |
