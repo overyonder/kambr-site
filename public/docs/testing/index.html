@@ -124,7 +124,7 @@ parser differential and the website.</p>
 <p>The other native suites use the same approach, with compiled code compared against independent C on the four physical profiles:</p>
 <div class="table-scroll"><table><thead><tr><th>Script</th><th>Checks</th></tr></thead><tbody>
 <tr><td><code>native_program_test.sh</code></td><td>slow code against the interpreter, including recursive frames, pointers, traps and recursive large locals on 128 KiB thread stacks, and the C ABI through imported and exported functions, padded structs and callbacks</td></tr>
-<tr><td><code>native_view_test.sh</code></td><td>both x86 schedules against a scalar C model with overlapping views, checked traps and loop-carried values, <a href="https://github.com/overyonder/kambr/blob/main/demo/levenshtein/README.md">AVX2 edit distance</a> against the interpreter and <a href="https://github.com/overyonder/kambr/blob/main/demo/hashr/README.md">four checksums</a> against the interpreter and Odin standard library</td></tr>
+<tr><td><code>native_view_test.sh</code></td><td>both x86 schedules against a scalar C model with overlapping views, checked traps and loop-carried values, <a href="https://github.com/overyonder/kambr/blob/main/demo/levenshtein/README.md">AVX2 edit distance</a> against the interpreter and <a href="https://github.com/overyonder/kambr/blob/main/demo/haeshr/README.md">four checksums</a> against the interpreter and Odin standard library</td></tr>
 <tr><td><code>native_stream_test.sh</code></td><td>stack runs, with every column ending at a guard page for counts from zero to 65, compact columns, masked updates and compaction</td></tr>
 <tr><td><code>native_conversion_test.sh</code></td><td>integer and float conversions against an integer-only binary32 oracle, covering ties, saturation, infinities and NaNs</td></tr>
 <tr><td><code>native_lane_transfer_test.sh</code></td><td>extraction, insertion and shuffles for every lane, with exact float and integer bits</td></tr>
@@ -163,7 +163,7 @@ and on the malformed sources in <code>parser/manifest.tsv</code>:</p>
   </div>
   <footer class="site-footer">
     <p>Kambr 0.8.0. <a href="https://github.com/overyonder/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://discord.gg/v26xkGUBwX">Discord</a> · MIT-SLOP licence</p>
-    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://github.com/overyonder/hashr">Hashr</a>.</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://github.com/overyonder/haeshr">Hæshr</a>.</p>
   </footer>
 </body>
 </html>

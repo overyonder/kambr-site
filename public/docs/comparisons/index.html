@@ -140,18 +140,18 @@
 <tr><td>Research languages</td><td>Impala and AnyDSL, Lift and Shine, Accelerate and Dex</td><td>staged compilation, rewrite systems and functional data parallelism</td></tr>
 </tbody></table>
 </div><h2 id="four-checksums-in-one-pass">Four checksums in one pass</h2>
-<p><a href="https://github.com/overyonder/hashr">Hashr</a> uses <a href="https://github.com/overyonder/kambr/tree/main/demo/hashr">Kambr’s interleaved loop</a> on supported x86-64 CPUs to compute CRC-32, MD5, SHA-1 and SHA-256 in one pass. Reordering the same instructions cut CPU time by <strong>22%</strong> compared with source order and <strong>16%</strong> compared with Hashr’s earlier Odin implementation.</p>
+<p><a href="https://github.com/overyonder/haeshr">Hæshr</a> uses <a href="https://github.com/overyonder/kambr/tree/main/demo/haeshr">Kambr’s interleaved loop</a> on supported x86-64 CPUs to compute CRC-32, MD5, SHA-1 and SHA-256 in one pass. Reordering the same instructions cut CPU time by <strong>22%</strong> compared with source order and <strong>16%</strong> compared with Hæshr’s earlier Odin implementation.</p>
 <p>Each MD5 step needs the result of the previous one. Putting MD5 inside a <code>slow</code> block lets the <a href="/docs/backend/#scheduling-x86-view-runs">x86 scheduler</a> interleave independent SIMD instructions with that scalar work.</p>
 <div class="table-scroll"><table><thead><tr><th>Implementation</th><th class="align-right">CPU time for 64 MiB</th></tr></thead><tbody>
 <tr><td>Kambr, interleaved</td><td class="align-right">76.0 ms</td></tr>
 <tr><td>Hand-scheduled assembly</td><td class="align-right">78.9 ms</td></tr>
-<tr><td>Hashr, earlier Odin build</td><td class="align-right">90.5 ms</td></tr>
+<tr><td>Hæshr, earlier Odin build</td><td class="align-right">90.5 ms</td></tr>
 <tr><td>Kambr, source order</td><td class="align-right">97.1 ms</td></tr>
 <tr><td>RustCrypto with assembly MD5</td><td class="align-right">161.3 ms</td></tr>
 <tr><td>RustCrypto</td><td class="align-right">166.2 ms</td></tr>
 </tbody></table>
 </div>
-<p>For the assembly comparison we reordered the loop from Hashr’s earlier Odin build by hand. The Rust versions called <code>crc32fast</code> and the three RustCrypto hash functions once per chunk.</p>
+<p>For the assembly comparison we reordered the loop from Hæshr’s earlier Odin build by hand. The Rust versions called <code>crc32fast</code> and the three RustCrypto hash functions once per chunk.</p>
 <p>These are medians of 21 runs per implementation on one logical CPU
 of a Ryzen 7 5800X3D under Linux. Each run read one buffer in 32 KiB
 chunks and wrote all four checksums, including padding and final byte
@@ -197,7 +197,7 @@ and the benchmark's C, Odin, Rust and Zig distance functions.
   </div>
   <footer class="site-footer">
     <p>Kambr 0.8.0. <a href="https://github.com/overyonder/kambr">Source</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://discord.gg/v26xkGUBwX">Discord</a> · MIT-SLOP licence</p>
-    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://github.com/overyonder/hashr">Hashr</a>.</p>
+    <p>Built for <a href="https://archivist.over-yonder.tech/">Archivist</a> by <a href="https://over-yonder.tech/">over|yonder</a> alongside <a href="https://skjar.dev/">Skjár</a> and <a href="https://github.com/overyonder/haeshr">Hæshr</a>.</p>
   </footer>
 </body>
 </html>

@@ -39,14 +39,14 @@ native lowering: call to 'sin' is not supported by native scratch lowering
 <section class="home-proof" aria-labelledby="scalar-and-vector-instructions-in-one-loop">
 <div>
 <h2 id="scalar-and-vector-instructions-in-one-loop">Four checksums in one pass</h2>
-<p>We wrote <a href="https://github.com/overyonder/hashr">Hashr</a>’s four-checksum loop in Kambr. On supported x86-64 CPUs it calculates CRC32, MD5, SHA-1 and SHA-256 in one pass as <a href="https://archivist.over-yonder.tech/">Archivist</a> reads a file.</p>
-<p>While one MD5 step waits for the previous result, the processor can advance the other checksums. Interleaving the instructions cut CPU time by 22% compared with source order and 16% compared with Hashr’s earlier Odin build.</p>
+<p>We wrote <a href="https://github.com/overyonder/haeshr">Hæshr</a>’s four-checksum loop in Kambr. On supported x86-64 CPUs it calculates CRC32, MD5, SHA-1 and SHA-256 in one pass as <a href="https://archivist.over-yonder.tech/">Archivist</a> reads a file.</p>
+<p>While one MD5 step waits for the previous result, the processor can advance the other checksums. Interleaving the instructions cut CPU time by 22% compared with source order and 16% compared with Hæshr’s earlier Odin build.</p>
 <p><a href="/docs/playground/#lesson-13">Try both schedules</a> · <a href="/docs/comparisons/#four-checksums-in-one-pass">See the benchmark</a></p>
 </div>
 <figure class="checksum-chart">
 <figcaption>CPU time for 64 MiB <span>Lower is better</span></figcaption>
 <div><span>Kambr (source order)</span><b>97.1 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="971" height="7"/></svg></div>
-<div><span>Hashr (earlier Odin build)</span><b>90.5 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="905" height="7"/></svg></div>
+<div><span>Hæshr (earlier Odin build)</span><b>90.5 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="905" height="7"/></svg></div>
 <div><span>Hand-scheduled assembly</span><b>78.9 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="789" height="7"/></svg></div>
 <div><span>Kambr (interleaved)</span><b>76.0 ms</b><svg viewBox="0 0 1000 7" preserveAspectRatio="none" aria-hidden="true"><rect width="760" height="7"/></svg></div>
 <p>Ryzen 7 5800X3D · one thread · median of 21 runs</p>
