@@ -75,9 +75,9 @@
 </ul>
 </nav>
     <main class="content">
-<h1 id="kambrs-tests">Kambr's tests</h1>
-<p><code>manifest.tsv</code> lists every <code>.kambr</code> file under <code>test/</code> and <code>examples/</code>, once
-each, with the category implied by its directory:</p>
+<h1 id="kambrs-tests">Kambr’s tests</h1>
+<p>This directory holds Kambr’s test suites. They cover frontend checks, native object verification, runtime differential tests on x86 (SSE2, AVX2, AVX-512), AArch64 NEON and WebAssembly SIMD128, C ABI checks, documentation example checks and Tree-sitter parser parity. Run <code>dune runtest</code> for the portable OCaml suite. Target object and runtime commands are below.</p>
+<p><code>manifest.tsv</code> lists every <code>.kambr</code> file under <code>test/</code> and <code>examples/</code>, once each, with the category implied by its directory.</p>
 <div class="table-scroll"><table><thead><tr><th>Category</th><th>Directory</th><th>Passing means</th></tr></thead><tbody>
 <tr><td><code>frontend</code></td><td><code>test/frontend/</code></td><td>parses and type-checks</td></tr>
 <tr><td><code>native</code></td><td><code>test/native/</code></td><td>emits native IR and a verified object for its targets</td></tr>
