@@ -1,4 +1,4 @@
-//! Builds kambr.over-yonder.tech from the Kambr documentation, and checks the result.
+//! Builds kambr-lang.org from the Kambr documentation, and checks the result.
 //!
 //! `kambr-site build` reads `src/pages.tsv`, renders each page's Markdown with
 //! `src/template.html`, highlights its code with the Tree-sitter grammars and
@@ -14,7 +14,7 @@ use std::path::{Component, Path, PathBuf};
 use std::process::ExitCode;
 use tree_sitter_highlight::{HighlightConfiguration, HighlightEvent, Highlighter};
 
-const SITE_URL: &str = "https://kambr.over-yonder.tech";
+const SITE_URL: &str = "https://kambr-lang.org";
 const GITHUB: &str = "https://github.com/overyonder/kambr";
 const KAMBR_HIGHLIGHTS: &str =
     include_str!(concat!(env!("TREE_SITTER_KAMBR_QUERIES"), "/highlights.scm"));

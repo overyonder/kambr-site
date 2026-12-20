@@ -1,5 +1,5 @@
 {
-  description = "Pinned build tools for kambr.over-yonder.tech";
+  description = "Pinned build tools for kambr-lang.org";
 
   # Match the compiler's development toolchain without sharing build outputs.
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/418468ac9527e799809c900eda37cbff999199b6";
@@ -20,7 +20,7 @@
                 export CARGO_TARGET_DIR="$KAI_CARGO_TARGET_ROOT/kambr-site"
               else
                 export CARGO_TARGET_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/cargo-targets/kambr-site"
-                echo "kambr.over-yonder.tech: host-managed Cargo storage unavailable; using $CARGO_TARGET_DIR" >&2
+                echo "kambr-lang.org: host-managed Cargo storage unavailable; using $CARGO_TARGET_DIR" >&2
               fi
             '';
           };

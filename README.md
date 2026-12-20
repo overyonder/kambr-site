@@ -1,6 +1,6 @@
 # kambr-site
 
-This repository builds [kambr.over-yonder.tech](https://kambr.over-yonder.tech/), the website and documentation for [Kambr](https://github.com/overyonder/kambr). A Rust generator (`tools/site/`) combines `src/index.md` with Markdown from a sibling `kambr` checkout (listed in `src/pages.tsv`), highlights code with the grammar from a sibling `tree-sitter-kambr` checkout, checks the Kambr examples, and writes the static site to `public/` for Cloudflare Pages.
+This repository builds [kambr-lang.org](https://kambr-lang.org/), the website and documentation for [Kambr](https://github.com/overyonder/kambr). A Rust generator (`tools/site/`) combines `src/index.md` with Markdown from a sibling `kambr` checkout (listed in `src/pages.tsv`), highlights code with the grammar from a sibling `tree-sitter-kambr` checkout, checks the Kambr examples, and writes the static site to `public/` for Cloudflare Pages.
 
 | Path | Holds |
 | --- | --- |

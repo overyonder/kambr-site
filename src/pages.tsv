@@ -21,4 +21,4 @@ url	source	group	schema	title	description
 /docs/changelog/	kambr:CHANGELOG.md	Project	TechArticle	Changelog | Kambr	What changed in each Kambr release, starting with 0.4.0-beta: integer racks, runs and whole programs on WebAssembly, and checked documentation examples.
 /docs/comparisons/	kambr:docs/COMPARISONS.md	Project	TechArticle	Kambr and other languages | Kambr	Compare how Kambr, ISPC and Bend 2 express parallel work. See timings for four checksums on one file and edit distance on two word lists.
 /docs/gpu/	kambr:docs/GPU.md	Project	TechArticle	GPU profiles (design) | Kambr	Kambr's proposed GPU contract: warp lanes, explicit costs, PTX to verified cubin, exact artifact loading, and what still needs device measurement.
-/404.html	site:src/404.md	-	-	Page not found | Kambr	There's no page at this address on kambr.over-yonder.tech. The documentation and the language overview are linked from the header of every page.
+/404.html	site:src/404.md	-	-	Page not found | Kambr	There's no page at this address on kambr-lang.org. The documentation and the language overview are linked from the header of every page.
