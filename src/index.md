@@ -604,7 +604,7 @@ Some of these can be verified in the artifact, and some only at runtime:
 
 ## Projects using Kambr
 
-We built Kambr while optimising [Archivist](https://archivist.over-yonder.tech/), our game launcher. [Skjár](https://skjar.dev/) draws the collection. [Hashr](https://archivist.over-yonder.tech/hashing) identifies files. Its four checksums gave us a way to measure how well Kambr schedules scalar and vector work together.
+We built Kambr while optimising [Archivist](https://archivist.over-yonder.tech/tools), our game launcher. [Skjár](https://skjar.dev/) draws the collection. [Hashr](https://archivist.over-yonder.tech/tools#hashr) identifies files. Its four checksums gave us a way to measure how well Kambr schedules scalar and vector work together.
 
 <div class="project">
 <img src="/images/the-loong-game.svg" alt="" width="1440" height="960" loading="lazy">
