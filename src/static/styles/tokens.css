@@ -13,17 +13,17 @@
 
 :root {
   color-scheme: dark;
-  --colour-ground: #100e0d;
-  --colour-ground-raised: #1a1715;
-  --colour-ground-code: #29221c;
-  --colour-rule: #39312b;
-  --colour-text: #eee5d9;
-  --colour-text-dim: #c8b9aa;
-  --colour-sand: #ffae45;
-  --colour-sand-light: #fff5e8;
-  --colour-sand-dim: #b87d35;
-  --colour-rust: #ff9000;
-  --colour-link: #ffb856;
+  --colour-ground: #100c1a;
+  --colour-ground-raised: #191426;
+  --colour-ground-code: #28203a;
+  --colour-rule: #403550;
+  --colour-text: #eee8f6;
+  --colour-text-dim: #c5bace;
+  --colour-highlight: #debcff;
+  --colour-bright: #f7eaff;
+  --colour-muted: #b899db;
+  --colour-accent: #c9a2ff;
+  --colour-link: #d8b5ff;
 
   /* Code uses the gruvbox dark palette, and each of Kambr's marks has its own
      colour: tines orange, uniforms blue, and data flow aqua. */

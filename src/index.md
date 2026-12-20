@@ -8,21 +8,7 @@
 <li><a class="link-button" href="/docs/">Read the docs</a></li>
 </ul>
 </div>
-<figure class="root-demo">
-<figcaption><strong>safe_root</strong> <span>AVX2 · 8 × f32</span></figcaption>
-<p>Take each square root. Return zero for negative inputs.</p>
-<div class="lanes">
-<div class="lane"><button type="button" aria-label="Lane 1, input 16" disabled>16</button><span aria-hidden="true">√</span><output aria-label="Lane 1 result">4</output></div>
-<div class="lane masked"><button type="button" aria-label="Lane 2, input -9" disabled>−9</button><span aria-hidden="true">–</span><output aria-label="Lane 2 result">0</output></div>
-<div class="lane"><button type="button" aria-label="Lane 3, input 25" disabled>25</button><span aria-hidden="true">√</span><output aria-label="Lane 3 result">5</output></div>
-<div class="lane"><button type="button" aria-label="Lane 4, input 0" disabled>0</button><span aria-hidden="true">√</span><output aria-label="Lane 4 result">0</output></div>
-<div class="lane masked"><button type="button" aria-label="Lane 5, input -4" disabled>−4</button><span aria-hidden="true">–</span><output aria-label="Lane 5 result">0</output></div>
-<div class="lane"><button type="button" aria-label="Lane 6, input 36" disabled>36</button><span aria-hidden="true">√</span><output aria-label="Lane 6 result">6</output></div>
-<div class="lane masked"><button type="button" aria-label="Lane 7, input -1" disabled>−1</button><span aria-hidden="true">–</span><output aria-label="Lane 7 result">0</output></div>
-<div class="lane"><button type="button" aria-label="Lane 8, input 49" disabled>49</button><span aria-hidden="true">√</span><output aria-label="Lane 8 result">7</output></div>
-</div>
-<div class="lane-controls" hidden><span>Tap a number to toggle its mask.</span><button type="button">Reset</button></div>
-</figure>
+<img class="fjord" src="{{asset:images/aurora.png}}" alt="A longship under the northern lights with Kambr’s comb on its sail" width="680" height="336">
 </section>
 
 <section class="home-proof" aria-labelledby="scalar-and-vector-instructions-in-one-loop">
@@ -44,7 +30,25 @@
 
 ## Checked vectorisation
 
-Suppose we need square roots of a column of numbers, with zero for the negative cases. Using the normal C looping constructs, this is very readable:
+Suppose we need square roots of a column of numbers, with zero for the negative cases. Each button below controls one lane.
+
+<figure class="root-demo">
+<figcaption><strong>safe_root</strong> <span>AVX2 · 8 × f32</span></figcaption>
+<p>Take each square root. Return zero for negative inputs.</p>
+<div class="lanes">
+<div class="lane"><button type="button" aria-label="Lane 1, input 16" disabled>16</button><span aria-hidden="true">√</span><output aria-label="Lane 1 result">4</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 2, input -9" disabled>−9</button><span aria-hidden="true">–</span><output aria-label="Lane 2 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 3, input 25" disabled>25</button><span aria-hidden="true">√</span><output aria-label="Lane 3 result">5</output></div>
+<div class="lane"><button type="button" aria-label="Lane 4, input 0" disabled>0</button><span aria-hidden="true">√</span><output aria-label="Lane 4 result">0</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 5, input -4" disabled>−4</button><span aria-hidden="true">–</span><output aria-label="Lane 5 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 6, input 36" disabled>36</button><span aria-hidden="true">√</span><output aria-label="Lane 6 result">6</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 7, input -1" disabled>−1</button><span aria-hidden="true">–</span><output aria-label="Lane 7 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 8, input 49" disabled>49</button><span aria-hidden="true">√</span><output aria-label="Lane 8 result">7</output></div>
+</div>
+<div class="lane-controls" hidden><span>Tap a number to toggle its mask.</span><button type="button">Reset</button></div>
+</figure>
+
+Here’s the loop in C.
 
 ```c
 #include <math.h>

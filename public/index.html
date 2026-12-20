@@ -13,18 +13,18 @@
   <meta property="og:image" content="https://kambr.over-yonder.tech/images/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="ahrefs-site-verification" content="014aab88e8d56a1424964cd58463f063d036793686abaa2fcbe35105efb2f6b4">
-  <link rel="icon" href="/images/icon-32.png?v=4df6601e" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=fa7e819f">
-  <link rel="icon" href="/images/icon.svg?v=103f63b0" type="image/svg+xml">
+  <link rel="icon" href="/images/icon-32.png?v=319a7277" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=6444b13e">
+  <link rel="icon" href="/images/icon.svg?v=f2e520ee" type="image/svg+xml">
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/tokens.css?v=7620b6e3">
-  <link rel="stylesheet" href="/styles/components.css?v=2996bb25">
+  <link rel="stylesheet" href="/styles/tokens.css?v=32fdff91">
+  <link rel="stylesheet" href="/styles/components.css?v=ef39cfe4">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Kambr","url":"https://kambr.over-yonder.tech/","description":"Kambr is a language for SIMD kernels. Each rack is one vector value, and profiles require vector instructions or reject unsupported operations.","codeRepository":"https://github.com/overyonder/kambr","programmingLanguage":"Kambr","version":"0.8.0","license":"https://opensource.org/licenses/MIT","publisher":{"@type":"Organization","name":"over|yonder","url":"https://over-yonder.tech/"}}</script>
 <script type="module" src="/scripts/lanes.js?v=7c5e9ebf"></script>
 </head>
 <body class="layout-home">
   <header class="site-header">
-    <a class="site-name" href="/"><img src="/images/logo.svg?v=37804600" alt="Kambr" width="126" height="27"></a>
+    <a class="site-name" href="/"><img src="/images/logo.svg?v=9973f999" alt="Kambr" width="142" height="32"></a>
     <nav class="site-nav" aria-label="Site">
       <a href="/docs/">Docs</a>
       <a href="/docs/playground/">Playground</a>
@@ -46,21 +46,7 @@
 <li><a class="link-button" href="/docs/">Read the docs</a></li>
 </ul>
 </div>
-<figure class="root-demo">
-<figcaption><strong>safe_root</strong> <span>AVX2 · 8 × f32</span></figcaption>
-<p>Take each square root. Return zero for negative inputs.</p>
-<div class="lanes">
-<div class="lane"><button type="button" aria-label="Lane 1, input 16" disabled>16</button><span aria-hidden="true">√</span><output aria-label="Lane 1 result">4</output></div>
-<div class="lane masked"><button type="button" aria-label="Lane 2, input -9" disabled>−9</button><span aria-hidden="true">–</span><output aria-label="Lane 2 result">0</output></div>
-<div class="lane"><button type="button" aria-label="Lane 3, input 25" disabled>25</button><span aria-hidden="true">√</span><output aria-label="Lane 3 result">5</output></div>
-<div class="lane"><button type="button" aria-label="Lane 4, input 0" disabled>0</button><span aria-hidden="true">√</span><output aria-label="Lane 4 result">0</output></div>
-<div class="lane masked"><button type="button" aria-label="Lane 5, input -4" disabled>−4</button><span aria-hidden="true">–</span><output aria-label="Lane 5 result">0</output></div>
-<div class="lane"><button type="button" aria-label="Lane 6, input 36" disabled>36</button><span aria-hidden="true">√</span><output aria-label="Lane 6 result">6</output></div>
-<div class="lane masked"><button type="button" aria-label="Lane 7, input -1" disabled>−1</button><span aria-hidden="true">–</span><output aria-label="Lane 7 result">0</output></div>
-<div class="lane"><button type="button" aria-label="Lane 8, input 49" disabled>49</button><span aria-hidden="true">√</span><output aria-label="Lane 8 result">7</output></div>
-</div>
-<div class="lane-controls" hidden><span>Tap a number to toggle its mask.</span><button type="button">Reset</button></div>
-</figure>
+<img class="fjord" src="/images/aurora.png?v=be9e8ea9" alt="A longship under the northern lights with Kambr’s comb on its sail" width="680" height="336">
 </section>
 <section class="home-proof" aria-labelledby="scalar-and-vector-instructions-in-one-loop">
 <div>
@@ -79,7 +65,23 @@
 </figure>
 </section>
 <h2 id="checked-vectorisation">Checked vectorisation</h2>
-<p>Suppose we need square roots of a column of numbers, with zero for the negative cases. Using the normal C looping constructs, this is very readable:</p>
+<p>Suppose we need square roots of a column of numbers, with zero for the negative cases. Each button below controls one lane.</p>
+<figure class="root-demo">
+<figcaption><strong>safe_root</strong> <span>AVX2 · 8 × f32</span></figcaption>
+<p>Take each square root. Return zero for negative inputs.</p>
+<div class="lanes">
+<div class="lane"><button type="button" aria-label="Lane 1, input 16" disabled>16</button><span aria-hidden="true">√</span><output aria-label="Lane 1 result">4</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 2, input -9" disabled>−9</button><span aria-hidden="true">–</span><output aria-label="Lane 2 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 3, input 25" disabled>25</button><span aria-hidden="true">√</span><output aria-label="Lane 3 result">5</output></div>
+<div class="lane"><button type="button" aria-label="Lane 4, input 0" disabled>0</button><span aria-hidden="true">√</span><output aria-label="Lane 4 result">0</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 5, input -4" disabled>−4</button><span aria-hidden="true">–</span><output aria-label="Lane 5 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 6, input 36" disabled>36</button><span aria-hidden="true">√</span><output aria-label="Lane 6 result">6</output></div>
+<div class="lane masked"><button type="button" aria-label="Lane 7, input -1" disabled>−1</button><span aria-hidden="true">–</span><output aria-label="Lane 7 result">0</output></div>
+<div class="lane"><button type="button" aria-label="Lane 8, input 49" disabled>49</button><span aria-hidden="true">√</span><output aria-label="Lane 8 result">7</output></div>
+</div>
+<div class="lane-controls" hidden><span>Tap a number to toggle its mask.</span><button type="button">Reset</button></div>
+</figure>
+<p>Here’s the loop in C.</p>
 <pre class="code code-c"><code><span class="tok-keyword">#include</span> <span class="tok-string">&lt;math.h&gt;</span>
 <span class="tok-keyword">#include</span> <span class="tok-string">&lt;stddef.h&gt;</span>
 
