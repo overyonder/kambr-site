@@ -499,8 +499,6 @@ pre.code code {
   font: 1rem/1.5 var(--font-code);
 }
 
-.layout-home .site-nav a::after { content: "→"; }
-.layout-home .site-nav [href^="https"]::after { content: "↗"; }
 .layout-home .site-nav a:first-child, .layout-home .site-nav a:hover {
   color: var(--colour-accent);
 }

@@ -39,8 +39,8 @@ native lowering: call to 'sin' is not supported by native scratch lowering
 <section class="home-proof" aria-labelledby="scalar-and-vector-instructions-in-one-loop">
 <div>
 <h2 id="scalar-and-vector-instructions-in-one-loop">Four checksums in one pass</h2>
-<p>Kambr’s x86 scheduler can run independent SIMD instructions while a scalar calculation waits for its previous result. We compiled the same loop twice and changed only the instruction order. Interleaving the work cut CPU time by 22%.</p>
-<p><a href="https://archivist.over-yonder.tech/hashing">Hashr</a> ships this loop on supported x86-64 CPUs. It computes CRC32, MD5, SHA-1 and SHA-256 as Archivist unpacks each file.</p>
+<p>We wrote <a href="https://archivist.over-yonder.tech/hashing">Hashr</a>’s four-checksum loop in Kambr. On supported x86-64 CPUs it calculates CRC32, MD5, SHA-1 and SHA-256 in one pass as Archivist reads a file.</p>
+<p>While one MD5 step waits for the previous result, the processor can advance the other checksums. Interleaving the instructions cut CPU time by 22% compared with source order and 16% compared with Hashr’s earlier Odin build.</p>
 <p><a href="/docs/playground/#lesson-13">Try both schedules</a> · <a href="/docs/comparisons/#four-checksums-in-one-pass">See the benchmark</a></p>
 </div>
 <figure class="checksum-chart">
