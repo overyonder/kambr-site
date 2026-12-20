@@ -1,4 +1,4 @@
-<h1><img src="{{asset:images/logo.svg}}" alt="Kambr" width="561" height="108"></h1>
+<h1><span class="wordmark">Kambr</span><img src="{{asset:images/logo.svg}}" alt="" width="561" height="108"></h1>
 <img class="fjord" src="{{asset:images/aurora.png}}" alt="" width="1700" height="840" fetchpriority="high">
 <p class="home-intro">Write SIMD kernels knowing the compiler checks vectorisation. It emits vector instructions for your target or gives an error naming any unsupported operation.</p>
 
