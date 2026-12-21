@@ -520,6 +520,20 @@ pre.code code {
   color: var(--colour-accent);
 }
 .layout-home .site-nav a:hover { background: var(--colour-ground-raised); }
+.layout-home .site-nav .nav-discord {
+  justify-content: flex-start;
+  gap: .55rem;
+  padding: .65rem .55rem;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--colour-rule);
+  background: color-mix(in srgb, var(--colour-highlight) 12%, transparent);
+  color: var(--colour-highlight);
+}
+.layout-home .site-nav .nav-discord:hover {
+  background: color-mix(in srgb, var(--colour-highlight) 22%, transparent);
+  color: var(--colour-highlight);
+}
 
 .layout-home .page {
   padding: var(--edge);
@@ -732,6 +746,13 @@ pre.code code {
   }
   .layout-home .site-nav a { border: 0; padding: .75rem 0; font-size: .91rem; }
   .layout-home .site-nav a::after { display: none; }
+  .layout-home .site-nav .nav-discord {
+    border: 1px solid color-mix(in srgb, var(--colour-highlight) 45%, var(--colour-rule));
+    border-radius: 999px;
+    padding: .3rem .65rem;
+    align-self: center;
+    gap: .35rem;
+  }
 }
 
 @media (max-width: 40rem) {
