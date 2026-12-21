@@ -50,8 +50,25 @@ body {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-1) var(--space-4);
 }
+.site-nav .nav-discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--colour-highlight) 45%, var(--colour-rule));
+  background: color-mix(in srgb, var(--colour-highlight) 12%, transparent);
+  color: var(--colour-highlight);
+  line-height: 1;
+}
+.site-nav .nav-discord:hover {
+  background: color-mix(in srgb, var(--colour-highlight) 22%, transparent);
+  border-color: var(--colour-highlight);
+}
+.site-nav .nav-discord svg { display: block; flex-shrink: 0; }
 
 .site-nav a {
   color: var(--colour-text-dim);
