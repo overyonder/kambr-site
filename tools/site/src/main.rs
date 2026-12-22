@@ -228,7 +228,13 @@ fn build(config: &Config, out: &Path) -> Result<usize, String> {
 
     let mut sitemap = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
     for page in pages.iter().filter(|page| page.kind != Kind::NotFound) {
-        writeln!(sitemap, "  <url><loc>{SITE_URL}{}</loc></url>", page.url).unwrap();
+        // The compiler's documents have a commit date of their own. The date of
+        // a page in this repository would change with the commit that builds it.
+        let date = match &page.kambr_path {
+            Some(path) => format!("<lastmod>{}</lastmod>", last_change(&config.kambr, path)?),
+            None => String::new(),
+        };
+        writeln!(sitemap, "  <url><loc>{SITE_URL}{}</loc>{date}</url>", page.url).unwrap();
     }
     sitemap.push_str("</urlset>\n");
     fs::write(out.join("sitemap.xml"), sitemap).map_err(|e| e.to_string())?;
@@ -238,6 +244,31 @@ fn build(config: &Config, out: &Path) -> Result<usize, String> {
     )
     .map_err(|e| e.to_string())?;
     Ok(pages.len())
+}
+
+/// When a document was last committed. A shallow checkout would give every
+/// document the same date, so it is refused.
+fn last_change(repository: &Path, path: &str) -> Result<String, String> {
+    let git = |arguments: &[&str]| -> Result<String, String> {
+        let output = std::process::Command::new("git")
+            .arg("-C")
+            .arg(repository)
+            .args(arguments)
+            .output()
+            .map_err(|e| format!("git: {e}"))?;
+        if !output.status.success() {
+            return Err(String::from_utf8_lossy(&output.stderr).into_owned());
+        }
+        Ok(String::from_utf8_lossy(&output.stdout).trim().to_string())
+    };
+    if git(&["rev-parse", "--is-shallow-repository"])? == "true" {
+        return Err("page dates need the full history of the Kambr repository".to_string());
+    }
+    let date = git(&["log", "-1", "--format=%cI", "--", path])?;
+    if date.is_empty() {
+        return Err(format!("{path} has no commit yet"));
+    }
+    Ok(date)
 }
 
 fn output_path(out: &Path, url: &str) -> PathBuf {
